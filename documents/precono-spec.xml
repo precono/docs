@@ -150,7 +150,7 @@
 </clause>
 </clause>
 
-<clause id="_c87194b2-56da-df86-4513-9a410d48fd8f" obligation="normative">
+<clause id="_5d641c2a-ff10-724a-a3d6-539fc7c3936d" obligation="normative">
 <title id="_0a8b3fcc-1923-f09c-c122-f703ccfc3771">Message shapes</title>
 <p id="_54b83d05-dacc-1803-641f-654de0caa702">All message objects are JSON objects in snake_case.</p>
 
@@ -250,7 +250,7 @@
 </table>
 </clause>
 
-<clause id="_423e5911-5f3b-084f-72d6-c8260f6586be" anchor="location" obligation="normative">
+<clause id="_762d06a8-f7b4-83e0-e0bf-32c5c4fc095c" anchor="location" obligation="normative">
 <title id="_01abac2e-649e-764d-bcfc-37137716a744">Location</title>
 <p id="_743f8eb3-39bb-7f34-09d0-70ed347a5b74"><tt>Location</tt> is an abstract, platform-neutral locator. Any subset of the generic locating facets may be present; at least one must be (<tt>minProperties: 1</tt>):</p>
 
@@ -304,17 +304,17 @@
 </tr></tbody>
 </table>
 
-<p id="_37803dce-1aaa-d250-f610-8f6abf2e3a36">Profile-declared extension attributes are namespaced (for example <tt>metanorma:element_id</tt>) and unknown fields are preserved (<tt>additionalProperties: true</tt>). The JSON-LD keywords <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> are accepted as first-class fields.</p>
+<p id="_92531a57-5e00-8106-f2f3-21c98b3260f2">Profile extension attributes on a <tt>Location</tt> use the same dot key syntax <tt>&lt;profile&gt;.&lt;attribute&gt;</tt> as all other extension attributes (for example <tt>metanorma.element_id</tt>). A Location extension is declared in the owning profile’s  <tt>extensions</tt> with <tt>Location</tt> in <tt>applies_to</tt>, and unknown fields are preserved (<tt>additionalProperties: true</tt>). The JSON-LD keywords <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> are accepted as first-class fields.</p>
 
-<clause id="_2ec6bca7-2839-83f0-b427-6b96c2ac7b51" obligation="normative">
+<clause id="_53546d2b-ecf4-9418-50c7-599af98df4da" obligation="normative">
 <title id="_c8d3563d-7d27-4c49-56cf-186b4f6a6711">Migration from 0.1</title>
-<table id="_2cd1adcb-1e39-4189-9e09-3e58a351edaf"><colgroup><col width="33.3333%"/><col width="66.6667%"/></colgroup><thead><tr id="_0afeadb4-b04f-dd2e-aa41-882691aff3a2"><th id="_387a67d3-5612-d9f2-2164-be0a4be73e05" valign="top" align="left">0.1 Location field</th>
+<table id="_53349595-de49-43a6-e749-0300b8d376aa"><colgroup><col width="33.3333%"/><col width="66.6667%"/></colgroup><thead><tr id="_0afeadb4-b04f-dd2e-aa41-882691aff3a2"><th id="_387a67d3-5612-d9f2-2164-be0a4be73e05" valign="top" align="left">0.1 Location field</th>
 <th id="_9c62cb6e-549e-6c05-4533-8c3ff618d41a" valign="top" align="left">0.2 equivalent</th>
 </tr></thead>
 <tbody><tr id="_9003b9ab-578f-765d-84dd-2d3a29601938"><td id="_5f80f1c8-f023-4e7c-78b8-5ba07d43a230" valign="top" align="left"><tt>document</tt></td>
 <td id="_c8e1a37c-4ab5-0555-775f-4c7d8633a513" valign="top" align="left"><tt>artifact</tt> as an RFC 3986 URI reference (e.g. <tt><link target="file:///home/user/sources/a.adoc"/></tt>, <tt><link target="file:///C:/work/sources/a.adoc"/></tt>, or the relative reference <tt>sources/a.adoc</tt>).</td>
-</tr><tr id="_3eb761d9-72e4-5f81-c6f6-aca95982196c"><td id="_7c874bac-91f5-a72d-cdbb-7bafd1f8743f" valign="top" align="left"><tt>element_id</tt></td>
-<td id="_48e6e704-651e-28c0-dba9-a69f29de8278" valign="top" align="left"><tt>pointer</tt> with <tt>pointer_scheme: "element-id"</tt>, e.g. <tt>{"pointer": "clause-5", "pointer_scheme": "element-id"}</tt>; a profile may instead declare a namespaced extension such as <tt>metanorma:element_id</tt>.</td>
+</tr><tr id="_7f53d749-d7a0-524a-5875-f022f30bf00c"><td id="_7c874bac-91f5-a72d-cdbb-7bafd1f8743f" valign="top" align="left"><tt>element_id</tt></td>
+<td id="_d0f9966e-306d-6def-4f30-14d306b7a665" valign="top" align="left"><tt>pointer</tt> with <tt>pointer_scheme: "element-id"</tt>, e.g. <tt>{"pointer": "clause-5", "pointer_scheme": "element-id"}</tt>; a profile may instead declare a namespaced extension such as <tt>metanorma.element_id</tt>.</td>
 </tr><tr id="_993d2fa3-cc38-b5f7-ca16-ce99c9f661fe"><td id="_2fd8d2d0-e847-a124-71c9-001df36ff0d0" valign="top" align="left"><tt>line</tt>, <tt>column</tt></td>
 <td id="_2ce0ce38-ee1e-53fc-abba-4107f070c64f" valign="top" align="left"><tt>range: {"start": {"line": 42, "column": 3}, "end": {"line": 42, "column": 3}}</tt> (use the same position for a point).</td>
 </tr><tr id="_9cd87ddb-c4c6-4f69-83fe-9ab87bb1bea1"><td id="_ef8a1135-a7fa-9568-af51-1d5bc919a2ec" valign="top" align="left"><tt>span</tt></td>
@@ -476,7 +476,7 @@
 </ul>
 </clause>
 
-<clause id="_9568ded2-02d0-3bf2-6676-9cc6e69b992b" obligation="normative">
+<clause id="_c72bba39-d15a-0e38-b4a6-a0a935c6f59a" obligation="normative">
 <title id="_1fd45c8c-6a11-219e-0e87-0439c0c41d30">Unknown fields and unmapped</title>
 <p id="_ffdb79b9-22b6-e69f-c473-446d97b7a005"><tt>unmapped</tt> preserves fields a newer emitter sent that the current schema does not know:</p>
 
@@ -488,7 +488,7 @@
 </li>
 </ol>
 
-<p id="_20e9f534-f8ba-a200-c70b-4306fd3561d0">A <tt>Location</tt> carries its own <tt>unmapped</tt> map the same way, so namespaced extension attributes (for example  <tt>metanorma:element_id</tt>) survive parse and serialize; unknown fields of nested locations are preserved.</p>
+<p id="_5d5190c9-56ff-7862-8973-950c086eca80">A <tt>Location</tt> carries its own <tt>unmapped</tt> map the same way, so namespaced extension attributes (for example  <tt>metanorma.element_id</tt>) survive parse and serialize; unknown fields of nested locations are preserved.</p>
 
 <sourcecode id="_9ece1f27-b9bc-c13e-6c37-8a5a85ae82dc" lang="json"><body>{
   "code": "ACME_PARSE_ERROR",
@@ -520,11 +520,11 @@
 <p id="_2747ba4c-bf96-03ee-14df-48ae8c0211ff">The validator subset covers <tt>type</tt>, <tt>required</tt>, <tt>properties</tt>, <tt>additionalProperties</tt>, <tt>items</tt>, <tt>enum</tt>, <tt>pattern</tt> (regex search), <tt>minLength</tt>, <tt>minimum</tt>, <tt>minProperties</tt>, <tt>format: date-time</tt> (enforced RFC 3339) and file <tt>$ref</tt>s.</p>
 </clause>
 
-<clause id="_e12a2ee8-608d-3a0c-5ac4-eb7f13a0fdce" obligation="normative">
+<clause id="_ad9fe9a9-083a-f2ad-e86f-11d1962a93cf" obligation="normative">
 <title id="_eb4ee55d-a999-76b3-007f-7b41f5f236af">Examples</title>
-<clause id="_c3064be3-5aed-2c1c-1a2d-11514c236121" obligation="normative">
+<clause id="_929a2eda-fc4c-519a-eecb-ca67d0ff3456" obligation="normative">
 <title id="_24d73fe7-fa7c-96bd-66d5-533fba576cdb">Diagnostic — full</title>
-<sourcecode id="_55a3a8b7-5a11-fa0e-2bfb-a45fb30b8c0b" lang="json"><body>{
+<sourcecode id="_fa809bb9-4aec-424c-daae-5732830d1e83" lang="json"><body>{
   "schema_version": "0.2.0",
   "code": "VALIDATE_XREF_UNRESOLVED",
   "severity": "warning",
@@ -541,7 +541,7 @@
     "pointer_scheme": "json-pointer",
     "symbol": "validate.xref",
     "context": "Unresolved cross-reference to '#clause-5'.",
-    "metanorma:element_id": "clause-5"
+    "metanorma.element_id": "clause-5"
   },
   "notes": ["Check the anchor name."],
   "related": [
@@ -768,7 +768,7 @@
 </clause>
 </clause>
 
-<clause id="_a2d4dc14-0ff5-53e6-0854-90dfb9bbfe5c" obligation="normative">
+<clause id="_8a864eb3-122d-c9a3-edf3-d7aff0972d61" obligation="normative">
 <title id="_86501f01-5624-01df-beca-4b89b2786785">Profiles and registry</title>
 <p id="_09010aca-e0ac-1e48-de48-0e221cd1657d">A profile is a library’s contribution to the Precono registry. A deep toolchain has many libraries with different lifecycles; codes, attributes and channel names are owned by different libraries, so no single file owns them all. Profile fragments live in  <tt>precono-schema/profiles/&lt;library&gt;.json</tt> and are validated against  <tt>schema/profile.schema.json</tt>.</p>
 
@@ -834,9 +834,9 @@
 </table>
 </clause>
 
-<clause id="_577aefc8-21b2-ef9c-3fe6-2b60a9d24d81" obligation="normative">
+<clause id="_fbeba6dc-c29c-2583-e870-289c29baa202" obligation="normative">
 <title id="_a616b25d-6795-f8c2-8297-1c5eabddbeec">Extension mechanism</title>
-<p id="_0ffe5f3d-b762-75c7-35b2-f37997ca66fe">Extension attributes are carried in the <tt>metadata</tt> map of a <tt>Diagnostic</tt> and in  <tt>attributes</tt> of a <tt>LogEvent</tt>, keyed as <tt>&lt;profile&gt;.&lt;attribute&gt;</tt>:</p>
+<p id="_e06f9262-5a56-2a31-5ada-7271ceae5b45">Extension attributes are carried in the <tt>metadata</tt> map of a <tt>Diagnostic</tt>, in <tt>attributes</tt> of a <tt>LogEvent</tt>, and as top-level fields of a <tt>Location</tt>, keyed as  <tt>&lt;profile&gt;.&lt;attribute&gt;</tt>:</p>
 
 <sourcecode id="_6d71fcb7-6624-0659-0002-b00807913fe4" lang="json"><body>{
   "metadata": {
@@ -846,11 +846,11 @@
 }</body></sourcecode>
 
 
-<p id="_52219fc7-f17b-ec08-d080-bad1b388ca49">An <tt>extensions</tt> declaration gives each attribute a JSON type (<tt>string</tt>, <tt>integer</tt>, <tt>number</tt>, <tt>boolean</tt>, <tt>object</tt>, <tt>array</tt>), an optional description, and the objects it  <tt>applies_to</tt> (<tt>Diagnostic</tt>, <tt>LogEvent</tt>, <tt>Channel</tt>). A profile may also carry a  <tt>context</tt> fragment so its extension attributes have IRIs; see  <xref target="jsonld"/>.</p>
+<p id="_8beb947c-9f52-9e87-12cf-2ff5edc7b3e5">An <tt>extensions</tt> declaration gives each attribute a JSON type (<tt>string</tt>, <tt>integer</tt>, <tt>number</tt>, <tt>boolean</tt>, <tt>object</tt>, <tt>array</tt>), an optional description, and the objects it  <tt>applies_to</tt> (<tt>Diagnostic</tt>, <tt>LogEvent</tt>, <tt>Channel</tt>, <tt>Location</tt>). A profile may also carry a <tt>context</tt> fragment so its extension attributes have IRIs; see  <xref target="jsonld"/>.</p>
 
 <p id="_ea38d809-3343-6b06-b43c-83fc1653c961">Registry validation (<tt>validate_with_registry</tt>) runs schema validation, then the registry checks for a diagnostic:</p>
 
-<table id="_3efce54a-34f2-c3c1-3b7b-e552951ead0e"><colgroup><col width="50%"/><col width="20%"/><col width="30%"/></colgroup><thead><tr id="_cba5f366-76a2-20e5-9ea6-886906bccb58"><th id="_6afa6b68-8cdb-ba3e-0142-39c400eb7742" valign="top" align="left">Rule</th>
+<table id="_cd13db4e-4a33-5d59-b927-5a4090ec5cb0"><colgroup><col width="50%"/><col width="20%"/><col width="30%"/></colgroup><thead><tr id="_cba5f366-76a2-20e5-9ea6-886906bccb58"><th id="_6afa6b68-8cdb-ba3e-0142-39c400eb7742" valign="top" align="left">Rule</th>
 <th id="_5b791ed9-0291-f93c-9e56-781aa95bf8a3" valign="top" align="left">Violation keyword</th>
 <th id="_db8fa712-f3d0-e5ba-b85e-8f5e4cc34b50" valign="top" align="left">Pointer</th>
 </tr></thead>
@@ -866,6 +866,12 @@
 </tr><tr id="_833268d5-9b7d-2635-463c-3dd912e1c54e"><td id="_a3edbae5-5082-35ac-e514-e04ad550b2d8" valign="top" align="left">Its JSON value type must match the declared <tt>type</tt></td>
 <td id="_de62accc-2c21-5e8a-0298-9080e4fdd9c7" valign="top" align="left"><tt>type</tt></td>
 <td id="_a232c082-ab34-1471-a8a6-57e4d1be3773" valign="top" align="left"><tt>/metadata/&lt;key&gt;</tt></td>
+</tr><tr id="_62de8208-d24e-a27a-16aa-e6815a7bccb6"><td id="_5a355010-b23b-f2a9-6f74-8ed6c9e45f0d" valign="top" align="left">A namespaced unknown field of a <tt>Location</tt> (key <tt>&lt;prefix&gt;.&lt;attribute&gt;</tt>) must be declared by some registered profile</td>
+<td id="_b66b6644-1b6a-c2a5-b593-edcf1fe139ab" valign="top" align="left"><tt>undeclared_extension</tt></td>
+<td id="_fe265ca6-2bdd-b7f9-00e5-9793f7c87286" valign="top" align="left"><tt>/location/&lt;key&gt;</tt></td>
+</tr><tr id="_fd1f27f8-8970-3678-e4ce-7c7e01d05b57"><td id="_2f4405b7-458b-a52e-92e5-48678de3a4f8" valign="top" align="left">Its JSON value type must match the declared <tt>type</tt></td>
+<td id="_8f9802bf-1bb9-3c8f-2db7-c9253e195ab5" valign="top" align="left"><tt>type</tt></td>
+<td id="_8d990936-2977-025e-e131-28d4bb92cbc7" valign="top" align="left"><tt>/location/&lt;key&gt;</tt></td>
 </tr></tbody>
 </table>
 
