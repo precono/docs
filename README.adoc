@@ -1,0 +1,85 @@
+= Precono Specifications
+
+image:https://github.com/precono/docs/workflows/generate/badge.svg["Build Status", link="https://github.com/precono/docs/actions?query=workflow%3Agenerate"]
+
+This document is available in its rendered forms here:
+
+* https://www.precono.org/docs/[Precono Specifications]
+
+== Introduction
+
+This repository contains the official specifications for *Precono*, the
+shared core data model for harmonized diagnostics and logging channels in
+multi-library toolchains.
+
+The contract covers two kinds of message that share one core:
+
+* *Diagnostic* -- errors, warnings, info and hints emitted as API data, with a
+  namespaced code, severity, source, location, notes, related diagnostics,
+  correlation identifier, namespaced extension metadata, and preserved
+  unknown fields.
+* *Channel* and *LogEvent* -- structured telemetry on dot-namespaced channels,
+  with levels, timestamps, attributes and correlation identifiers.
+
+These specifications are written in Metanorma to generate standardized
+documentation in multiple formats.
+
+== Document Structure
+
+`sources/`:: source files for Precono specifications in Metanorma format.
+
+`sources/precono-spec.adoc`::: Precono -- diagnostics and logging channel contract (PS 0001)
+
+`_site/`:: generated documentation in multiple formats (HTML, PDF, XML, RXL).
+
+== Related Repositories
+
+* https://github.com/precono/precono-schema[precono-schema] -- the single source
+  of truth: JSON Schema, enums, dictionary and profile fragments
+* https://github.com/precono/precono-testsuite[precono-testsuite] -- shared
+  cross-runtime conformance vectors
+* https://github.com/precono/precono-rs[precono-rs] -- Rust engine
+* https://github.com/precono/precono-ruby[precono-ruby] -- Ruby gem
+* https://github.com/precono/precono-python[precono-python] -- Python package
+* https://github.com/precono/precono-ts[precono-ts] -- TypeScript package
+* https://github.com/precono/precono.github.io[precono.github.io] -- website,
+  https://www.precono.org/[www.precono.org]
+
+== Building the Documentation
+
+This repository uses Metanorma to build standardized documentation.
+
+=== Installing Build Tools
+
+See https://www.metanorma.org/install/ for detailed installation instructions.
+
+=== Building Locally
+
+If you have Metanorma installed locally, run:
+
+[source,sh]
+----
+metanorma site generate
+----
+
+=== Building with Docker
+
+If you prefer using Docker, run:
+
+[source,sh]
+----
+docker run -v "$(pwd)":/metanorma -w /metanorma -it metanorma/metanorma:latest metanorma site generate --agree-to-terms
+----
+
+== Generated Formats
+
+The build process generates documentation in multiple formats:
+
+* HTML -- Web-friendly format with navigation
+* PDF -- Print-ready format
+* XML -- Machine-readable format
+* RXL -- Machine-readable bibliographic exchange format
+
+== License
+
+Copyright Ribose Inc. -- MIT License, see LICENSE.

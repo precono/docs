@@ -1,0 +1,891 @@
+= Precono -- Diagnostics and logging channel contract
+:edition: 1.0
+:doctype: standard
+:docnumber: PS 0001
+:published-date: 2026-12-29
+:status: published
+:security: unrestricted
+:committee: Precono
+:committee-type: technical
+:imagesdir: images
+:mn-document-class: ribose
+:mn-output-extensions: xml,html,pdf,rxl
+:fullname: Ronald Tse
+:surname: Tse
+:givenname: Ronald
+:affiliation: Ribose
+:local-cache-only:
+:data-uri-image:
+:publisher: Ribose Inc.
+:pub-address: 167-169 Great Portland Street + \
+5th Floor + \
+London + \
+W1W 5PF + \
+United Kingdom
+
+== Introduction
+
+*Precono* is the shared core data model for harmonized diagnostics and
+logging channels in multi-library toolchains. The name comes from Latin
+_praeco_ -- herald, crier.
+
+Two kinds of message share one neutral, engine-independent contract:
+
+* a *Diagnostic*, carrying errors, warnings, info and hints as API data;
+* a *Channel* with its *LogEvent*s, carrying structured telemetry on
+dot-namespaced channels.
+
+The contract is schema-driven. One single source of truth defines the
+objects, enums, dictionary, profiles and extensions; every runtime is
+validated against it and against the same cross-runtime conformance
+vectors.
+
+=== Scope
+
+Precono standardizes:
+
+* the shapes and semantics of diagnostic messages and logging-channel
+  telemetry;
+* the shared closed vocabularies (`severity`, `level`, `status`) and the
+  namespaced diagnostic-code dictionary;
+* the mechanism by which a library declares a profile (its source value,
+  code prefixes, dictionary entries, extension attributes and channels),
+  and by which a host aggregates declared profiles into one registry;
+* the versioning and forward-compatibility policy;
+* the cross-runtime conformance vectors every implementation must pass.
+
+Out of scope: transport, storage, log sinks and user interfaces. Export
+adapters (JSON, text, SARIF, LSP, OCSF-style mapping) are projections of
+the neutral models, not part of the core.
+
+=== Design lineage
+
+Precono adopts the OCSF *meta-model structure*: JSON-authored definitions of
+objects composed of typed attributes, a shared dictionary and enums,
+requirement levels, profiles as mixin overlays, namespaced extensions, and
+semver versioning validated against a metaschema. It deliberately does not
+adopt OCSF's security-telemetry vocabulary: OCSF's mandatory event-class
+shape has no analogue for compiler diagnostics or channel configuration, and
+an OCSF event adapter is an optional export rather than the core model.
+
+== Meta-model
+
+=== Core objects
+
+[cols="1,3",options="header"]
+|===
+| Object | Purpose
+| `Diagnostic` | A single error, warning, info or hint emitted as API data.
+| `Location` | Where a diagnostic applies: document, element id, line, column, half-open span.
+| `Channel` | A declared telemetry channel: dot-namespaced name, minimum level, owning source.
+| `LogEvent` | A telemetry event emitted on a channel.
+| `Diagnostics` | A collection payload of `Diagnostic` objects.
+| `RelatedDiagnostic` | Inline object in `Diagnostic.related`: related code, message and location.
+|===
+
+=== Attribute types
+
+* *Primitives*: string, integer, number, boolean, object, array.
+* *Enums*: shared closed vocabularies (`severity`, `level`, `status`).
+* *Dictionary entries*: diagnostic codes namespaced per library, each with a
+  one-line summary, advisory default severity and optional documentation URL.
+* *Object references*: for example `Diagnostic.location` to `Location`, and
+  `Diagnostics.diagnostics[]` to `Diagnostic`.
+* *Arrays and maps*: `notes` (array of strings), `related` (array of
+  `RelatedDiagnostic`), `metadata`, `attributes` and `unmapped` (maps of
+  free-form JSON values).
+
+=== Requirement levels
+
+[cols="1,3",options="header"]
+|===
+| Level | Meaning
+| required | Must be present in a valid message (JSON Schema `required`).
+| recommended | Producers should populate it when meaningful; validators accept its absence.
+| optional | Free to omit or include.
+|===
+
+An at-least-one constraint is expressed with `minProperties`: a `Location`
+must contain at least one locating attribute.
+
+=== Single source of truth
+
+The schema repository (`precono-schema`)
+holds JSON Schema documents (draft 2020-12) for the core objects, the
+`enums.json` vocabulary, the shared `dictionary.json`, the profile metaschema
+and profile fragments. Every runtime embeds or loads the same schema
+documents and passes the same conformance vectors from
+`precono-testsuite`.
+
+* *One schema, many runtimes.* Runtimes do not invent their own model: they
+  validate against the shared schema and agree on all conformance cases.
+* *Emit-time validation.* Required attributes, enum membership and code
+  namespace ownership are checked when a library constructs a message --
+  fail fast in specs, not at the consumer.
+* *Adapters outside the core.* JSON, text, SARIF, LSP and OCSF-style
+  projections consume the neutral models.
+
+== Message shapes
+
+All message objects are JSON objects in snake_case.
+
+=== Diagnostic
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version. Runtimes materialise the default and always serialize it.
+| `code` | string, `^[A-Z][A-Z0-9_]*$` | required | Namespaced diagnostic code, e.g. `ACME_PARSE_ERROR`. The prefix is owned by the emitting library's profile.
+| `severity` | enum `severity` | required | `error`, `warning`, `info` or `hint`.
+| `message` | string | required | Human-readable message text.
+| `source` | string, `^[a-z][a-z0-9_]*$` | required | Library that emitted the diagnostic, e.g. `acme`, `globex`.
+| `status` | enum `status` | optional | Lifecycle status: `open`, `resolved`, `suppressed`.
+| `location` | `Location` | recommended | Where the problem applies.
+| `notes` | array of string | optional | Additional free-text notes.
+| `related` | array of `RelatedDiagnostic` | optional | Other diagnostics related to this one.
+| `correlation_id` | string (non-empty) | optional | Opaque identifier shared by diagnostics and log events from one operation.
+| `metadata` | object (free-form map) | optional | Namespaced extension attributes, e.g. `acme.record_id`.
+| `unmapped` | object (free-form map) | input-side bag | Unknown fields preserved verbatim.
+|===
+
+Unknown top-level fields are allowed (`additionalProperties: true`).
+
+=== RelatedDiagnostic
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `code` | string, `^[A-Z][A-Z0-9_]*$` | required | Diagnostic code of the related diagnostic.
+| `message` | string | optional | Human-readable message.
+| `location` | `Location` | optional | Location of the related diagnostic.
+|===
+
+=== Location
+
+Where a diagnostic applies within a document or input. At least one locating
+attribute must be present (`minProperties: 1`).
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `document` | string | optional | Document path or URI.
+| `element_id` | string | optional | Identifier of the element within the document.
+| `line` | integer >= 1 | optional | 1-based line number.
+| `column` | integer >= 1 | optional | 1-based column number.
+| `span` | object (`start`, `end`) | optional | Half-open character offset range, integers >= 0. No additional properties.
+|===
+
+=== Channel
+
+A declared logging or telemetry channel.
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `name` | string, dot-namespaced, e.g. `globex.compile` | required | `^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$`. The first segment is owned by the declaring profile.
+| `level` | enum `level` | required | Declared minimum level the channel emits; hosts filter events below it.
+| `source` | string, `^[a-z][a-z0-9_]*$` | required | Library that owns the channel.
+| `description` | string | optional | Human-readable description.
+|===
+
+=== LogEvent
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `timestamp` | string, RFC 3339 `date-time` | required | e.g. `2026-12-29T02:00:00Z`. Format is enforced by validators.
+| `channel` | string, dot-namespaced | required | Channel the event was emitted on.
+| `level` | enum `level` | required | Level of this event.
+| `message` | string | recommended | Human-readable event text.
+| `attributes` | object (free-form map) | optional | Structured event attributes.
+| `correlation_id` | string (non-empty) | optional | Ties events and diagnostics from one operation together.
+| `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
+|===
+
+=== Diagnostics
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `diagnostics` | array of `Diagnostic` | required | The diagnostics in this payload; may be empty.
+| `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
+|===
+
+=== Parse and serialize semantics
+
+The following rules are enforced identically by every runtime and tested by
+the conformance testsuite:
+
+* *Defaults.* `schema_version` is optional on input; parsing materialises
+  `0.1.0` when absent and serialization always writes it.
+* *Optional attributes.* Absent optional attributes stay absent; present
+  empty arrays (for example `notes: []`) stay present. Optionals are never
+  serialized as `null`.
+* *Round-trip.* Parsing followed by serialization deep-equals the canonical
+  output; serializing the parsed output again is idempotent.
+* *Recursion.* `Diagnostics` parsing applies the same defaults and `unmapped`
+  rules to each `Diagnostic` item.
+
+=== Unknown fields and unmapped
+
+`unmapped` preserves fields a newer emitter sent that the current schema does
+not know:
+
+. On parse: every unknown top-level field is captured into the model's
+  `unmapped` map. An explicit input `unmapped` object is merged into the same
+  map.
+. In memory: the model's `unmapped` map exposes those entries.
+. On serialize: `unmapped` entries are written back as *top-level* fields.
+  The literal `unmapped` key never appears on the wire. If an unmapped key
+  collides with a declared attribute, the declared attribute wins.
+
+[source,json]
+----
+{
+  "code": "ACME_PARSE_ERROR",
+  "severity": "error",
+  "message": "Unexpected token at line 1",
+  "source": "acme",
+  "future_field": { "a": 1 },
+  "future_flag": true
+}
+----
+
+Parsing this yields `unmapped` containing `future_field` and `future_flag`;
+serializing writes both fields back at the top level.
+
+=== Validation errors
+
+[cols="1,3",options="header"]
+|===
+| Field | Meaning
+| `pointer` | JSON Pointer (RFC 6901) into the validated input, relative to its root (`""` is the root). For a missing required property the pointer is the pointer of the *missing property* (e.g. `/code`, `/diagnostics/1/severity`).
+| `keyword` | The failed JSON Schema keyword (`type`, `required`, `enum`, `pattern`, `minLength`, `minimum`, `minProperties`, `format`, `additionalProperties`) or a Precono extension keyword (`namespace`, `const`, `unregistered_source`, `undeclared_extension`).
+| `message` | Optional human-readable text.
+|===
+
+The validator subset covers `type`, `required`, `properties`,
+`additionalProperties`, `items`, `enum`, `pattern` (regex search), `minLength`,
+`minimum`, `minProperties`, `format: date-time` (enforced RFC 3339) and file
+`$ref`s.
+
+=== Examples
+
+==== Diagnostic -- full
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "code": "VALIDATE_XREF_UNRESOLVED",
+  "severity": "warning",
+  "message": "Unresolved cross-reference to '#clause-5'.",
+  "source": "globex",
+  "status": "open",
+  "location": {
+    "document": "sources/doc-12345.adoc",
+    "element_id": "clause-5",
+    "line": 42,
+    "column": 3,
+    "span": { "start": 1200, "end": 1240 }
+  },
+  "notes": ["Check the anchor name."],
+  "related": [
+    {
+      "code": "DOC_XREF_UNRESOLVED",
+      "message": "Same target referenced here.",
+      "location": { "document": "sources/doc-12345.adoc", "line": 17, "column": 1 }
+    }
+  ],
+  "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
+  "metadata": {
+    "globex.document_type": "article",
+    "globex.profile": "docs",
+    "acme.record_id": "REC-12345"
+  }
+}
+----
+
+==== Channel
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "name": "globex.compile",
+  "level": "info",
+  "source": "globex",
+  "description": "Document compile pipeline progress."
+}
+----
+
+==== LogEvent
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "timestamp": "2026-12-29T02:00:00Z",
+  "channel": "globex.compile",
+  "level": "info",
+  "message": "Compiled document",
+  "attributes": { "document": "sources/doc-12345.adoc", "duration_ms": 1200 },
+  "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
+}
+----
+
+==== Diagnostics collection
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "diagnostics": [
+    {
+      "schema_version": "0.1.0",
+      "code": "ACME_PARSE_ERROR",
+      "severity": "error",
+      "message": "Unexpected token at line 1",
+      "source": "acme"
+    }
+  ]
+}
+----
+
+== Vocabulary
+
+=== Enums
+
+[cols="1,2,2",options="header"]
+|===
+| Enum | Values | Used by
+| `severity` | `error`, `warning`, `info`, `hint` | `Diagnostic.severity`, dictionary `default_severity`
+| `level` | `trace`, `debug`, `info`, `warn`, `error`, `fatal` | `Channel.level`, `LogEvent.level`
+| `status` | `open`, `resolved`, `suppressed` | `Diagnostic.status`
+|===
+
+Runtimes expose the vocabularies as constants (`Precono::SEVERITIES`,
+`Precono::LEVELS`, `Precono::STATUSES` in Ruby; `Severity::ALL`,
+`Level::ALL`, `Status::ALL` in Rust; `SEVERITIES`, `LEVELS`, `STATUSES`
+in Python and TypeScript). The conformance testsuite asserts that the
+runtime vocabularies equal `enums.json` and that every rejected test value
+fails validation with keyword `enum`.
+
+`level` is ordered from most to least verbose:
+`trace < debug < info < warn < error < fatal`. `warn` is deliberately
+spelled `warn` (not `warning`): it is the logging level vocabulary.
+Diagnostics use the separate `severity` vocabulary, whose second value is
+`warning`.
+
+=== Diagnostic-code dictionary
+
+Every diagnostic code is namespaced by the library that owns it. The
+schema ships a neutral example world:
+
+[cols="2,2,3",options="header"]
+|===
+| Namespace prefix | Source | Sample usage
+| `ACME_` | `acme` | Sample record-parsing library (`ACME_PARSE_ERROR`, ...)
+| `GLOBEX_`, `DOC_`, `VALIDATE_`, `TEMPLATE_` | `globex` | Sample document pipeline (compile, structure validation, templates)
+| `EXAMPLE_` | `example` | Illustrative profile showing every feature
+|===
+
+Each entry has the shape:
+
+[source,json]
+----
+{
+  "ACME_PARSE_ERROR": {
+    "source": "acme",
+    "default_severity": "error",
+    "summary": "Acme could not parse the input record.",
+    "doc_url": "https://www.precono.org/docs/"
+  }
+}
+----
+
+[cols="1,1,3",options="header"]
+|===
+| Field | Requirement | Description
+| `source` | required | Library that owns the code (matches a profile `source`).
+| `summary` | required | One-line description.
+| `default_severity` | optional | Advisory default severity for the code.
+| `doc_url` | optional | Link to the library's documentation for the code.
+|===
+
+=== Ownership
+
+* A code's namespace is the source's uppercased name plus `_` (`ACME_`),
+  extended by a profile's `code_prefixes` (`globex` owns `GLOBEX_`, `DOC_`,
+  `VALIDATE_`, `TEMPLATE_`).
+* A library must not emit code `OTHER_LIB_X` under its own source; the
+  profile-registry validator rejects it with `/code [namespace]`.
+* Profiles are views of the dictionary: every code in a profile's `codes`
+  must match its shared dictionary entry exactly (checked by
+  `ruby scripts/validate_schema.rb` in precono-schema).
+
+=== Adding a code
+
+. Add the entry to `schema/dictionary.json`.
+. Add the same entry to the owning library's `profiles/<library>.json`
+  (and the profile path to `manifest.json` if it is a new profile).
+. Run `ruby scripts/validate_schema.rb` in precono-schema.
+. Add conformance vectors if the code introduces a new behaviour.
+. Bump the schema's minor version (additive change).
+
+== Profiles and registry
+
+A profile is a library's contribution to the Precono registry. A deep
+toolchain has many libraries with different lifecycles; codes, attributes
+and channel names are owned by different libraries, so no single file owns
+them all. Profile fragments live in `precono-schema/profiles/<library>.json`
+and are validated against `schema/profile.schema.json`.
+
+=== Profile fields
+
+[cols="2,1,4",options="header"]
+|===
+| Field | Requirement | Description
+| `profile` | required | Profile name, `^[a-z][a-z0-9_]*$` (same namespace as `source`).
+| `source` | required | Value used in `Diagnostic.source` and `Channel.source` for this library.
+| `schema_version` | required | Precono schema SemVer the profile targets.
+| `profile_version` | optional, default `0.1.0` | SemVer of the profile itself.
+| `description` | optional | Human-readable description.
+| `code_prefixes` | optional | Diagnostic-code prefixes owned by the profile (`^[A-Z][A-Z0-9_]*_$`). Extends the implicit `SOURCE_`.
+| `codes` | optional | Diagnostic-code dictionary entries owned by the profile.
+| `extensions` | optional | Extension attributes the profile owns: key to `type`, `description`, `applies_to`.
+| `channels` | optional | Channels the profile declares: `name`, `level`, `source`, `description`.
+|===
+
+=== Namespace ownership lint
+
+[cols="4,1,2",options="header"]
+|===
+| Rule | Violation keyword | Pointer
+| Every code starts with `source` uppercased plus `_`, or one of `code_prefixes` | `namespace` | `/codes/<CODE>`
+| Every extension key is `<profile>.<attribute>` | `namespace` | `/extensions/<key>`
+| Every channel's first name segment equals `source` or `profile` | `namespace` | `/channels/<index>/name`
+| Every channel's `source` equals the profile's `source` | `const` | `/channels/<index>/source`
+|===
+
+=== Extension mechanism
+
+Extension attributes are carried in the `metadata` map of a `Diagnostic` and
+in `attributes` of a `LogEvent`, keyed as `<profile>.<attribute>`:
+
+[source,json]
+----
+{
+  "metadata": {
+    "acme.record_id": "REC-12345",
+    "globex.document_type": "article"
+  }
+}
+----
+
+An `extensions` declaration gives each attribute a JSON type (`string`,
+`integer`, `number`, `boolean`, `object`, `array`), an optional description,
+and the objects it `applies_to` (`Diagnostic`, `LogEvent`, `Channel`).
+
+Registry validation (`validate_with_registry`) runs schema validation, then
+the registry checks for a diagnostic:
+
+[cols="5,2,3",options="header"]
+|===
+| Rule | Violation keyword | Pointer
+| `source` must name a registered profile source; skip the code check when it does not | `unregistered_source` | `/source`
+| `code` must start with an allowed prefix of that source | `namespace` | `/code`
+| A namespaced `metadata` key (`<prefix>.<attribute>`) must be declared by some registered profile | `undeclared_extension` | `/metadata/<key>`
+| Its JSON value type must match the declared `type` | `type` | `/metadata/<key>`
+|===
+
+Extension lookup is across the merged registry; plain (unnamespaced)
+`metadata` keys are free-form and never rejected.
+
+=== Declaring a profile
+
+1. Copy `profiles/example.json` to `profiles/<library>.json` in
+   precono-schema and remove the illustrative entries.
+2. Fill in `source`, `code_prefixes`, `codes` (identical entries in
+   `schema/dictionary.json`), `extensions` and `channels`.
+3. Add the path to `profiles` in `manifest.json`.
+4. Run `ruby scripts/validate_schema.rb`.
+
+At runtime, the library exposes a read-only provider API: a small function
+or constant returning its profile fragment and declared channels. For
+example, in Ruby:
+
+[source,ruby]
+----
+module Acme
+  def self.precono_profile
+    PRECONO_PROFILE
+  end
+
+  def self.precono_channels
+    precono_profile["channels"]
+  end
+end
+----
+
+A library depends only on Precono (to construct validated `Diagnostic`,
+`Channel` and `LogEvent` value objects). It never depends on the host, and
+never on another library's profile. Emit-time validation enforces the
+essential part of ownership: the constructor rejects a diagnostic whose code
+does not match an allowed prefix, or whose severity is not in the shared
+enum.
+
+=== Host aggregation
+
+The host is the only component that sees many libraries. It queries
+provider APIs to collect the profile fragments of the providers it has
+loaded or was configured with, and builds a `Registry`:
+
+[source,ruby]
+----
+providers = [Acme.precono_profile, Globex.precono_profile]
+registry = Precono::Registry.new(providers)
+
+registry.sources     #=> ["acme", "globex"]
+registry.codes       # merged diagnostic-code dictionary
+registry.extensions  # merged extension declarations
+registry.channels    # every declared channel
+registry.validate("diagnostic", diagnostic.to_h)
+----
+
+The aggregate is generated, not hand-maintained: the code dictionary is the
+union of the profiles' `codes` (one view of `schema/dictionary.json`); the
+configurable channel list is the union of the profiles' declared channels;
+the extension declarations are the union of the profiles' `extensions`; and
+documentation can be generated from the same merged dictionary.
+
+Dependency direction is one-way: every library depends only on Precono, and
+the host depends on Precono and on the provider APIs. No library depends on
+the host.
+
+=== Per-Ractor loggers from frozen config
+
+The merged registry, profile fragments and channel declarations are
+immutable data. A host can build the registry once, deep-freeze it
+(`Precono::Registry` is frozen after construction) and pass it to worker
+Ractors. Each Ractor materialises its own logger from that frozen
+configuration instead of sharing a mutable logger object. See
+<<ractor-safety>>.
+
+== Versioning
+
+=== SemVer schema_version
+
+The Precono schema version is SemVer (`MAJOR.MINOR.PATCH`), currently
+*0.1.0*. It is carried in the models as the `schema_version` attribute, is
+optional on input, is materialised to the default by runtimes and is always
+serialized. Schema file identifiers are versioned
+(`https://precono.org/schema/0.1/<file>`). Profiles declare the schema
+version they target in `schema_version`. The conformance testsuite declares
+`suite_version` and `schema_version`.
+
+=== Change policy: additive
+
+[cols="4,1",options="header"]
+|===
+| Change | Bump
+| New optional attribute on an existing object | minor
+| New diagnostic code in the dictionary or a profile | minor
+| New profile fragment | minor
+| New channel declared by a profile | minor
+| New enum value | minor
+| New extension declaration | minor
+| New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning | major
+|===
+
+Minor releases are additive and backwards compatible: existing messages
+remain valid; consumers built for an older minor version tolerate messages
+from a newer emitter because unknown fields are preserved in `unmapped` (and
+written back on serialization); new codes from a newer library do not
+require the consumer to know them, because the schema only constrains the
+code's shape.
+
+Major releases (breaking changes) require explicit migration: consumers pin
+the `schema_version` major.minor they validate against and reject unknown
+majors rather than guessing.
+
+=== Pinning and compatibility checks
+
+* Runtimes pin the schema version they implement (`SCHEMA_VERSION`) and
+  embed or load the matching schema files.
+* The conformance testsuite manifest pins `schema_version`; each runtime's
+  conformance test asserts its `SCHEMA_VERSION` equals the manifest's.
+* Profile fragments state `schema_version` (target) and optionally
+  `profile_version`.
+* `ruby scripts/validate_schema.rb` in precono-schema enforces that every
+  schema enum, every profile's `schema_version` and the dictionary
+  `schema_version` match the manifest's version.
+
+=== Deprecation
+
+Before a code or attribute is ever removed (a major change):
+
+. Mark the dictionary entry `"deprecated": true` with a summary naming the
+  replacement (additive, minor version).
+. Keep emitting and accepting it for at least one minor cycle.
+. Remove it only in a major version.
+
+=== Testsuite versioning
+
+The shared vectors evolve with the schema: `suite_version` tracks the
+testsuite itself and `schema_version` pins the schema the vectors target.
+New vectors are additive. Every runtime must pass every vector for the
+pinned schema version.
+
+[[ractor-safety]]
+== Ractor safety
+
+Precono's Ruby runtime is designed for the Ractor stack: models are
+immutable, shareable value objects, and no mutable global state sits between
+Ractors.
+
+=== Frozen, shareable value objects
+
+* Models are `Data`-based value objects: `Precono::Diagnostic`,
+  `Precono::Location`, `Precono::Span`, `Precono::RelatedDiagnostic`,
+  `Precono::Channel`, `Precono::LogEvent` and `Precono::Diagnostics`.
+  `Data` instances are frozen at construction.
+* Constructors deep-freeze every nested value -- strings are frozen; arrays
+  and hashes are rebuilt and frozen recursively (`Precono::DeepFreeze`). A
+  parsed `Diagnostic` is therefore `Ractor.shareable?` even when it carries
+  `location`, `related`, `notes`, `metadata` and `unmapped`.
+* `Ractor.shareable?` holds for the enum vocabularies
+  (`Precono::SEVERITIES`, `Precono::LEVELS`, `Precono::STATUSES`) and for
+  `Precono::Registry` instances (frozen after construction, profiles
+  deep-frozen). `Violation` value objects returned by validation are frozen.
+* `Data.define` requires Ruby >= 3.2; the gem is stdlib-only (`json`).
+
+=== Stateless validation and immutable schema data
+
+Schema documents, enums and the profile metaschema are loaded once at
+require time into deeply frozen constants. There is no mutable cache, no
+memoized class variable and no global registry. Validation is stateless:
+`Precono.validate` builds nothing shared; it reads the frozen constants and
+returns fresh frozen violations. Calling validation and parsing inside a
+Ractor works.
+
+=== Per-Ractor loggers
+
+A logger is stateful (buffers, IO, level thresholds) and must not cross
+Ractors. Precono separates configuration from logger state:
+
+. The host builds the frozen, shareable configuration once -- the
+  `Precono::Registry` (merged channels, code dictionary, extension
+  declarations) and the host's frozen log configuration (selected channel
+  names, thresholds, correlation ids).
+. Each Ractor receives the frozen configuration and materialises its own
+  logger from it: a per-Ractor emitter that filters declared channels by
+  level and constructs `Precono::LogEvent` and `Precono::Diagnostic`
+  values.
+. Emitted messages are shareable value objects and can be moved out of the
+  Ractor or serialized to JSON there.
+
+The Ruby conformance suite (`spec/ractor_spec.rb`) asserts that parsed
+diagnostics are frozen and `Ractor.shareable?` including nested values, that
+channels, log events and collections are shareable, that a diagnostic can be
+moved to another Ractor and serialized there, and that validation and
+parsing run inside a Ractor.
+
+Ractor APIs remain experimental in Ruby 4.0; the runtime prints an
+experimental warning when a Ractor is spawned.
+
+== Export adapters
+
+Export adapters live outside the core. The core emits neutral `Diagnostic`,
+`Channel`, `LogEvent` and `Diagnostics` models; presenters and projections
+consume those models.
+
+=== JSON adapter
+
+Every model serializes to a JSON object. Serialization rules: `schema_version`
+is always present; optional attributes are omitted when absent, never
+`null`; unknown fields captured in `unmapped` are written back as top-level
+fields. Dispatch on the presence of `diagnostics` (a `Diagnostics` payload),
+`channel` plus `timestamp` (a `LogEvent`), `severity` plus `code` (a
+`Diagnostic`), or `name` plus `level` plus `source` (a `Channel`). For
+structured logs, one JSON object per line (NDJSON) is the natural stream
+format.
+
+=== Text presenter
+
+[source,text]
+----
+sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
+  note: Check the anchor name.
+  related: DOC_XREF_UNRESOLVED (sources/doc-12345.adoc:17:1)
+----
+
+* `<document>:<line>:<column>: <severity>[<code>]: <message>`
+* one indented line per `notes` entry
+* one indented line per `related` entry
+* `status` and `metadata` shown only in verbose mode
+* a `LogEvent` renders as
+  `<timestamp> <LEVEL> <channel> <message> <attributes as key=value>`
+
+=== SARIF projection
+
+[cols="2,3",options="header"]
+|===
+| Precono | SARIF 2.1.0
+| `code` | `ruleId` (and a `rules` entry with `id: code` and `shortDescription.text` from the dictionary)
+| `message` | `message.text`
+| `severity` `error` | `level: "error"`
+| `severity` `warning` | `level: "warning"`
+| `severity` `info`, `hint` | `level: "note"`
+| `location.document` | `artifactLocation.uri`
+| `location.line`, `location.column` | `region.startLine`, `region.startColumn`
+| `location.span` | `region.charOffset`, `region.charLength`
+| `notes` | appended lines of `message.text`
+| `related` | `relatedLocations` or additional `locations`
+| `correlation_id`, `metadata`, `source` | `properties.<key>`
+|===
+
+[source,json]
+----
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "host-tool",
+          "rules": [{ "id": "VALIDATE_XREF_UNRESOLVED" }]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VALIDATE_XREF_UNRESOLVED",
+          "level": "warning",
+          "message": { "text": "Unresolved cross-reference to '#clause-5'." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "sources/doc-12345.adoc" },
+                "region": { "startLine": 42, "startColumn": 3 }
+              }
+            }
+          ],
+          "properties": { "source": "globex", "correlation_id": "8d5f1c0e" }
+        }
+      ]
+    }
+  ]
+}
+----
+
+=== LSP projection
+
+[cols="2,3",options="header"]
+|===
+| Precono | LSP 3.17 Diagnostic
+| `message` | `message`
+| `severity` `error` | `severity: 1`
+| `severity` `warning` | `severity: 2`
+| `severity` `info` | `severity: 3`
+| `severity` `hint` | `severity: 4`
+| `code` | `code`
+| `source` | `source`
+| `location.line`, `column` (1-based) | `range.start.line = line - 1`, `range.start.character = column - 1` (0-based, UTF-16 code units)
+| `location.span` | convert offsets to `range.end` using the document text
+| `related` | `relatedInformation`
+| `metadata`, `correlation_id`, `status` | `data` (opaque to the client)
+|===
+
+[source,json]
+----
+{
+  "range": {
+    "start": { "line": 41, "character": 2 },
+    "end": { "line": 41, "character": 2 }
+  },
+  "severity": 2,
+  "code": "VALIDATE_XREF_UNRESOLVED",
+  "source": "globex",
+  "message": "Unresolved cross-reference to '#clause-5'."
+}
+----
+
+A `Location` without a line has no LSP range; such diagnostics go to a
+file-level diagnostic (from line 0 to the document end) or the host's output
+panel.
+
+=== OCSF-style mapping notes
+
+OCSF (Open Cybersecurity Schema Framework) is a security-telemetry schema.
+Precono adopted OCSF's meta-model structure, not its vocabulary. An optional
+OCSF event adapter lets Precono messages flow into OCSF or SIEM pipelines; it
+is a host-side adapter, never part of the core model.
+
+[cols="2,3",options="header"]
+|===
+| Precono | OCSF-style field
+| `message` | `message`
+| `correlation_id` | `correlation_uid`
+| `severity` `error` | `severity_id: 4` (High)
+| `severity` `warning` | `severity_id: 3` (Medium)
+| `severity` `info`, `hint` | `severity_id: 1` (Informational)
+| `level` `fatal` | `severity_id: 6` (Fatal)
+| `level` `error` | `severity_id: 4` (High)
+| `level` `warn` | `severity_id: 3` (Medium)
+| `level` `info`, `debug`, `trace` | `severity_id: 1` (Informational)
+| `status` `open` | `status_id: 1` (New)
+| `status` `resolved` | `status_id: 2` (Closed)
+| `status` `suppressed` | `status_id: 3` (Suppressed)
+| `timestamp` | `time` (Unix epoch milliseconds)
+| `channel` | event class or activity, or `metadata.log_name`
+| `attributes`, `metadata` | top-level OCSF attributes or `unmapped`
+| unknown Precono fields | OCSF `unmapped` map
+|===
+
+Notes: `class_uid`, `type_uid`, `activity_id` and `metadata.version` are
+OCSF-required and event-class specific -- the host supplies them.
+OpenTelemetry log pipelines can consume the same fields without OCSF
+(`severity` to `SeverityText` and `SeverityNumber`, `channel` to
+instrumentation scope or `event.name`, `correlation_id` to a trace or span
+correlation attribute, `attributes` to log record attributes). Keep the
+adapter lossless: any Precono field with no OCSF counterpart goes into the
+OCSF `unmapped` map or `additional_fields` rather than being dropped.
+
+== Conformance
+
+=== Tests
+
+The conformance testsuite (precono-testsuite) holds shared JSON vectors:
+`valid.json`, `invalid.json`, `roundtrip.json`, `unmapped.json`, `enums.json`
+and `profiles.json`. Every runtime runs every vector:
+
+* *valid*: input validates and parses;
+* *invalid*: input fails validation with the listed (pointer, keyword) pairs
+  and parse fails;
+* *roundtrip*: parse then serialize deep-equals the canonical output and is
+  idempotent;
+* *unmapped*: unknown fields captured in the model map and written back at
+  the top level;
+* *enums*: runtime vocabularies equal the schema enums and rejected values
+  fail with keyword `enum`;
+* *profiles*: profile-fragment metaschema and namespace lint, plus registry
+  validation.
+
+=== Runtimes
+
+[cols="2,3",options="header"]
+|===
+| Repository | Role
+| `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
+| `precono-testsuite` | Cross-runtime JSON conformance vectors.
+| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry.
+| `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
+| `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
+| `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite.
+| `precono.github.io` | Website.
+|===
+
+All repositories are licensed under the MIT License.

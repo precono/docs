@@ -1,0 +1,9 @@
+---
+metanorma:
+  source:
+    files:
+      - sources/precono-spec.adoc
+
+  collection:
+    organization: "Precono"
+    name: "Precono specifications"

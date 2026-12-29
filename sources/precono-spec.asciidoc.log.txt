@@ -1,0 +1,891 @@
+= Precono -- Diagnostics and logging channel contract
+:edition: 1.0
+:doctype: standard
+:docnumber: PS 0001
+:published-date: 2026-12-29
+:status: published
+:security: unrestricted
+:committee: Precono
+:committee-type: technical
+:imagesdir: images
+:mn-document-class: ribose
+:mn-output-extensions: xml,html,pdf,rxl
+:fullname: Ronald Tse
+:surname: Tse
+:givenname: Ronald
+:affiliation: Ribose
+:local-cache-only:
+:data-uri-image:
+:publisher: Ribose Inc.
+:pub-address: 167-169 Great Portland Street + \
+5th Floor + \
+London + \
+W1W 5PF + \
+United Kingdom
+
+== Introduction
+
+*Precono* is the shared core data model for harmonized diagnostics and
+logging channels in multi-library toolchains. The name comes from Latin
+_praeco_ -- herald, crier.
+
+Two kinds of message share one neutral, engine-independent contract:
+
+* a *Diagnostic*, carrying errors, warnings, info and hints as API data;
+* a *Channel* with its *LogEvent*s, carrying structured telemetry on
+dot-namespaced channels.
+
+The contract is schema-driven. One single source of truth defines the
+objects, enums, dictionary, profiles and extensions; every runtime is
+validated against it and against the same cross-runtime conformance
+vectors.
+
+=== Scope
+
+Precono standardizes:
+
+* the shapes and semantics of diagnostic messages and logging-channel
+  telemetry;
+* the shared closed vocabularies (pass:c,q,a,m,p[`severity`], pass:c,q,a,m,p[`level`], pass:c,q,a,m,p[`status`]) and the
+  namespaced diagnostic-code dictionary;
+* the mechanism by which a library declares a profile (its source value,
+  code prefixes, dictionary entries, extension attributes and channels),
+  and by which a host aggregates declared profiles into one registry;
+* the versioning and forward-compatibility policy;
+* the cross-runtime conformance vectors every implementation must pass.
+
+Out of scope: transport, storage, log sinks and user interfaces. Export
+adapters (JSON, text, SARIF, LSP, OCSF-style mapping) are projections of
+the neutral models, not part of the core.
+
+=== Design lineage
+
+Precono adopts the OCSF *meta-model structure*: JSON-authored definitions of
+objects composed of typed attributes, a shared dictionary and enums,
+requirement levels, profiles as mixin overlays, namespaced extensions, and
+semver versioning validated against a metaschema. It deliberately does not
+adopt OCSF's security-telemetry vocabulary: OCSF's mandatory event-class
+shape has no analogue for compiler diagnostics or channel configuration, and
+an OCSF event adapter is an optional export rather than the core model.
+
+== Meta-model
+
+=== Core objects
+
+[cols="1,3",options="header"]
+|===
+| Object | Purpose
+| pass:c,q,a,m,p[`Diagnostic`] | A single error, warning, info or hint emitted as API data.
+| pass:c,q,a,m,p[`Location`] | Where a diagnostic applies: document, element id, line, column, half-open span.
+| pass:c,q,a,m,p[`Channel`] | A declared telemetry channel: dot-namespaced name, minimum level, owning source.
+| pass:c,q,a,m,p[`LogEvent`] | A telemetry event emitted on a channel.
+| pass:c,q,a,m,p[`Diagnostics`] | A collection payload of pass:c,q,a,m,p[`Diagnostic`] objects.
+| pass:c,q,a,m,p[`RelatedDiagnostic`] | Inline object in pass:c,q,a,m,p[`Diagnostic.related`]: related code, message and location.
+|===
+
+=== Attribute types
+
+* *Primitives*: string, integer, number, boolean, object, array.
+* *Enums*: shared closed vocabularies (pass:c,q,a,m,p[`severity`], pass:c,q,a,m,p[`level`], pass:c,q,a,m,p[`status`]).
+* *Dictionary entries*: diagnostic codes namespaced per library, each with a
+  one-line summary, advisory default severity and optional documentation URL.
+* *Object references*: for example pass:c,q,a,m,p[`Diagnostic.location`] to pass:c,q,a,m,p[`Location`], and
+  pass:c,q,a,m,p[`Diagnostics.diagnostics[\]`] to pass:c,q,a,m,p[`Diagnostic`].
+* *Arrays and maps*: pass:c,q,a,m,p[`notes`] (array of strings), pass:c,q,a,m,p[`related`] (array of
+  pass:c,q,a,m,p[`RelatedDiagnostic`]), pass:c,q,a,m,p[`metadata`], pass:c,q,a,m,p[`attributes`] and pass:c,q,a,m,p[`unmapped`] (maps of
+  free-form JSON values).
+
+=== Requirement levels
+
+[cols="1,3",options="header"]
+|===
+| Level | Meaning
+| required | Must be present in a valid message (JSON Schema pass:c,q,a,m,p[`required`]).
+| recommended | Producers should populate it when meaningful; validators accept its absence.
+| optional | Free to omit or include.
+|===
+
+An at-least-one constraint is expressed with pass:c,q,a,m,p[`minProperties`]: a pass:c,q,a,m,p[`Location`]
+must contain at least one locating attribute.
+
+=== Single source of truth
+
+The schema repository (pass:c,q,a,m,p[`precono-schema`])
+holds JSON Schema documents (draft 2020-12) for the core objects, the
+pass:c,q,a,m,p[`enums.json`] vocabulary, the shared pass:c,q,a,m,p[`dictionary.json`], the profile metaschema
+and profile fragments. Every runtime embeds or loads the same schema
+documents and passes the same conformance vectors from
+pass:c,q,a,m,p[`precono-testsuite`].
+
+* *One schema, many runtimes.* Runtimes do not invent their own model: they
+  validate against the shared schema and agree on all conformance cases.
+* *Emit-time validation.* Required attributes, enum membership and code
+  namespace ownership are checked when a library constructs a message --
+  fail fast in specs, not at the consumer.
+* *Adapters outside the core.* JSON, text, SARIF, LSP and OCSF-style
+  projections consume the neutral models.
+
+== Message shapes
+
+All message objects are JSON objects in snake_case.
+
+=== Diagnostic
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`schema_version`] | string (SemVer) | optional, default pass:c,q,a,m,p[`0.1.0`] | Precono schema version. Runtimes materialise the default and always serialize it.
+| pass:c,q,a,m,p[`code`] | string, pass:c,q,a,m,p[`^[A-Z\][A-Z0-9_\]*$`] | required | Namespaced diagnostic code, e.g. pass:c,q,a,m,p[`ACME_PARSE_ERROR`]. The prefix is owned by the emitting library's profile.
+| pass:c,q,a,m,p[`severity`] | enum pass:c,q,a,m,p[`severity`] | required | pass:c,q,a,m,p[`error`], pass:c,q,a,m,p[`warning`], pass:c,q,a,m,p[`info`] or pass:c,q,a,m,p[`hint`].
+| pass:c,q,a,m,p[`message`] | string | required | Human-readable message text.
+| pass:c,q,a,m,p[`source`] | string, pass:c,q,a,m,p[`^[a-z\][a-z0-9_\]*$`] | required | Library that emitted the diagnostic, e.g. pass:c,q,a,m,p[`acme`], pass:c,q,a,m,p[`globex`].
+| pass:c,q,a,m,p[`status`] | enum pass:c,q,a,m,p[`status`] | optional | Lifecycle status: pass:c,q,a,m,p[`open`], pass:c,q,a,m,p[`resolved`], pass:c,q,a,m,p[`suppressed`].
+| pass:c,q,a,m,p[`location`] | pass:c,q,a,m,p[`Location`] | recommended | Where the problem applies.
+| pass:c,q,a,m,p[`notes`] | array of string | optional | Additional free-text notes.
+| pass:c,q,a,m,p[`related`] | array of pass:c,q,a,m,p[`RelatedDiagnostic`] | optional | Other diagnostics related to this one.
+| pass:c,q,a,m,p[`correlation_id`] | string (non-empty) | optional | Opaque identifier shared by diagnostics and log events from one operation.
+| pass:c,q,a,m,p[`metadata`] | object (free-form map) | optional | Namespaced extension attributes, e.g. pass:c,q,a,m,p[`acme.record_id`].
+| pass:c,q,a,m,p[`unmapped`] | object (free-form map) | input-side bag | Unknown fields preserved verbatim.
+|===
+
+Unknown top-level fields are allowed (pass:c,q,a,m,p[`additionalProperties: true`]).
+
+=== RelatedDiagnostic
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`code`] | string, pass:c,q,a,m,p[`^[A-Z\][A-Z0-9_\]*$`] | required | Diagnostic code of the related diagnostic.
+| pass:c,q,a,m,p[`message`] | string | optional | Human-readable message.
+| pass:c,q,a,m,p[`location`] | pass:c,q,a,m,p[`Location`] | optional | Location of the related diagnostic.
+|===
+
+=== Location
+
+Where a diagnostic applies within a document or input. At least one locating
+attribute must be present (pass:c,q,a,m,p[`minProperties: 1`]).
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`document`] | string | optional | Document path or URI.
+| pass:c,q,a,m,p[`element_id`] | string | optional | Identifier of the element within the document.
+| pass:c,q,a,m,p[`line`] | integer >= 1 | optional | 1-based line number.
+| pass:c,q,a,m,p[`column`] | integer >= 1 | optional | 1-based column number.
+| pass:c,q,a,m,p[`span`] | object (pass:c,q,a,m,p[`start`], pass:c,q,a,m,p[`end`]) | optional | Half-open character offset range, integers >= 0. No additional properties.
+|===
+
+=== Channel
+
+A declared logging or telemetry channel.
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`schema_version`] | string (SemVer) | optional, default pass:c,q,a,m,p[`0.1.0`] | Precono schema version.
+| pass:c,q,a,m,p[`name`] | string, dot-namespaced, e.g. pass:c,q,a,m,p[`globex.compile`] | required | pass:c,q,a,m,p[`^[a-z\][a-z0-9_\]*(\.[a-z\][a-z0-9_\]*)+$`]. The first segment is owned by the declaring profile.
+| pass:c,q,a,m,p[`level`] | enum pass:c,q,a,m,p[`level`] | required | Declared minimum level the channel emits; hosts filter events below it.
+| pass:c,q,a,m,p[`source`] | string, pass:c,q,a,m,p[`^[a-z\][a-z0-9_\]*$`] | required | Library that owns the channel.
+| pass:c,q,a,m,p[`description`] | string | optional | Human-readable description.
+|===
+
+=== LogEvent
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`schema_version`] | string (SemVer) | optional, default pass:c,q,a,m,p[`0.1.0`] | Precono schema version.
+| pass:c,q,a,m,p[`timestamp`] | string, RFC 3339 pass:c,q,a,m,p[`date-time`] | required | e.g. pass:c,q,a,m,p[`2026-12-29T02:00:00Z`]. Format is enforced by validators.
+| pass:c,q,a,m,p[`channel`] | string, dot-namespaced | required | Channel the event was emitted on.
+| pass:c,q,a,m,p[`level`] | enum pass:c,q,a,m,p[`level`] | required | Level of this event.
+| pass:c,q,a,m,p[`message`] | string | recommended | Human-readable event text.
+| pass:c,q,a,m,p[`attributes`] | object (free-form map) | optional | Structured event attributes.
+| pass:c,q,a,m,p[`correlation_id`] | string (non-empty) | optional | Ties events and diagnostics from one operation together.
+| pass:c,q,a,m,p[`unmapped`] | object | input-side bag | Unknown fields preserved verbatim.
+|===
+
+=== Diagnostics
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| pass:c,q,a,m,p[`schema_version`] | string (SemVer) | optional, default pass:c,q,a,m,p[`0.1.0`] | Precono schema version.
+| pass:c,q,a,m,p[`diagnostics`] | array of pass:c,q,a,m,p[`Diagnostic`] | required | The diagnostics in this payload; may be empty.
+| pass:c,q,a,m,p[`unmapped`] | object | input-side bag | Unknown fields preserved verbatim.
+|===
+
+=== Parse and serialize semantics
+
+The following rules are enforced identically by every runtime and tested by
+the conformance testsuite:
+
+* *Defaults.* pass:c,q,a,m,p[`schema_version`] is optional on input; parsing materialises
+  pass:c,q,a,m,p[`0.1.0`] when absent and serialization always writes it.
+* *Optional attributes.* Absent optional attributes stay absent; present
+  empty arrays (for example pass:c,q,a,m,p[`notes: [\]`]) stay present. Optionals are never
+  serialized as pass:c,q,a,m,p[`null`].
+* *Round-trip.* Parsing followed by serialization deep-equals the canonical
+  output; serializing the parsed output again is idempotent.
+* *Recursion.* pass:c,q,a,m,p[`Diagnostics`] parsing applies the same defaults and pass:c,q,a,m,p[`unmapped`]
+  rules to each pass:c,q,a,m,p[`Diagnostic`] item.
+
+=== Unknown fields and unmapped
+
+pass:c,q,a,m,p[`unmapped`] preserves fields a newer emitter sent that the current schema does
+not know:
+
+. On parse: every unknown top-level field is captured into the model's
+  pass:c,q,a,m,p[`unmapped`] map. An explicit input pass:c,q,a,m,p[`unmapped`] object is merged into the same
+  map.
+. In memory: the model's pass:c,q,a,m,p[`unmapped`] map exposes those entries.
+. On serialize: pass:c,q,a,m,p[`unmapped`] entries are written back as *top-level* fields.
+  The literal pass:c,q,a,m,p[`unmapped`] key never appears on the wire. If an unmapped key
+  collides with a declared attribute, the declared attribute wins.
+
+[source,json]
+----
+{
+  "code": "ACME_PARSE_ERROR",
+  "severity": "error",
+  "message": "Unexpected token at line 1",
+  "source": "acme",
+  "future_field": { "a": 1 },
+  "future_flag": true
+}
+----
+
+Parsing this yields pass:c,q,a,m,p[`unmapped`] containing pass:c,q,a,m,p[`future_field`] and pass:c,q,a,m,p[`future_flag`];
+serializing writes both fields back at the top level.
+
+=== Validation errors
+
+[cols="1,3",options="header"]
+|===
+| Field | Meaning
+| pass:c,q,a,m,p[`pointer`] | JSON Pointer (RFC 6901) into the validated input, relative to its root (pass:c,q,a,m,p[`""`] is the root). For a missing required property the pointer is the pointer of the *missing property* (e.g. pass:c,q,a,m,p[`/code`], pass:c,q,a,m,p[`/diagnostics/1/severity`]).
+| pass:c,q,a,m,p[`keyword`] | The failed JSON Schema keyword (pass:c,q,a,m,p[`type`], pass:c,q,a,m,p[`required`], pass:c,q,a,m,p[`enum`], pass:c,q,a,m,p[`pattern`], pass:c,q,a,m,p[`minLength`], pass:c,q,a,m,p[`minimum`], pass:c,q,a,m,p[`minProperties`], pass:c,q,a,m,p[`format`], pass:c,q,a,m,p[`additionalProperties`]) or a Precono extension keyword (pass:c,q,a,m,p[`namespace`], pass:c,q,a,m,p[`const`], pass:c,q,a,m,p[`unregistered_source`], pass:c,q,a,m,p[`undeclared_extension`]).
+| pass:c,q,a,m,p[`message`] | Optional human-readable text.
+|===
+
+The validator subset covers pass:c,q,a,m,p[`type`], pass:c,q,a,m,p[`required`], pass:c,q,a,m,p[`properties`],
+pass:c,q,a,m,p[`additionalProperties`], pass:c,q,a,m,p[`items`], pass:c,q,a,m,p[`enum`], pass:c,q,a,m,p[`pattern`] (regex search), pass:c,q,a,m,p[`minLength`],
+pass:c,q,a,m,p[`minimum`], pass:c,q,a,m,p[`minProperties`], pass:c,q,a,m,p[`format: date-time`] (enforced RFC 3339) and file
+pass:c,q,a,m,p[`$ref`]s.
+
+=== Examples
+
+==== Diagnostic -- full
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "code": "VALIDATE_XREF_UNRESOLVED",
+  "severity": "warning",
+  "message": "Unresolved cross-reference to '#clause-5'.",
+  "source": "globex",
+  "status": "open",
+  "location": {
+    "document": "sources/doc-12345.adoc",
+    "element_id": "clause-5",
+    "line": 42,
+    "column": 3,
+    "span": { "start": 1200, "end": 1240 }
+  },
+  "notes": ["Check the anchor name."],
+  "related": [
+    {
+      "code": "DOC_XREF_UNRESOLVED",
+      "message": "Same target referenced here.",
+      "location": { "document": "sources/doc-12345.adoc", "line": 17, "column": 1 }
+    }
+  ],
+  "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
+  "metadata": {
+    "globex.document_type": "article",
+    "globex.profile": "docs",
+    "acme.record_id": "REC-12345"
+  }
+}
+----
+
+==== Channel
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "name": "globex.compile",
+  "level": "info",
+  "source": "globex",
+  "description": "Document compile pipeline progress."
+}
+----
+
+==== LogEvent
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "timestamp": "2026-12-29T02:00:00Z",
+  "channel": "globex.compile",
+  "level": "info",
+  "message": "Compiled document",
+  "attributes": { "document": "sources/doc-12345.adoc", "duration_ms": 1200 },
+  "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001"
+}
+----
+
+==== Diagnostics collection
+
+[source,json]
+----
+{
+  "schema_version": "0.1.0",
+  "diagnostics": [
+    {
+      "schema_version": "0.1.0",
+      "code": "ACME_PARSE_ERROR",
+      "severity": "error",
+      "message": "Unexpected token at line 1",
+      "source": "acme"
+    }
+  ]
+}
+----
+
+== Vocabulary
+
+=== Enums
+
+[cols="1,2,2",options="header"]
+|===
+| Enum | Values | Used by
+| pass:c,q,a,m,p[`severity`] | pass:c,q,a,m,p[`error`], pass:c,q,a,m,p[`warning`], pass:c,q,a,m,p[`info`], pass:c,q,a,m,p[`hint`] | pass:c,q,a,m,p[`Diagnostic.severity`], dictionary pass:c,q,a,m,p[`default_severity`]
+| pass:c,q,a,m,p[`level`] | pass:c,q,a,m,p[`trace`], pass:c,q,a,m,p[`debug`], pass:c,q,a,m,p[`info`], pass:c,q,a,m,p[`warn`], pass:c,q,a,m,p[`error`], pass:c,q,a,m,p[`fatal`] | pass:c,q,a,m,p[`Channel.level`], pass:c,q,a,m,p[`LogEvent.level`]
+| pass:c,q,a,m,p[`status`] | pass:c,q,a,m,p[`open`], pass:c,q,a,m,p[`resolved`], pass:c,q,a,m,p[`suppressed`] | pass:c,q,a,m,p[`Diagnostic.status`]
+|===
+
+Runtimes expose the vocabularies as constants (pass:c,q,a,m,p[`Precono::SEVERITIES`],
+pass:c,q,a,m,p[`Precono::LEVELS`], pass:c,q,a,m,p[`Precono::STATUSES`] in Ruby; pass:c,q,a,m,p[`Severity::ALL`],
+pass:c,q,a,m,p[`Level::ALL`], pass:c,q,a,m,p[`Status::ALL`] in Rust; pass:c,q,a,m,p[`SEVERITIES`], pass:c,q,a,m,p[`LEVELS`], pass:c,q,a,m,p[`STATUSES`]
+in Python and TypeScript). The conformance testsuite asserts that the
+runtime vocabularies equal pass:c,q,a,m,p[`enums.json`] and that every rejected test value
+fails validation with keyword pass:c,q,a,m,p[`enum`].
+
+pass:c,q,a,m,p[`level`] is ordered from most to least verbose:
+pass:c,q,a,m,p[`trace < debug < info < warn < error < fatal`]. pass:c,q,a,m,p[`warn`] is deliberately
+spelled pass:c,q,a,m,p[`warn`] (not pass:c,q,a,m,p[`warning`]): it is the logging level vocabulary.
+Diagnostics use the separate pass:c,q,a,m,p[`severity`] vocabulary, whose second value is
+pass:c,q,a,m,p[`warning`].
+
+=== Diagnostic-code dictionary
+
+Every diagnostic code is namespaced by the library that owns it. The
+schema ships a neutral example world:
+
+[cols="2,2,3",options="header"]
+|===
+| Namespace prefix | Source | Sample usage
+| pass:c,q,a,m,p[`ACME_`] | pass:c,q,a,m,p[`acme`] | Sample record-parsing library (pass:c,q,a,m,p[`ACME_PARSE_ERROR`], ...)
+| pass:c,q,a,m,p[`GLOBEX_`], pass:c,q,a,m,p[`DOC_`], pass:c,q,a,m,p[`VALIDATE_`], pass:c,q,a,m,p[`TEMPLATE_`] | pass:c,q,a,m,p[`globex`] | Sample document pipeline (compile, structure validation, templates)
+| pass:c,q,a,m,p[`EXAMPLE_`] | pass:c,q,a,m,p[`example`] | Illustrative profile showing every feature
+|===
+
+Each entry has the shape:
+
+[source,json]
+----
+{
+  "ACME_PARSE_ERROR": {
+    "source": "acme",
+    "default_severity": "error",
+    "summary": "Acme could not parse the input record.",
+    "doc_url": "https://www.precono.org/docs/"
+  }
+}
+----
+
+[cols="1,1,3",options="header"]
+|===
+| Field | Requirement | Description
+| pass:c,q,a,m,p[`source`] | required | Library that owns the code (matches a profile pass:c,q,a,m,p[`source`]).
+| pass:c,q,a,m,p[`summary`] | required | One-line description.
+| pass:c,q,a,m,p[`default_severity`] | optional | Advisory default severity for the code.
+| pass:c,q,a,m,p[`doc_url`] | optional | Link to the library's documentation for the code.
+|===
+
+=== Ownership
+
+* A code's namespace is the source's uppercased name plus pass:c,q,a,m,p[`_`] (pass:c,q,a,m,p[`ACME_`]),
+  extended by a profile's pass:c,q,a,m,p[`code_prefixes`] (pass:c,q,a,m,p[`globex`] owns pass:c,q,a,m,p[`GLOBEX_`], pass:c,q,a,m,p[`DOC_`],
+  pass:c,q,a,m,p[`VALIDATE_`], pass:c,q,a,m,p[`TEMPLATE_`]).
+* A library must not emit code pass:c,q,a,m,p[`OTHER_LIB_X`] under its own source; the
+  profile-registry validator rejects it with pass:c,q,a,m,p[`/code [namespace\]`].
+* Profiles are views of the dictionary: every code in a profile's pass:c,q,a,m,p[`codes`]
+  must match its shared dictionary entry exactly (checked by
+  pass:c,q,a,m,p[`ruby scripts/validate_schema.rb`] in precono-schema).
+
+=== Adding a code
+
+. Add the entry to pass:c,q,a,m,p[`schema/dictionary.json`].
+. Add the same entry to the owning library's pass:c,q,a,m,p[`profiles/<library>.json`]
+  (and the profile path to pass:c,q,a,m,p[`manifest.json`] if it is a new profile).
+. Run pass:c,q,a,m,p[`ruby scripts/validate_schema.rb`] in precono-schema.
+. Add conformance vectors if the code introduces a new behaviour.
+. Bump the schema's minor version (additive change).
+
+== Profiles and registry
+
+A profile is a library's contribution to the Precono registry. A deep
+toolchain has many libraries with different lifecycles; codes, attributes
+and channel names are owned by different libraries, so no single file owns
+them all. Profile fragments live in pass:c,q,a,m,p[`precono-schema/profiles/<library>.json`]
+and are validated against pass:c,q,a,m,p[`schema/profile.schema.json`].
+
+=== Profile fields
+
+[cols="2,1,4",options="header"]
+|===
+| Field | Requirement | Description
+| pass:c,q,a,m,p[`profile`] | required | Profile name, pass:c,q,a,m,p[`^[a-z\][a-z0-9_\]*$`] (same namespace as pass:c,q,a,m,p[`source`]).
+| pass:c,q,a,m,p[`source`] | required | Value used in pass:c,q,a,m,p[`Diagnostic.source`] and pass:c,q,a,m,p[`Channel.source`] for this library.
+| pass:c,q,a,m,p[`schema_version`] | required | Precono schema SemVer the profile targets.
+| pass:c,q,a,m,p[`profile_version`] | optional, default pass:c,q,a,m,p[`0.1.0`] | SemVer of the profile itself.
+| pass:c,q,a,m,p[`description`] | optional | Human-readable description.
+| pass:c,q,a,m,p[`code_prefixes`] | optional | Diagnostic-code prefixes owned by the profile (pass:c,q,a,m,p[`^[A-Z\][A-Z0-9_\]*_$`]). Extends the implicit pass:c,q,a,m,p[`SOURCE_`].
+| pass:c,q,a,m,p[`codes`] | optional | Diagnostic-code dictionary entries owned by the profile.
+| pass:c,q,a,m,p[`extensions`] | optional | Extension attributes the profile owns: key to pass:c,q,a,m,p[`type`], pass:c,q,a,m,p[`description`], pass:c,q,a,m,p[`applies_to`].
+| pass:c,q,a,m,p[`channels`] | optional | Channels the profile declares: pass:c,q,a,m,p[`name`], pass:c,q,a,m,p[`level`], pass:c,q,a,m,p[`source`], pass:c,q,a,m,p[`description`].
+|===
+
+=== Namespace ownership lint
+
+[cols="4,1,2",options="header"]
+|===
+| Rule | Violation keyword | Pointer
+| Every code starts with pass:c,q,a,m,p[`source`] uppercased plus pass:c,q,a,m,p[`_`], or one of pass:c,q,a,m,p[`code_prefixes`] | pass:c,q,a,m,p[`namespace`] | pass:c,q,a,m,p[`/codes/<CODE>`]
+| Every extension key is pass:c,q,a,m,p[`<profile>.<attribute>`] | pass:c,q,a,m,p[`namespace`] | pass:c,q,a,m,p[`/extensions/<key>`]
+| Every channel's first name segment equals pass:c,q,a,m,p[`source`] or pass:c,q,a,m,p[`profile`] | pass:c,q,a,m,p[`namespace`] | pass:c,q,a,m,p[`/channels/<index>/name`]
+| Every channel's pass:c,q,a,m,p[`source`] equals the profile's pass:c,q,a,m,p[`source`] | pass:c,q,a,m,p[`const`] | pass:c,q,a,m,p[`/channels/<index>/source`]
+|===
+
+=== Extension mechanism
+
+Extension attributes are carried in the pass:c,q,a,m,p[`metadata`] map of a pass:c,q,a,m,p[`Diagnostic`] and
+in pass:c,q,a,m,p[`attributes`] of a pass:c,q,a,m,p[`LogEvent`], keyed as pass:c,q,a,m,p[`<profile>.<attribute>`]:
+
+[source,json]
+----
+{
+  "metadata": {
+    "acme.record_id": "REC-12345",
+    "globex.document_type": "article"
+  }
+}
+----
+
+An pass:c,q,a,m,p[`extensions`] declaration gives each attribute a JSON type (pass:c,q,a,m,p[`string`],
+pass:c,q,a,m,p[`integer`], pass:c,q,a,m,p[`number`], pass:c,q,a,m,p[`boolean`], pass:c,q,a,m,p[`object`], pass:c,q,a,m,p[`array`]), an optional description,
+and the objects it pass:c,q,a,m,p[`applies_to`] (pass:c,q,a,m,p[`Diagnostic`], pass:c,q,a,m,p[`LogEvent`], pass:c,q,a,m,p[`Channel`]).
+
+Registry validation (pass:c,q,a,m,p[`validate_with_registry`]) runs schema validation, then
+the registry checks for a diagnostic:
+
+[cols="5,2,3",options="header"]
+|===
+| Rule | Violation keyword | Pointer
+| pass:c,q,a,m,p[`source`] must name a registered profile source; skip the code check when it does not | pass:c,q,a,m,p[`unregistered_source`] | pass:c,q,a,m,p[`/source`]
+| pass:c,q,a,m,p[`code`] must start with an allowed prefix of that source | pass:c,q,a,m,p[`namespace`] | pass:c,q,a,m,p[`/code`]
+| A namespaced pass:c,q,a,m,p[`metadata`] key (pass:c,q,a,m,p[`<prefix>.<attribute>`]) must be declared by some registered profile | pass:c,q,a,m,p[`undeclared_extension`] | pass:c,q,a,m,p[`/metadata/<key>`]
+| Its JSON value type must match the declared pass:c,q,a,m,p[`type`] | pass:c,q,a,m,p[`type`] | pass:c,q,a,m,p[`/metadata/<key>`]
+|===
+
+Extension lookup is across the merged registry; plain (unnamespaced)
+pass:c,q,a,m,p[`metadata`] keys are free-form and never rejected.
+
+=== Declaring a profile
+
+1. Copy pass:c,q,a,m,p[`profiles/example.json`] to pass:c,q,a,m,p[`profiles/<library>.json`] in
+   precono-schema and remove the illustrative entries.
+2. Fill in pass:c,q,a,m,p[`source`], pass:c,q,a,m,p[`code_prefixes`], pass:c,q,a,m,p[`codes`] (identical entries in
+   pass:c,q,a,m,p[`schema/dictionary.json`]), pass:c,q,a,m,p[`extensions`] and pass:c,q,a,m,p[`channels`].
+3. Add the path to pass:c,q,a,m,p[`profiles`] in pass:c,q,a,m,p[`manifest.json`].
+4. Run pass:c,q,a,m,p[`ruby scripts/validate_schema.rb`].
+
+At runtime, the library exposes a read-only provider API: a small function
+or constant returning its profile fragment and declared channels. For
+example, in Ruby:
+
+[source,ruby]
+----
+module Acme
+  def self.precono_profile
+    PRECONO_PROFILE
+  end
+
+  def self.precono_channels
+    precono_profile["channels"]
+  end
+end
+----
+
+A library depends only on Precono (to construct validated pass:c,q,a,m,p[`Diagnostic`],
+pass:c,q,a,m,p[`Channel`] and pass:c,q,a,m,p[`LogEvent`] value objects). It never depends on the host, and
+never on another library's profile. Emit-time validation enforces the
+essential part of ownership: the constructor rejects a diagnostic whose code
+does not match an allowed prefix, or whose severity is not in the shared
+enum.
+
+=== Host aggregation
+
+The host is the only component that sees many libraries. It queries
+provider APIs to collect the profile fragments of the providers it has
+loaded or was configured with, and builds a pass:c,q,a,m,p[`Registry`]:
+
+[source,ruby]
+----
+providers = [Acme.precono_profile, Globex.precono_profile]
+registry = Precono::Registry.new(providers)
+
+registry.sources     #=> ["acme", "globex"]
+registry.codes       # merged diagnostic-code dictionary
+registry.extensions  # merged extension declarations
+registry.channels    # every declared channel
+registry.validate("diagnostic", diagnostic.to_h)
+----
+
+The aggregate is generated, not hand-maintained: the code dictionary is the
+union of the profiles' pass:c,q,a,m,p[`codes`] (one view of pass:c,q,a,m,p[`schema/dictionary.json`]); the
+configurable channel list is the union of the profiles' declared channels;
+the extension declarations are the union of the profiles' pass:c,q,a,m,p[`extensions`]; and
+documentation can be generated from the same merged dictionary.
+
+Dependency direction is one-way: every library depends only on Precono, and
+the host depends on Precono and on the provider APIs. No library depends on
+the host.
+
+=== Per-Ractor loggers from frozen config
+
+The merged registry, profile fragments and channel declarations are
+immutable data. A host can build the registry once, deep-freeze it
+(pass:c,q,a,m,p[`Precono::Registry`] is frozen after construction) and pass it to worker
+Ractors. Each Ractor materialises its own logger from that frozen
+configuration instead of sharing a mutable logger object. See
+<<ractor-safety>>.
+
+== Versioning
+
+=== SemVer schema_version
+
+The Precono schema version is SemVer (pass:c,q,a,m,p[`MAJOR.MINOR.PATCH`]), currently
+*0.1.0*. It is carried in the models as the pass:c,q,a,m,p[`schema_version`] attribute, is
+optional on input, is materialised to the default by runtimes and is always
+serialized. Schema file identifiers are versioned
+(pass:c,q,a,m,p[`https://precono.org/schema/0.1/<file>`]). Profiles declare the schema
+version they target in pass:c,q,a,m,p[`schema_version`]. The conformance testsuite declares
+pass:c,q,a,m,p[`suite_version`] and pass:c,q,a,m,p[`schema_version`].
+
+=== Change policy: additive
+
+[cols="4,1",options="header"]
+|===
+| Change | Bump
+| New optional attribute on an existing object | minor
+| New diagnostic code in the dictionary or a profile | minor
+| New profile fragment | minor
+| New channel declared by a profile | minor
+| New enum value | minor
+| New extension declaration | minor
+| New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning | major
+|===
+
+Minor releases are additive and backwards compatible: existing messages
+remain valid; consumers built for an older minor version tolerate messages
+from a newer emitter because unknown fields are preserved in pass:c,q,a,m,p[`unmapped`] (and
+written back on serialization); new codes from a newer library do not
+require the consumer to know them, because the schema only constrains the
+code's shape.
+
+Major releases (breaking changes) require explicit migration: consumers pin
+the pass:c,q,a,m,p[`schema_version`] major.minor they validate against and reject unknown
+majors rather than guessing.
+
+=== Pinning and compatibility checks
+
+* Runtimes pin the schema version they implement (pass:c,q,a,m,p[`SCHEMA_VERSION`]) and
+  embed or load the matching schema files.
+* The conformance testsuite manifest pins pass:c,q,a,m,p[`schema_version`]; each runtime's
+  conformance test asserts its pass:c,q,a,m,p[`SCHEMA_VERSION`] equals the manifest's.
+* Profile fragments state pass:c,q,a,m,p[`schema_version`] (target) and optionally
+  pass:c,q,a,m,p[`profile_version`].
+* pass:c,q,a,m,p[`ruby scripts/validate_schema.rb`] in precono-schema enforces that every
+  schema enum, every profile's pass:c,q,a,m,p[`schema_version`] and the dictionary
+  pass:c,q,a,m,p[`schema_version`] match the manifest's version.
+
+=== Deprecation
+
+Before a code or attribute is ever removed (a major change):
+
+. Mark the dictionary entry pass:c,q,a,m,p[`"deprecated": true`] with a summary naming the
+  replacement (additive, minor version).
+. Keep emitting and accepting it for at least one minor cycle.
+. Remove it only in a major version.
+
+=== Testsuite versioning
+
+The shared vectors evolve with the schema: pass:c,q,a,m,p[`suite_version`] tracks the
+testsuite itself and pass:c,q,a,m,p[`schema_version`] pins the schema the vectors target.
+New vectors are additive. Every runtime must pass every vector for the
+pinned schema version.
+
+[[ractor-safety]]
+== Ractor safety
+
+Precono's Ruby runtime is designed for the Ractor stack: models are
+immutable, shareable value objects, and no mutable global state sits between
+Ractors.
+
+=== Frozen, shareable value objects
+
+* Models are pass:c,q,a,m,p[`Data`]-based value objects: pass:c,q,a,m,p[`Precono::Diagnostic`],
+  pass:c,q,a,m,p[`Precono::Location`], pass:c,q,a,m,p[`Precono::Span`], pass:c,q,a,m,p[`Precono::RelatedDiagnostic`],
+  pass:c,q,a,m,p[`Precono::Channel`], pass:c,q,a,m,p[`Precono::LogEvent`] and pass:c,q,a,m,p[`Precono::Diagnostics`].
+  pass:c,q,a,m,p[`Data`] instances are frozen at construction.
+* Constructors deep-freeze every nested value -- strings are frozen; arrays
+  and hashes are rebuilt and frozen recursively (pass:c,q,a,m,p[`Precono::DeepFreeze`]). A
+  parsed pass:c,q,a,m,p[`Diagnostic`] is therefore pass:c,q,a,m,p[`Ractor.shareable?`] even when it carries
+  pass:c,q,a,m,p[`location`], pass:c,q,a,m,p[`related`], pass:c,q,a,m,p[`notes`], pass:c,q,a,m,p[`metadata`] and pass:c,q,a,m,p[`unmapped`].
+* pass:c,q,a,m,p[`Ractor.shareable?`] holds for the enum vocabularies
+  (pass:c,q,a,m,p[`Precono::SEVERITIES`], pass:c,q,a,m,p[`Precono::LEVELS`], pass:c,q,a,m,p[`Precono::STATUSES`]) and for
+  pass:c,q,a,m,p[`Precono::Registry`] instances (frozen after construction, profiles
+  deep-frozen). pass:c,q,a,m,p[`Violation`] value objects returned by validation are frozen.
+* pass:c,q,a,m,p[`Data.define`] requires Ruby >= 3.2; the gem is stdlib-only (pass:c,q,a,m,p[`json`]).
+
+=== Stateless validation and immutable schema data
+
+Schema documents, enums and the profile metaschema are loaded once at
+require time into deeply frozen constants. There is no mutable cache, no
+memoized class variable and no global registry. Validation is stateless:
+pass:c,q,a,m,p[`Precono.validate`] builds nothing shared; it reads the frozen constants and
+returns fresh frozen violations. Calling validation and parsing inside a
+Ractor works.
+
+=== Per-Ractor loggers
+
+A logger is stateful (buffers, IO, level thresholds) and must not cross
+Ractors. Precono separates configuration from logger state:
+
+. The host builds the frozen, shareable configuration once -- the
+  pass:c,q,a,m,p[`Precono::Registry`] (merged channels, code dictionary, extension
+  declarations) and the host's frozen log configuration (selected channel
+  names, thresholds, correlation ids).
+. Each Ractor receives the frozen configuration and materialises its own
+  logger from it: a per-Ractor emitter that filters declared channels by
+  level and constructs pass:c,q,a,m,p[`Precono::LogEvent`] and pass:c,q,a,m,p[`Precono::Diagnostic`]
+  values.
+. Emitted messages are shareable value objects and can be moved out of the
+  Ractor or serialized to JSON there.
+
+The Ruby conformance suite (pass:c,q,a,m,p[`spec/ractor_spec.rb`]) asserts that parsed
+diagnostics are frozen and pass:c,q,a,m,p[`Ractor.shareable?`] including nested values, that
+channels, log events and collections are shareable, that a diagnostic can be
+moved to another Ractor and serialized there, and that validation and
+parsing run inside a Ractor.
+
+Ractor APIs remain experimental in Ruby 4.0; the runtime prints an
+experimental warning when a Ractor is spawned.
+
+== Export adapters
+
+Export adapters live outside the core. The core emits neutral pass:c,q,a,m,p[`Diagnostic`],
+pass:c,q,a,m,p[`Channel`], pass:c,q,a,m,p[`LogEvent`] and pass:c,q,a,m,p[`Diagnostics`] models; presenters and projections
+consume those models.
+
+=== JSON adapter
+
+Every model serializes to a JSON object. Serialization rules: pass:c,q,a,m,p[`schema_version`]
+is always present; optional attributes are omitted when absent, never
+pass:c,q,a,m,p[`null`]; unknown fields captured in pass:c,q,a,m,p[`unmapped`] are written back as top-level
+fields. Dispatch on the presence of pass:c,q,a,m,p[`diagnostics`] (a pass:c,q,a,m,p[`Diagnostics`] payload),
+pass:c,q,a,m,p[`channel`] plus pass:c,q,a,m,p[`timestamp`] (a pass:c,q,a,m,p[`LogEvent`]), pass:c,q,a,m,p[`severity`] plus pass:c,q,a,m,p[`code`] (a
+pass:c,q,a,m,p[`Diagnostic`]), or pass:c,q,a,m,p[`name`] plus pass:c,q,a,m,p[`level`] plus pass:c,q,a,m,p[`source`] (a pass:c,q,a,m,p[`Channel`]). For
+structured logs, one JSON object per line (NDJSON) is the natural stream
+format.
+
+=== Text presenter
+
+[source,text]
+----
+sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
+  note: Check the anchor name.
+  related: DOC_XREF_UNRESOLVED (sources/doc-12345.adoc:17:1)
+----
+
+* pass:c,q,a,m,p[`<document>:<line>:<column>: <severity>[<code>\]: <message>`]
+* one indented line per pass:c,q,a,m,p[`notes`] entry
+* one indented line per pass:c,q,a,m,p[`related`] entry
+* pass:c,q,a,m,p[`status`] and pass:c,q,a,m,p[`metadata`] shown only in verbose mode
+* a pass:c,q,a,m,p[`LogEvent`] renders as
+  pass:c,q,a,m,p[`<timestamp> <LEVEL> <channel> <message> <attributes as key=value>`]
+
+=== SARIF projection
+
+[cols="2,3",options="header"]
+|===
+| Precono | SARIF 2.1.0
+| pass:c,q,a,m,p[`code`] | pass:c,q,a,m,p[`ruleId`] (and a pass:c,q,a,m,p[`rules`] entry with pass:c,q,a,m,p[`id: code`] and pass:c,q,a,m,p[`shortDescription.text`] from the dictionary)
+| pass:c,q,a,m,p[`message`] | pass:c,q,a,m,p[`message.text`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`error`] | pass:c,q,a,m,p[`level: "error"`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`warning`] | pass:c,q,a,m,p[`level: "warning"`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`info`], pass:c,q,a,m,p[`hint`] | pass:c,q,a,m,p[`level: "note"`]
+| pass:c,q,a,m,p[`location.document`] | pass:c,q,a,m,p[`artifactLocation.uri`]
+| pass:c,q,a,m,p[`location.line`], pass:c,q,a,m,p[`location.column`] | pass:c,q,a,m,p[`region.startLine`], pass:c,q,a,m,p[`region.startColumn`]
+| pass:c,q,a,m,p[`location.span`] | pass:c,q,a,m,p[`region.charOffset`], pass:c,q,a,m,p[`region.charLength`]
+| pass:c,q,a,m,p[`notes`] | appended lines of pass:c,q,a,m,p[`message.text`]
+| pass:c,q,a,m,p[`related`] | pass:c,q,a,m,p[`relatedLocations`] or additional pass:c,q,a,m,p[`locations`]
+| pass:c,q,a,m,p[`correlation_id`], pass:c,q,a,m,p[`metadata`], pass:c,q,a,m,p[`source`] | pass:c,q,a,m,p[`properties.<key>`]
+|===
+
+[source,json]
+----
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "host-tool",
+          "rules": [{ "id": "VALIDATE_XREF_UNRESOLVED" }]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "VALIDATE_XREF_UNRESOLVED",
+          "level": "warning",
+          "message": { "text": "Unresolved cross-reference to '#clause-5'." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "sources/doc-12345.adoc" },
+                "region": { "startLine": 42, "startColumn": 3 }
+              }
+            }
+          ],
+          "properties": { "source": "globex", "correlation_id": "8d5f1c0e" }
+        }
+      ]
+    }
+  ]
+}
+----
+
+=== LSP projection
+
+[cols="2,3",options="header"]
+|===
+| Precono | LSP 3.17 Diagnostic
+| pass:c,q,a,m,p[`message`] | pass:c,q,a,m,p[`message`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`error`] | pass:c,q,a,m,p[`severity: 1`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`warning`] | pass:c,q,a,m,p[`severity: 2`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`info`] | pass:c,q,a,m,p[`severity: 3`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`hint`] | pass:c,q,a,m,p[`severity: 4`]
+| pass:c,q,a,m,p[`code`] | pass:c,q,a,m,p[`code`]
+| pass:c,q,a,m,p[`source`] | pass:c,q,a,m,p[`source`]
+| pass:c,q,a,m,p[`location.line`], pass:c,q,a,m,p[`column`] (1-based) | pass:c,q,a,m,p[`range.start.line = line - 1`], pass:c,q,a,m,p[`range.start.character = column - 1`] (0-based, UTF-16 code units)
+| pass:c,q,a,m,p[`location.span`] | convert offsets to pass:c,q,a,m,p[`range.end`] using the document text
+| pass:c,q,a,m,p[`related`] | pass:c,q,a,m,p[`relatedInformation`]
+| pass:c,q,a,m,p[`metadata`], pass:c,q,a,m,p[`correlation_id`], pass:c,q,a,m,p[`status`] | pass:c,q,a,m,p[`data`] (opaque to the client)
+|===
+
+[source,json]
+----
+{
+  "range": {
+    "start": { "line": 41, "character": 2 },
+    "end": { "line": 41, "character": 2 }
+  },
+  "severity": 2,
+  "code": "VALIDATE_XREF_UNRESOLVED",
+  "source": "globex",
+  "message": "Unresolved cross-reference to '#clause-5'."
+}
+----
+
+A pass:c,q,a,m,p[`Location`] without a line has no LSP range; such diagnostics go to a
+file-level diagnostic (from line 0 to the document end) or the host's output
+panel.
+
+=== OCSF-style mapping notes
+
+OCSF (Open Cybersecurity Schema Framework) is a security-telemetry schema.
+Precono adopted OCSF's meta-model structure, not its vocabulary. An optional
+OCSF event adapter lets Precono messages flow into OCSF or SIEM pipelines; it
+is a host-side adapter, never part of the core model.
+
+[cols="2,3",options="header"]
+|===
+| Precono | OCSF-style field
+| pass:c,q,a,m,p[`message`] | pass:c,q,a,m,p[`message`]
+| pass:c,q,a,m,p[`correlation_id`] | pass:c,q,a,m,p[`correlation_uid`]
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`error`] | pass:c,q,a,m,p[`severity_id: 4`] (High)
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`warning`] | pass:c,q,a,m,p[`severity_id: 3`] (Medium)
+| pass:c,q,a,m,p[`severity`] pass:c,q,a,m,p[`info`], pass:c,q,a,m,p[`hint`] | pass:c,q,a,m,p[`severity_id: 1`] (Informational)
+| pass:c,q,a,m,p[`level`] pass:c,q,a,m,p[`fatal`] | pass:c,q,a,m,p[`severity_id: 6`] (Fatal)
+| pass:c,q,a,m,p[`level`] pass:c,q,a,m,p[`error`] | pass:c,q,a,m,p[`severity_id: 4`] (High)
+| pass:c,q,a,m,p[`level`] pass:c,q,a,m,p[`warn`] | pass:c,q,a,m,p[`severity_id: 3`] (Medium)
+| pass:c,q,a,m,p[`level`] pass:c,q,a,m,p[`info`], pass:c,q,a,m,p[`debug`], pass:c,q,a,m,p[`trace`] | pass:c,q,a,m,p[`severity_id: 1`] (Informational)
+| pass:c,q,a,m,p[`status`] pass:c,q,a,m,p[`open`] | pass:c,q,a,m,p[`status_id: 1`] (New)
+| pass:c,q,a,m,p[`status`] pass:c,q,a,m,p[`resolved`] | pass:c,q,a,m,p[`status_id: 2`] (Closed)
+| pass:c,q,a,m,p[`status`] pass:c,q,a,m,p[`suppressed`] | pass:c,q,a,m,p[`status_id: 3`] (Suppressed)
+| pass:c,q,a,m,p[`timestamp`] | pass:c,q,a,m,p[`time`] (Unix epoch milliseconds)
+| pass:c,q,a,m,p[`channel`] | event class or activity, or pass:c,q,a,m,p[`metadata.log_name`]
+| pass:c,q,a,m,p[`attributes`], pass:c,q,a,m,p[`metadata`] | top-level OCSF attributes or pass:c,q,a,m,p[`unmapped`]
+| unknown Precono fields | OCSF pass:c,q,a,m,p[`unmapped`] map
+|===
+
+Notes: pass:c,q,a,m,p[`class_uid`], pass:c,q,a,m,p[`type_uid`], pass:c,q,a,m,p[`activity_id`] and pass:c,q,a,m,p[`metadata.version`] are
+OCSF-required and event-class specific -- the host supplies them.
+OpenTelemetry log pipelines can consume the same fields without OCSF
+(pass:c,q,a,m,p[`severity`] to pass:c,q,a,m,p[`SeverityText`] and pass:c,q,a,m,p[`SeverityNumber`], pass:c,q,a,m,p[`channel`] to
+instrumentation scope or pass:c,q,a,m,p[`event.name`], pass:c,q,a,m,p[`correlation_id`] to a trace or span
+correlation attribute, pass:c,q,a,m,p[`attributes`] to log record attributes). Keep the
+adapter lossless: any Precono field with no OCSF counterpart goes into the
+OCSF pass:c,q,a,m,p[`unmapped`] map or pass:c,q,a,m,p[`additional_fields`] rather than being dropped.
+
+== Conformance
+
+=== Tests
+
+The conformance testsuite (precono-testsuite) holds shared JSON vectors:
+pass:c,q,a,m,p[`valid.json`], pass:c,q,a,m,p[`invalid.json`], pass:c,q,a,m,p[`roundtrip.json`], pass:c,q,a,m,p[`unmapped.json`], pass:c,q,a,m,p[`enums.json`]
+and pass:c,q,a,m,p[`profiles.json`]. Every runtime runs every vector:
+
+* *valid*: input validates and parses;
+* *invalid*: input fails validation with the listed (pointer, keyword) pairs
+  and parse fails;
+* *roundtrip*: parse then serialize deep-equals the canonical output and is
+  idempotent;
+* *unmapped*: unknown fields captured in the model map and written back at
+  the top level;
+* *enums*: runtime vocabularies equal the schema enums and rejected values
+  fail with keyword pass:c,q,a,m,p[`enum`];
+* *profiles*: profile-fragment metaschema and namespace lint, plus registry
+  validation.
+
+=== Runtimes
+
+[cols="2,3",options="header"]
+|===
+| Repository | Role
+| pass:c,q,a,m,p[`precono-schema`] | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
+| pass:c,q,a,m,p[`precono-testsuite`] | Cross-runtime JSON conformance vectors.
+| pass:c,q,a,m,p[`precono-rs`] | Rust engine crate (pass:c,q,a,m,p[`precono`]): serde models, embedded schema validation, registry.
+| pass:c,q,a,m,p[`precono-ruby`] | Ruby gem (pass:c,q,a,m,p[`precono`]): frozen, Ractor-safe pass:c,q,a,m,p[`Data`] value objects, generator specs.
+| pass:c,q,a,m,p[`precono-python`] | Python package (pass:c,q,a,m,p[`precono`]): frozen dataclasses, stdlib validation, pytest suite.
+| pass:c,q,a,m,p[`precono-ts`] | TypeScript package (pass:c,q,a,m,p[`precono`]): typed models, pass:c,q,a,m,p[`parse*`] and pass:c,q,a,m,p[`*ToJson`] functions, pass:c,q,a,m,p[`node --test`] suite.
+| pass:c,q,a,m,p[`precono.github.io`] | Website.
+|===
+
+All repositories are licensed under the MIT License.
