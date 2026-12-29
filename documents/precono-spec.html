@@ -1,0 +1,2536 @@
+
+<!DOCTYPE html SYSTEM "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="en" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><style>@charset "UTF-8";
+/*
+    0 CSS RESET
+*/
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  border: 0;
+  font-size: 100%;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, tt, var,
+b, u, i, center,
+dl, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  vertical-align: baseline;
+}
+
+html, body, div, span, applet, object, iframe,
+p, blockquote,
+a, abbr, acronym, address, big, cite,
+del, dfn, em, img, ins, q, s,
+small, strike, strong, sub, sup, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+code, pre, tt, kbd, samp {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+}
+
+code *, pre *, tt *, kbd *, samp * {
+  font-family: "Source Code Pro", monospace !important;
+  font-variant-ligatures: none;
+}
+
+p code, dt code, li code, label code, legend code, caption code, th code, td code,
+p tt, dt tt, li tt, label tt, legend tt, caption tt, th tt, td tt,
+p kbd, dt kbd, li kbd, label kbd, legend kbd, caption kbd, th kbd, td kbd,
+p samp, dt samp, li samp, label samp, legend samp, caption samp, th samp, td samp {
+  font-size: 0.8em;
+}
+
+sub, sup {
+  font-size: 0.75em;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+blockquote, q {
+  quotes: none;
+}
+blockquote::before, blockquote::after, q::before, q::after {
+  content: "";
+  content: none;
+}
+
+.h2Annex {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+}
+dl dt p, dl dd p {
+  margin-top: 0;
+}
+dl dt {
+  grid-column-start: 1;
+}
+dl dd {
+  grid-column-start: 2;
+}
+
+dl:has(dt .stem) {
+  grid-template-columns: fit-content(8em) auto;
+}
+
+b, strong {
+  font-weight: bold;
+}
+
+div.document-stage-band, div.document-type-band {
+  background-color: #333333;
+}
+
+a.TableFootnoteRef, span.TableFootnoteRef,
+a.FootnoteRef, span.FootnoteRef {
+  vertical-align: super;
+}
+
+a.TableFootnoteRef, a.FootnoteRef, a.footnote-number,
+sup a, a:has(> sup) {
+  vertical-align: baseline;
+}
+
+.addition {
+  color: blue;
+}
+
+.deletion {
+  color: red;
+  text-decoration: line-through;
+}
+
+ruby {
+  ruby-position: over;
+  -webkit-ruby-position: before;
+}
+
+ruby ruby {
+  ruby-position: under;
+  -webkit-ruby-position: after;
+}
+
+/* code highlighting with line numbers */
+table.rouge-line-table td.rouge-gutter {
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-right: 1em;
+}
+
+table.rouge-line-table td.rouge-code {
+  -moz-user-select: all;
+  -ms-user-select: all;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+table.rouge-line-table,
+table.rouge-line-table th,
+table.rouge-line-table td {
+  width: auto;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+}
+
+table.rouge-line-table pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: visible;
+  font-size: 100%;
+}
+
+/* header § links */
+a.header {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.header:hover {
+  color: #a53221 !important;
+  background: inherit;
+  box-shadow: none;
+}
+
+a.header:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.anchor {
+  position: absolute;
+  z-index: 1001;
+  width: 1.5ex;
+  margin-left: -1.5ex;
+  display: block;
+  text-decoration: none !important;
+  visibility: hidden;
+  text-align: center;
+  font-weight: 400;
+}
+
+a.anchor::before {
+  content: "§";
+  font-size: 0.85em;
+  display: block;
+  padding-top: 0.1em;
+}
+
+a.anchor:hover {
+  color: #a53221;
+  background: inherit;
+  box-shadow: none;
+}
+
+h1 > a.anchor:hover,
+h2 > a.anchor:hover,
+h3 > a.anchor:hover,
+h4 > a.anchor:hover,
+h5 > a.anchor:hover,
+h6 > a.anchor:hover,
+.inline-header > a.anchor:hover,
+h1:hover > a.anchor,
+h2:hover > a.anchor,
+h3:hover > a.anchor,
+h4:hover > a.anchor,
+h5:hover > a.anchor,
+h6:hover > a.anchor,
+.inline-header:hover > a.anchor {
+  visibility: visible;
+}
+
+/* collapsible snippets: collapsible before hidable */
+.hidable {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+}
+
+.collapsible {
+  background-color: #777;
+  color: white;
+  cursor: pointer;
+  padding: 3px 0;
+  margin: 0;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.active, .collapsible:hover {
+  background-color: #555;
+}
+
+.collapsible:after {
+  content: "▼";
+  color: white;
+  font-weight: bold;
+  float: right;
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.active:after {
+  content: "▲";
+}
+
+/* collapsible: */
+.collapsible + .hidable {
+  margin-top: 0;
+}
+
+.collapsible:not(.active) + .hidable {
+  overflow: hidden;
+  padding: 0;
+}
+
+.svg-container {
+  width: 100%; /* or any desired width */
+  display: block; /* ← removes unwanted inline spacing */
+}
+
+svg {
+  width: 100%;
+  height: auto; /* ← key to maintaining aspect ratio */
+  display: block; /* ← removes unwanted inline spacing */
+}
+
+/* style dfn by override in flavor */
+dfn {
+  font-style: inherit;
+}
+
+#standard-band {
+  background-color: #0AC442;
+}
+
+#standard {
+  border-bottom: solid 3px #0AC442;
+}
+
+#directive-band {
+  background-color: #540D6E;
+}
+
+#directive {
+  border-bottom: solid 3px #540D6E;
+}
+
+#guide-band {
+  background-color: #D183C9;
+}
+
+#guide {
+  border-bottom: solid 3px #D183C9;
+}
+
+#specification-band {
+  background-color: #65AFFF;
+}
+
+#specification {
+  border-bottom: solid 3px #65AFFF;
+}
+
+#report-band {
+  background-color: #3A405A;
+}
+
+#report {
+  border-bottom: solid 3px #3A405A;
+}
+
+#amendment-band {
+  background-color: #F26430;
+}
+
+#amendment {
+  border-bottom: solid 3px #F26430;
+}
+
+#corrigendum-band {
+  background-color: #C84630;
+}
+
+#corrigendum {
+  border-bottom: solid 3px #C84630;
+}
+
+#administrative-band {
+  background-color: #BFAE48;
+}
+
+#administrative {
+  border-bottom: solid 3px #BFAE48;
+}
+
+#advisory-band {
+  background-color: #BD9391;
+}
+
+#advisory {
+  border-bottom: solid 3px #BD9391;
+}
+
+#proposal-band {
+  background-color: #39A0ED;
+}
+
+#proposal {
+  border-bottom: solid 3px #39A0ED;
+}
+
+#working-draft-band {
+  background-color: #2D7393;
+}
+
+#working-draft {
+  border-bottom: solid 3px #2D7393;
+}
+
+#committee-draft-band {
+  background-color: #2A6B7C;
+}
+
+#committee-draft {
+  border-bottom: solid 3px #2A6B7C;
+}
+
+#draft-standard-band {
+  background-color: #1C7F7A;
+}
+
+#draft-standard {
+  border-bottom: solid 3px #1C7F7A;
+}
+
+#final-draft-band {
+  background-color: #53C170;
+}
+
+#final-draft {
+  border-bottom: solid 3px #53C170;
+}
+
+#published-band {
+  background-color: #069E2D;
+}
+
+#published {
+  border-bottom: solid 3px #069E2D;
+}
+
+#withdrawn-band {
+  background-color: #004E64;
+}
+
+#withdrawn {
+  border-bottom: solid 3px #004E64;
+}
+
+#cancelled-band {
+  background-color: #2E382E;
+}
+
+#cancelled {
+  border-bottom: solid 3px #2E382E;
+}
+
+:root {
+  --ribose-primary-color: #1661AD;
+}
+
+body {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.4em;
+  color: #1d1d1d;
+  background-color: #ffffff;
+}
+body main {
+  margin: 0 3em 0 6em;
+}
+
+main {
+  margin: 0 3em 0 6em;
+}
+
+#toc ul, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#toc ul li a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul li a {
+  padding: 5px 10px;
+}
+#toc ul a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a {
+  color: #485094;
+  text-decoration: none;
+  display: block;
+}
+#toc ul a:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a:hover {
+  box-shadow: none;
+  color: #485094;
+}
+#toc .h2, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h2 {
+  padding-left: 30px;
+}
+#toc .h3, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h3 {
+  padding-left: 50px;
+}
+#toc .h4, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h4 {
+  padding-left: 70px;
+}
+#toc .h5, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h5 {
+  padding-left: 90px;
+}
+#toc .h6, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h6 {
+  padding-left: 110px;
+}
+#toc .toc-active, #toc li:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover {
+  background: var(--ribose-primary-color);
+  box-shadow: inset -5px 0px 10px -5px var(--ribose-primary-color) !important;
+}
+#toc .toc-active a, #toc li:hover a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover a {
+  color: #485094;
+}
+@media print {
+  #toc .toc-active, #toc li:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover {
+    background: white;
+    box-shadow: none !important;
+  }
+  #toc .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a {
+    color: #485094;
+  }
+  #toc li:hover a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover a {
+    color: black;
+  }
+}
+#toc, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 400;
+}
+@media screen and (max-width: 768px) {
+  #toc, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+    padding: 0 1.5em;
+    overflow: visible;
+  }
+}
+#toc .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a {
+  color: white;
+}
+#toc li a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li a {
+  text-transform: uppercase;
+}
+#toc ul a:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a:hover {
+  box-shadow: none;
+  color: white;
+}
+
+#toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 323px;
+    font-size: 0.9em;
+    overflow: auto;
+    padding: 0 0 0 30px;
+    background-color: #f7f7f7;
+  }
+}
+@media print {
+  nav {
+    position: relative;
+    width: auto;
+    font-size: 0.9em;
+    overflow: auto;
+    padding: 0;
+    margin-right: 0;
+    background-color: white;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  #toggle {
+    position: fixed;
+    height: 100%;
+    width: 30px;
+    background-color: var(--ribose-primary-color);
+    color: white !important;
+    cursor: pointer;
+    left: 0;
+    top: 0;
+    z-index: 103;
+  }
+  #toggle span {
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+}
+@media screen and (max-width: 768px) {
+  #toggle {
+    display: none;
+  }
+}
+@media print {
+  #toggle {
+    display: none;
+  }
+}
+
+#myBtn {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 99;
+  font-size: 12px;
+  border: none;
+  outline: none;
+  background-color: #1f8ca0;
+  opacity: 0.15;
+  color: white;
+  cursor: pointer;
+  padding: 10px 15px 10px 15px;
+  border-radius: 4px;
+}
+#myBtn:hover {
+  opacity: 1;
+}
+@media print {
+  #myBtn {
+    display: none;
+  }
+}
+#myBtn {
+  text-transform: uppercase;
+}
+#myBtn a.anchorjs-link:hover {
+  background: none;
+  color: #485094;
+  box-shadow: none;
+}
+
+/*
+    2. Responsive navigation layout
+*/
+@media screen and (min-width: 768px) {
+  .container {
+    padding-left: 360px;
+  }
+  .rule.toc {
+    display: none;
+  }
+  h1.toc-contents {
+    margin-top: 1em;
+  }
+  ul#toc-list, ul#toc-list > :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+    padding: 0;
+    margin: 0;
+  }
+}
+figure figcaption {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+figure > img, figure > svg {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+figure {
+  line-height: 1.6em;
+  padding: 1.5em;
+  margin: 2em 0 1em 0;
+  overflow: auto;
+}
+
+table figure {
+  padding: 0;
+  margin: 0;
+}
+
+/*
+    Document types + stages
+*/
+.document-type-band {
+  left: 0;
+  top: 180px;
+  height: 100%;
+  position: fixed;
+  display: block;
+  z-index: 102;
+}
+.document-type-band > :first-child {
+  position: relative;
+  width: 25px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+  margin-left: 6px;
+  writing-mode: tb-rl;
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  white-space: nowrap;
+  display: block;
+  bottom: 0;
+}
+@media print {
+  .document-type-band {
+    display: none;
+  }
+}
+.document-type-band .document-type {
+  top: 20px;
+}
+
+.document-stage-band {
+  left: 0;
+  top: 0;
+  height: 100%;
+  position: fixed;
+  display: block;
+  z-index: 101;
+  box-shadow: -5px 0px 10px #1d1d1d;
+}
+.document-stage-band > :first-child {
+  position: relative;
+  width: 25px;
+  font-weight: 300;
+  height: 160px;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+  margin-left: 6px;
+  writing-mode: tb-rl;
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  white-space: nowrap;
+  display: block;
+  bottom: 0;
+}
+@media print {
+  .document-stage-band {
+    display: none;
+  }
+}
+
+#governance-band p.document-type {
+  height: 230px !important;
+}
+
+p.document-stage {
+  font-weight: 300;
+  height: 160px;
+}
+
+#standard-band p {
+  height: 270px;
+}
+
+#proposal-band p {
+  height: 150px;
+}
+
+#standard-band,
+#published-band {
+  background-color: #9ABD48;
+}
+
+#standard,
+#published {
+  border-bottom: solid 3px #9ABD48;
+}
+
+#governance,
+#policy-and-procedures {
+  border-bottom: solid 3px #750697;
+}
+
+#governance-band,
+#policy-and-procedures-band {
+  background-color: #750697;
+}
+
+#guide {
+  border-bottom: solid 3px #48a0e7;
+}
+
+#guide-band {
+  background-color: #48a0e7;
+}
+
+.coverpage-maturity {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1em;
+  margin: 0 0 2em 0;
+  text-transform: uppercase;
+}
+
+#working-draft,
+#proposal {
+  border-bottom: solid 3px #F7803C;
+}
+
+#working-draft-band,
+#proposal-band {
+  background-color: #F7803C;
+}
+
+#committee-draft {
+  border-bottom: solid 3px #fd06fd;
+}
+
+#committee-draft-band {
+  background-color: #fd06fd;
+}
+
+#draft-standard {
+  border-bottom: solid 3px #fdf906;
+}
+
+#draft-standard-band {
+  background-color: #fdf906;
+}
+
+#standard {
+  border-bottom: solid 3px #9ABD48;
+}
+
+#standard-band {
+  background-color: #9ABD48;
+}
+
+#obsolete {
+  border-bottom: solid 3px #7e0d13;
+}
+
+#obsolete-band {
+  background-color: #7e0d13;
+}
+
+/*
+    3. TYPOGRAPHY
+*/
+/*
+    3.1 Titles
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Source Sans Pro", sans-serif;
+  color: var(--ribose-primary-color);
+  font-weight: 300;
+  margin-top: 1.6em;
+  margin-bottom: 0.3em;
+}
+
+h1, .h1 {
+  font-size: 1.6em;
+  text-transform: uppercase;
+  margin-top: 2em;
+}
+
+h1#content, .h1#content {
+  margin-top: 2em;
+}
+
+h2, .h2 {
+  margin-top: 1.3em;
+  font-size: 1.3em;
+  font-weight: 400;
+}
+
+h3, .h3 {
+  margin-top: 1.1em;
+  font-size: 1.1em;
+  font-weight: 100;
+}
+
+.TermNum {
+  font-weight: 100;
+}
+
+span.TermNum {
+  font-weight: bold;
+}
+
+.TermNum, .Terms, .AltTerms {
+  color: var(--ribose-primary-color);
+}
+
+h2.TermNum {
+  margin-bottom: 0;
+}
+
+p.Terms {
+  font-size: 1.1em;
+  line-height: 1.5em;
+  margin: 0;
+}
+
+p.AltTerms {
+  /*
+  font-style: italic;
+    */
+  font-size: 1.1em;
+  margin: 0;
+}
+
+.contact-info a:hover {
+  color: #485094;
+  text-decoration: underline;
+  background: none;
+  box-shadow: 0 0 0 0;
+}
+
+/*
+  3.2 Links
+*/
+a, a:visited {
+  text-decoration: none;
+  color: #485094;
+}
+
+a:hover {
+  color: white;
+  background: var(--ribose-primary-color);
+  box-shadow: 3px 0 0 var(--ribose-primary-color), -3px 0 0 var(--ribose-primary-color);
+}
+
+*::selection {
+  background: var(--ribose-primary-color);
+  color: white;
+}
+
+*::-moz-selection {
+  background: var(--ribose-primary-color);
+  color: white;
+}
+
+/*
+    3.3 Lists
+*/
+ul,
+ol {
+  margin-left: 1.2em;
+}
+
+ul li {
+  list-style: none;
+}
+
+ul > li::before {
+  content: "—";
+  display: inline-block;
+  width: 1em;
+  margin-left: -1.2em;
+}
+
+ul > li p:first-child {
+  display: inline;
+}
+
+ul > li:first-child {
+  margin-top: 1em;
+}
+
+ul ul > li:first-child {
+  margin-top: 0;
+}
+
+ol ul > li:first-child {
+  margin-top: 0;
+}
+
+#toc-list ul {
+  margin-bottom: 0.25em;
+}
+
+#toc-list li {
+  list-style-type: none;
+}
+
+#toc li::before {
+  content: " ";
+  display: none;
+}
+
+/*
+    3.4 Rules
+*/
+.rule {
+  width: 100%;
+  height: 1px;
+  background-color: #0e1a85;
+  margin: 2em 0;
+}
+
+/*
+    3.5 Bibliograhy
+*/
+p.Biblio,
+p.NormRef, div.Biblio, div.NormRef {
+  margin-top: 1em;
+  margin-left: 2em;
+}
+
+.Biblio.note, .Biblio.Note, .NormRef.note, .NormRef.Note {
+  margin-left: 3em;
+}
+
+/*
+    3.6 Source Code + figures
+*/
+figure .SourceTitle,
+pre .SourceTitle,
+.pseudocode .SourceTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+figure,
+pre,
+.pseudocode {
+  background-color: #f7f7f7;
+  font-size: 0.8em;
+  line-height: 1.6em;
+  padding: 1.5em;
+  margin: 2em 0 1em 0;
+  overflow: auto;
+}
+
+pre {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+}
+
+.AdmonitionTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+.RecommendationTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+.ListTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+  text-align: left;
+}
+
+ul.nobullet > li,
+ol.nobullet > li {
+  list-style: none;
+}
+
+ul.nobullet > li > p:first-child::before,
+ol.nobullet > li::before {
+  content: none !important;
+}
+
+figcaption,
+.SourceTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+/*
+    3.7 Notes
+*/
+.Note {
+  background-color: #fff495;
+  color: #47430c;
+  padding: 1.2em;
+  margin: 1em 0 1em 0;
+}
+.Note p {
+  margin: 0;
+}
+
+.Admonition {
+  background-color: #ffcccc;
+  color: #47430c;
+  padding: 1.2em;
+  margin: 1em 0 1em 0;
+}
+.Admonition p {
+  margin: 0;
+}
+
+/*
+    3.8 Examples
+*/
+.example {
+  background-color: #e1eef1;
+  padding: 1.2em;
+  margin: 2em 0 1em 0;
+  text-align: left;
+}
+.example p {
+  margin: 0;
+}
+.example {
+  color: #424242;
+  padding-left: 2.7em;
+}
+.example .example-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: -1.5em;
+}
+.example .example-title {
+  margin-top: 0;
+}
+.example pre,
+.example .pseudocode {
+  background: none;
+}
+
+/*
+    3.9 Tables
+*/
+table {
+  width: 100%;
+  font-weight: 300;
+  margin: 1em 0 2em 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 2em;
+}
+table, table th, table td {
+  border: 1px solid black;
+  font-size: 0.95em;
+}
+table th, table td {
+  padding: 1em;
+}
+table td.header {
+  font-weight: 400;
+}
+table table.plain, table table.plain th, table table.plain td {
+  border: none !important;
+  font-size: 0.95em;
+}
+
+table > caption {
+  text-align: center;
+  margin-top: 2.5em;
+  font-weight: 400;
+}
+
+/*
+  3.10 Footnotes
+*/
+a.footnote-number {
+  vertical-align: super;
+  font-size: 0.8em;
+}
+
+.footnote {
+  font-size: 0.9em;
+}
+
+/*
+    3.11 Blockquotes
+*/
+.Quote {
+  background-color: #f7f7f7;
+  font-style: italic;
+  width: 80%;
+  padding: 1.5em;
+  margin-top: 2em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+    3.12 Formulas
+*/
+.formula {
+  background-color: #f7f7f7;
+  padding: 1.5em;
+  margin-top: 2em;
+  text-align: center;
+}
+
+/*
+    3.13 Contact Info
+*/
+.contact-info {
+  padding: 2em;
+  margin-top: 5em;
+  width: 250px;
+  text-align: left;
+  border: var(--ribose-primary-color) solid 2px;
+  color: var(--ribose-primary-color) !important;
+  border-radius: 25px;
+}
+
+.contact-info a,
+.contact-info a:hover {
+  color: var(--ribose-primary-color);
+}
+
+.contact-info p,
+.contact-info a {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+  font-weight: 400;
+}
+
+.contact-info .name {
+  font-weight: 700;
+  font-size: 1.2em;
+  margin-bottom: 0;
+}
+
+.contact-info .address {
+  font-size: 1em;
+  line-height: 1.3em;
+  margin-top: 0;
+}
+
+/*
+    Keywords
+*/
+span.keyword {
+  font-weight: 600;
+}
+
+/*
+    Paragraphs
+*/
+p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+h2 p, .h2 p {
+  display: inline;
+}
+
+/*
+    4.0 Page header
+*/
+/*
+    4.1 Top Logo
+*/
+.icon-svg {
+  width: 100%;
+  color: #5ecf86;
+}
+
+.wrapper-top {
+  background: linear-gradient(200deg, #0f365e, var(--ribose-primary-color));
+  color: #ffffff;
+  padding: 2em 0;
+  width: 100%;
+}
+
+.wrapper-top-bottom {
+  width: 0;
+  height: 0;
+  border-top: 100px solid var(--ribose-primary-color);
+  border-right: 100px solid transparent;
+  position: absolute;
+}
+
+.doc-number {
+  font-size: 0.5em;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+.coverpage-title {
+  padding-bottom: 0.5em;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 1.2em;
+  line-height: 1.5em;
+  font-weight: 100;
+  padding-left: 1em;
+  padding-right: 1em;
+  text-transform: uppercase;
+}
+
+.WordSection11 {
+  padding: 0 2em 0 3em;
+}
+
+.info-section {
+  padding: 0 2em 0 5em;
+}
+
+.prefatory-section {
+  padding: 0 3em 0 6em;
+}
+
+.zzSTDTitle1,
+.MsoCommentText {
+  display: none;
+}
+
+.coverpage {
+  text-align: center;
+  padding-left: 1.5em;
+}
+
+.coverpage-logo span,
+.coverpage-tc-name span {
+  font-family: "Source Sans Pro", sans-serif;
+  text-transform: none;
+  font-weight: 300;
+}
+
+.coverpage-tc-name {
+  font-size: 1.2em;
+  line-height: 1.2em;
+  margin: 0.25em 0;
+}
+
+/*
+    4.2 Document Identity
+*/
+.coverpage-doc-identity {
+  font-size: 2em;
+  line-height: 2em;
+}
+
+.coverpage-title .title-second {
+  display: none;
+}
+
+.coverpage-stage-block {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 600;
+  font-size: 1.25em;
+  margin: 2em 0em 2em 0em;
+  text-transform: uppercase;
+}
+
+/*
+    4.3 Draft Warning
+*/
+.coverpage-warning {
+  border: #f36f36 solid 2px;
+  color: #f36f36 !important;
+  margin: 1em 2em;
+  color: #485094;
+  padding: 2em 1em 1em 1em;
+  border-radius: 25px;
+}
+
+.coverpage-warning .title {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: 1.2em;
+}
+
+/*
+    4.4 Copyright
+*/
+.boilerplate-copyright {
+  padding: 1em;
+  font-size: 0.9em;
+  text-align: left;
+}
+
+/*  .copyright .name, .copyright .address {color: #485094;} */
+/*
+    5.0 Other styles
+*/
+/*
+To top button
+*/
+@page {
+  margin: 2cm 1cm;
+}
+@media print {
+  .document-info,
+  nav,
+  .copyright {
+    page-break-before: always;
+  }
+  nav {
+    page-break-after: always;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .h1, .h2, .h3, .h4 {
+    page-break-after: avoid;
+    margin-top: 1.2em;
+  }
+  .note,
+  figure,
+  pre,
+  .pseudocode,
+  table {
+    page-break-inside: avoid;
+  }
+  .info-section {
+    display: none;
+  }
+  .coverpage {
+    height: 23cm;
+  }
+  .wrapper-top {
+    top: 0;
+    padding-top: 4cm;
+    padding-bottom: 4cm;
+  }
+  .wrapper-top-bottom {
+    margin-top: -5px;
+  }
+  button#myBtn {
+    background-color: white;
+  }
+  .container {
+    padding-left: 0;
+  }
+  h1.content {
+    margin-top: 2em;
+    line-height: 2.5em;
+  }
+  h1, .h1 {
+    font-size: 1.5em;
+    line-height: 1.5;
+  }
+  h2, .h2 {
+    font-size: 1.2em;
+  }
+  h3, .h3 {
+    font-size: 1em;
+  }
+  .Note {
+    background-color: #fff495;
+    color: #47430c;
+    padding: 5px;
+    margin: 2em 0 1em 0;
+  }
+  .Note p {
+    padding: 0 5px 0 5px;
+  }
+  .Admonition {
+    background-color: #ffcccc;
+    color: #47430c;
+    padding: 5px;
+    margin: 2em 0 1em 0;
+  }
+  .Admonition p {
+    padding: 0 5px 0 5px;
+  }
+  .wrapper-top-bottom {
+    display: none;
+  }
+}
+</style><style>pre.sourcecode table td { padding: 5px; }
+pre.sourcecode table pre { margin: 0; }
+pre.sourcecode, pre.sourcecode .w {
+  color: #444444;
+}
+pre.sourcecode .cp {
+  color: #CC00A3;
+}
+pre.sourcecode .cs {
+  color: #CC00A3;
+}
+pre.sourcecode .c, pre.sourcecode .ch, pre.sourcecode .cd, pre.sourcecode .cm, pre.sourcecode .cpf, pre.sourcecode .c1 {
+  color: #FF0000;
+}
+pre.sourcecode .kc {
+  color: #C34E00;
+}
+pre.sourcecode .kd {
+  color: #0000FF;
+}
+pre.sourcecode .kr {
+  color: #007575;
+}
+pre.sourcecode .k, pre.sourcecode .kn, pre.sourcecode .kp, pre.sourcecode .kt, pre.sourcecode .kv {
+  color: #0000FF;
+}
+pre.sourcecode .s, pre.sourcecode .sb, pre.sourcecode .sc, pre.sourcecode .ld, pre.sourcecode .sd, pre.sourcecode .s2, pre.sourcecode .se, pre.sourcecode .sh, pre.sourcecode .si, pre.sourcecode .sx, pre.sourcecode .sr, pre.sourcecode .s1, pre.sourcecode .ss {
+  color: #009C00;
+}
+pre.sourcecode .sa {
+  color: #0000FF;
+}
+pre.sourcecode .nb, pre.sourcecode .bp {
+  color: #C34E00;
+}
+pre.sourcecode .nt {
+  color: #0000FF;
+}
+/* Rouge 5 lexer token classes beyond the original Rouge 4-era set.
+   Grouped as in the reference theme at https://rouge.jneen.ca/css/theme.css;
+   colors reuse the palette above. Only color, font-style, font-weight and
+   background-color are used, as those are the properties the PDF stylesheet
+   maps to XSL-FO (metanorma#base.standard.xsl, mode="css" allow-list). */
+pre.sourcecode .err {
+  color: #FEFEEC;
+  background-color: #CC0000;
+}
+pre.sourcecode .esc {
+  color: #009C00;
+}
+pre.sourcecode .m, pre.sourcecode .mb, pre.sourcecode .mf, pre.sourcecode .mh, pre.sourcecode .mi, pre.sourcecode .il, pre.sourcecode .mo, pre.sourcecode .mx, pre.sourcecode .l {
+  color: #C34E00;
+}
+pre.sourcecode .dl {
+  color: #009C00;
+}
+pre.sourcecode .n, pre.sourcecode .na, pre.sourcecode .nc, pre.sourcecode .nd, pre.sourcecode .ne, pre.sourcecode .nf, pre.sourcecode .fm, pre.sourcecode .ni, pre.sourcecode .nl, pre.sourcecode .nn, pre.sourcecode .no, pre.sourcecode .nx, pre.sourcecode .py, pre.sourcecode .nv, pre.sourcecode .vc, pre.sourcecode .vg, pre.sourcecode .vi, pre.sourcecode .vm {
+  color: #007575;
+}
+pre.sourcecode .o, pre.sourcecode .ow {
+  font-weight: bold;
+}
+pre.sourcecode .p, pre.sourcecode .pi, pre.sourcecode .g, pre.sourcecode .x {
+  color: #444444;
+}
+pre.sourcecode .ge {
+  font-style: italic;
+}
+pre.sourcecode .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+pre.sourcecode .gs {
+  font-weight: bold;
+}
+pre.sourcecode .gh, pre.sourcecode .gu, pre.sourcecode .gp {
+  font-weight: bold;
+  color: #C34E00;
+}
+pre.sourcecode .gd {
+  color: #FF0000;
+}
+pre.sourcecode .gi {
+  color: #009C00;
+}
+pre.sourcecode .gl, pre.sourcecode .go, pre.sourcecode .gt {
+  color: #808080;
+}
+pre.sourcecode .gr {
+  font-weight: bold;
+  font-style: italic;
+  color: #FF0000;
+}
+
+</style><title>Precono — Diagnostics and logging channel contract</title>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<!--TOC script import-->
+<script type="text/javascript" src="https://cdn.rawgit.com/jgallen23/toc/0.3.2/dist/toc.min.js"></script>
+<script type="text/javascript">function toclevel() { return "h1:not(:empty):not(.TermNum):not(.noTOC),h2:not(:empty):not(.TermNum):not(.noTOC)";}
+</script>
+
+<!--Google fonts-->
+<link rel="preconnect" href="https://fonts.gstatic.com" />
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,600,600i&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet" />
+<!--Font awesome import for the link icon-->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/fontawesome.css" integrity="sha384-q3jl8XQu1OpdLgGFvNRnPdj5VIlCvgsDQTQB6owSOHWlAurxul7f+JpUOVdAiJ5P" crossorigin="anonymous" />
+<style class="anchorjs"></style>
+</head><body lang="EN-US" link="blue" vlink="#954F72" xml:lang="EN-US" class="container"><div class="title-section"><div class="document-stage-band" id="published-band">
+  <p class="document-stage">Published</p>
+</div>
+
+<div class="document-type-band" id="standard-band">
+  <p class="document-type">Ribose Inc. Standard</p>
+</div>
+
+
+
+<div id="toggle"> <span>•</span> </div>
+
+<header>
+
+  <div class="coverpage">
+    <div class="wrapper-top">
+
+      <div class="coverpage-doc-identity">
+        <div class="doc-number">
+          <span class="docnumber">PS 0001</span>
+          <span class="docyear"></span>
+        </div>
+
+        <div class="coverpage-title">
+          <span class="title-first">Precono — Diagnostics and logging channel contract</span>
+          <!--<span class="title-second"></span>-->
+        </div>
+      </div>
+
+      <div class="coverpage-logo">
+        <span>Ribose Inc. 2026</span>
+      </div>
+
+      <div class="coverpage-tc-name">
+        <span>Precono</span>
+      </div>
+    </div>
+
+    <div class="wrapper-top-bottom"></div>
+
+    <div class="WordSection11">
+      <div class="coverpage-stage-block">
+        <span class="coverpage-stage" id="standard">Ribose Inc. Standard</span>
+      </div>
+
+      <div class="coverpage-stage-block">
+        <p><span class="coverpage-maturity" id="published">Published 2026-12-29</span></p>
+        
+        <p><span class="coverpage-maturity">Classification: unrestricted</span></p>
+        
+        
+      </div>
+
+      
+
+      
+              
+
+
+      <div class="info-section">
+        <div class="copyright">
+          <div class="year">
+            <div class="boilerplate-copyright">
+
+<div id="_81bb91f1-8ca7-1476-7150-6c55a0e1276d"><p id="_2f99fb1a-6c8b-c002-e8cc-ea45a873756c">© Ribose Inc. 2026</p>
+</div>
+</div>
+          </div>
+
+          <div class="contact-info">
+            <div class="boilerplate-feedback">
+
+<div id="_310a94ed-9b3b-55ae-882d-7b9734a5474e"><p id="boilerplate-name" style="text-align:left;">Ribose Inc.</p>
+
+<p id="boilerplate-address" style="text-align:left;">167-169 Great Portland Street<br />5th Floor<br />London<br />W1W 5PF<br />United Kingdom<br /> <br /> <a href="mailto:copyright@ribose.com">copyright@ribose.com</a><br /> <a href="https://www.ribose.com">www.ribose.com</a></p>
+</div>
+</div>
+          </div>
+
+          <div class="message">
+            <div class="boilerplate-legal">
+
+<div id="_7e0f3c63-3fc9-65cf-37f7-b94afa0dbc5d"><p id="_50bbfa02-61c3-8332-bad8-61e7389d1808">All rights reserved. Unless otherwise specified, no part of this publication may be reproduced or utilized otherwise in any form or by any means, electronic or mechanical, including photocopying, or posting on the internet or an intranet, without prior written permission. Permission can be requested from the address below.</p>
+</div>
+</div>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+        </div>
+      </div>
+
+
+</div>
+</header></div><br /><div class="prefatory-section"><nav>
+  <div id="toc"><h1 class="IntroTitle"><a class="anchor" href="#toc"></a><a class="header" href="#toc">Contents</a></h1><ul><li class="h1"><a href="#_0d24bc00-e70f-8b4e-c898-2822935722ac">      
+  
+  Introduction
+</a></li>
+<li class="h2"><a href="#_96a4db27-314e-d2ff-6c15-13006519911c">      
+  
+  0.1  Scope
+</a></li>
+<li class="h2"><a href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab">      
+  
+  0.2  Design lineage
+</a></li>
+<li class="h1"><a href="#_a7e9d661-3fce-24d5-a519-0bd85bd638dc">      
+  
+  1  Meta-model
+</a></li>
+<li class="h2"><a href="#_ad6947a8-3097-0871-9afe-7323e850d28b">      
+  
+  1.1  Core objects
+</a></li>
+<li class="h2"><a href="#_b93a4d8a-bc01-95a0-92e8-d0802579a42f">      
+  
+  1.2  Attribute types
+</a></li>
+<li class="h2"><a href="#_b73d2361-2f4a-5a43-afb3-1e4d27741956">      
+  
+  1.3  Requirement levels
+</a></li>
+<li class="h2"><a href="#_5ada4726-c95a-52c4-a346-5b0dc21f08e8">      
+  
+  1.4  Single source of truth
+</a></li>
+<li class="h1"><a href="#_d9c8d21b-94be-cfeb-7fb6-b04331cb2641">      
+  
+  2  Message shapes
+</a></li>
+<li class="h2"><a href="#_b3af339b-b906-66ff-d904-a942581cd7d2">      
+  
+  2.1  Diagnostic
+</a></li>
+<li class="h2"><a href="#_75c2432a-12cf-e7b8-840a-0d5fbc930ec1">      
+  
+  2.2  RelatedDiagnostic
+</a></li>
+<li class="h2"><a href="#_112b7a47-4da3-08a3-d755-2949307e4854">      
+  
+  2.3  Location
+</a></li>
+<li class="h2"><a href="#_26798eff-7513-a4a5-ff4b-0ce2789bdce2">      
+  
+  2.4  Channel
+</a></li>
+<li class="h2"><a href="#_17949e4c-bfbd-e65b-9680-2320730612a7">      
+  
+  2.5  LogEvent
+</a></li>
+<li class="h2"><a href="#_ab91c890-7675-0edb-074b-9f3adba8fcba">      
+  
+  2.6  Diagnostics
+</a></li>
+<li class="h2"><a href="#_ee3c6185-159d-8148-fe8e-acf1f98ee271">      
+  
+  2.7  Parse and serialize semantics
+</a></li>
+<li class="h2"><a href="#_71dc0d81-ab1c-8582-5b34-d27e79dcf7eb">      
+  
+  2.8  Unknown fields and unmapped
+</a></li>
+<li class="h2"><a href="#_05783a5d-5c04-5aad-2c31-7912f9c84cb6">      
+  
+  2.9  Validation errors
+</a></li>
+<li class="h2"><a href="#_00c2208a-8863-9a02-3e2d-53008bcca689">      
+  
+  2.10  Examples
+</a></li>
+<li class="h1"><a href="#_6fd61bbd-63af-2d5b-6f4a-3c438fccc242">      
+  
+  3  Vocabulary
+</a></li>
+<li class="h2"><a href="#_64e55929-e6a8-8e95-126d-d71cdc44f327">      
+  
+  3.1  Enums
+</a></li>
+<li class="h2"><a href="#_8abe403c-76a7-9efc-4130-59b765b7fe1b">      
+  
+  3.2  Diagnostic-code dictionary
+</a></li>
+<li class="h2"><a href="#_ea6aa75a-b64a-5ed1-b794-c15e78e48490">      
+  
+  3.3  Ownership
+</a></li>
+<li class="h2"><a href="#_d4dd9cb6-cc98-c61a-081c-32f2ddfd5dee">      
+  
+  3.4  Adding a code
+</a></li>
+<li class="h1"><a href="#_5608c0b8-4247-8265-216d-1a103ca9a5bb">      
+  
+  4  Profiles and registry
+</a></li>
+<li class="h2"><a href="#_c871ea14-fe39-6389-fcc8-01c6e20b8400">      
+  
+  4.1  Profile fields
+</a></li>
+<li class="h2"><a href="#_dec0117d-a8b9-086c-265b-3244428e3ba9">      
+  
+  4.2  Namespace ownership lint
+</a></li>
+<li class="h2"><a href="#_a4d83790-21ba-5270-7fdb-bb813920fc9c">      
+  
+  4.3  Extension mechanism
+</a></li>
+<li class="h2"><a href="#_921ea0a9-2803-2137-3d1e-54650dfe6679">      
+  
+  4.4  Declaring a profile
+</a></li>
+<li class="h2"><a href="#_f7816796-6b32-b8b4-6d5d-bf1f6ee9b90c">      
+  
+  4.5  Host aggregation
+</a></li>
+<li class="h2"><a href="#_e05a0191-4bfc-61ee-6352-c3cf635aea7c">      
+  
+  4.6  Per-Ractor loggers from frozen config
+</a></li>
+<li class="h1"><a href="#_53927d91-1d52-31ac-e9e2-860cf05fa733">      
+  
+  5  Versioning
+</a></li>
+<li class="h2"><a href="#_6044d2fe-7f51-fe05-7504-4fe7f88d5003">      
+  
+  5.1  SemVer schema_version
+</a></li>
+<li class="h2"><a href="#_8c7f6ba7-8663-56f9-3b3c-542f95c383a8">      
+  
+  5.2  Change policy: additive
+</a></li>
+<li class="h2"><a href="#_815480f1-2047-0d36-dde7-d97563b5c5b7">      
+  
+  5.3  Pinning and compatibility checks
+</a></li>
+<li class="h2"><a href="#_5a78bc1d-ac41-1a3f-7476-6a8d4c82d80e">      
+  
+  5.4  Deprecation
+</a></li>
+<li class="h2"><a href="#_bf00b1a5-7237-6b1c-482f-d68f3c84a06e">      
+  
+  5.5  Testsuite versioning
+</a></li>
+<li class="h1"><a href="#ractor-safety">      
+  
+  6  Ractor safety
+</a></li>
+<li class="h2"><a href="#_d8b8b421-59f2-987a-e489-35d5187604e4">      
+  
+  6.1  Frozen, shareable value objects
+</a></li>
+<li class="h2"><a href="#_8163a3b1-8468-9a16-cac2-ab69399f8533">      
+  
+  6.2  Stateless validation and immutable schema data
+</a></li>
+<li class="h2"><a href="#_07ed8f5c-4ac6-b018-a212-e0274fa25476">      
+  
+  6.3  Per-Ractor loggers
+</a></li>
+<li class="h1"><a href="#_23777c73-53ae-faaf-1616-8ca79e926ddf">      
+  
+  7  Export adapters
+</a></li>
+<li class="h2"><a href="#_c0cae20d-b8fe-e83d-2421-cdb0bc3c8738">      
+  
+  7.1  JSON adapter
+</a></li>
+<li class="h2"><a href="#_4dd4a4e6-acde-6c76-b3c5-6b112ac09049">      
+  
+  7.2  Text presenter
+</a></li>
+<li class="h2"><a href="#_9a28f712-008f-79b5-d94b-16f5d3f0cd3c">      
+  
+  7.3  SARIF projection
+</a></li>
+<li class="h2"><a href="#_bf293ad7-15f9-a846-f644-929d3e188012">      
+  
+  7.4  LSP projection
+</a></li>
+<li class="h2"><a href="#_7b534006-0526-738e-c49a-6aa7856b5f9a">      
+  
+  7.5  OCSF-style mapping notes
+</a></li>
+<li class="h1"><a href="#_ea74c8fd-05d7-0d83-f1e2-a02fc7d30a2c">      
+  
+  8  Conformance
+</a></li>
+<li class="h2"><a href="#_400e14c4-5c04-e662-95d7-9f0ffe3b0340">      
+  
+  8.1  Tests
+</a></li>
+<li class="h2"><a href="#_61f3acdc-e63b-7e7b-19d3-6e73655ea8c4">      
+  
+  8.2  Runtimes
+</a></li></ul></div>
+
+</nav>
+
+
+<div class="rule toc"></div>
+</div><br /><main class="main-section"><button onclick="topFunction()" id="myBtn" title="Go to top">Top</button><div class="authority">
+
+
+
+
+</div><br /><br /><div class="Section3" id="_0d24bc00-e70f-8b4e-c898-2822935722ac"><h1 class="IntroTitle" id="_464f50ce-8d82-2b31-cf62-95f4df3f3556"><a class="anchor" href="#_0d24bc00-e70f-8b4e-c898-2822935722ac"></a><a class="header" href="#_0d24bc00-e70f-8b4e-c898-2822935722ac">Introduction</a></h1><p id="_9b971765-4200-ebc0-56b4-4d2bf6da1c84"><b>Precono</b> is the shared core data model for harmonized diagnostics and logging channels in multi-library toolchains. The name comes from Latin <i>praeco</i> — herald, crier.</p><p id="_5103cd91-54c9-d5c5-b489-677eed2e418a">Two kinds of message share one neutral, engine-independent contract:</p><div class="ul_wrap"><ul id="_a9937ad5-2a0a-af68-91c2-f013582de97b"><li id="_50d1d5f6-06e4-10b6-6789-a303ab179b8b"><p id="_3f628478-8492-d988-5691-b8efd2ed532c">a <b>Diagnostic</b>, carrying errors, warnings, info and hints as API data;</p>
+</li>
+<li id="_f1d0da32-2091-5910-c878-8b6ecf0a01c0"><p id="_932d7621-4bc3-7d9d-0b3a-b014bc8ef7ac">a <b>Channel</b> with its *LogEvent*s, carrying structured telemetry on dot-namespaced channels.</p>
+</li>
+</ul></div><p id="_ebc62dd8-f8a4-28ea-bf68-41afd1e3d27b">The contract is schema-driven. One single source of truth defines the objects, enums, dictionary, profiles and extensions; every runtime is validated against it and against the same cross-runtime conformance vectors.</p><div id="_96a4db27-314e-d2ff-6c15-13006519911c"><h2 id="_ea015b0e-d3af-e90b-68b1-8638313be4d1"><a class="anchor" href="#_96a4db27-314e-d2ff-6c15-13006519911c"></a><a class="header" href="#_96a4db27-314e-d2ff-6c15-13006519911c">0.1  Scope</a></h2>
+
+<p id="_7d278491-7cc2-57a5-af4a-0a672f628ab2">Precono standardizes:</p>
+
+<div class="ul_wrap"><ul id="_44ad41dc-9568-fddf-a04f-e0c62190b36a"><li id="_fac84eba-6e8d-2e9a-68d1-a68ac9621475"><p id="_2dfe7300-2125-e8e9-1150-ae920f8b7cff">the shapes and semantics of diagnostic messages and logging-channel telemetry;</p>
+</li>
+<li id="_5a7d9123-3bd4-bf11-a414-de042056b767"><p id="_f9420dc7-16df-2e52-dad9-2148616c31b8">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>) and the namespaced diagnostic-code dictionary;</p>
+</li>
+<li id="_4c0b2572-2b07-d8e8-c0f6-4f86816cdbf3"><p id="_5cf4e181-90e5-e211-a173-35223f1b9edf">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes and channels), and by which a host aggregates declared profiles into one registry;</p>
+</li>
+<li id="_bb8b1925-bf33-a21e-0592-3e4caa9081e3"><p id="_e3c4140b-6222-97dd-9dc0-8c6e3aeb4e06">the versioning and forward-compatibility policy;</p>
+</li>
+<li id="_41144393-072d-8fae-9ff3-3d7424aa247e"><p id="_950b3472-7836-0cb9-b5e1-65740cdddc41">the cross-runtime conformance vectors every implementation must pass.</p>
+</li>
+</ul></div>
+
+<p id="_151f23e7-32a8-df48-0f91-4aa331eb5c0a">Out of scope: transport, storage, log sinks and user interfaces. Export adapters (JSON, text, SARIF, LSP, OCSF-style mapping) are projections of the neutral models, not part of the core.</p>
+</div><div id="_3ef4fb30-423d-2512-e70e-13eb82ace2ab"><h2 id="_fca3c6fa-8be4-cc37-5d43-1866de2c5c77"><a class="anchor" href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab"></a><a class="header" href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab">0.2  Design lineage</a></h2>
+
+<p id="_51df4ab5-358c-a07e-6048-865e75d6e7f8">Precono adopts the OCSF <b>meta-model structure</b>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
+</div></div><div id="_a7e9d661-3fce-24d5-a519-0bd85bd638dc"><h1 id="_a8df4d4e-1d50-c1b0-e7c5-9d6fb0d17fcf"><a class="anchor" href="#_a7e9d661-3fce-24d5-a519-0bd85bd638dc"></a><a class="header" href="#_a7e9d661-3fce-24d5-a519-0bd85bd638dc">1  Meta-model</a></h1><div id="_ad6947a8-3097-0871-9afe-7323e850d28b"><h2 id="_78e9a003-33a8-ddfa-9b63-3b6d6f8acdd2"><a class="anchor" href="#_ad6947a8-3097-0871-9afe-7323e850d28b"></a><a class="header" href="#_ad6947a8-3097-0871-9afe-7323e850d28b">1.1  Core objects</a></h2>
+
+<table id="_6ad294f1-06fc-0399-800e-2e29270fdeb9" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 1</caption><colgroup><col style="width: 25%;" /><col style="width: 75%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Object</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Purpose</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>Diagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">A single error, warning, info or hint emitted as API data.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Where a diagnostic applies: document, element id, line, column, half-open span.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Channel</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A declared telemetry channel: dot-namespaced name, minimum level, owning source.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>LogEvent</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A telemetry event emitted on a channel.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Diagnostics</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A collection payload of <tt>Diagnostic</tt> objects.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>RelatedDiagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Inline object in <tt>Diagnostic.related</tt>: related code, message and location.</td></tr></tbody></table>
+</div><div id="_b93a4d8a-bc01-95a0-92e8-d0802579a42f"><h2 id="_795b72f1-1ca0-e696-9aee-4712722c070a"><a class="anchor" href="#_b93a4d8a-bc01-95a0-92e8-d0802579a42f"></a><a class="header" href="#_b93a4d8a-bc01-95a0-92e8-d0802579a42f">1.2  Attribute types</a></h2>
+
+<div class="ul_wrap"><ul id="_97a9797f-9924-f93f-2c98-f9e3794d162b"><li id="_d7f475a4-1f1a-cccc-09d8-3b0226bcce1c"><p id="_908c3105-79ac-ef30-8bfa-dc487079ee66"><b>Primitives</b>: string, integer, number, boolean, object, array.</p>
+</li>
+<li id="_487b5994-1435-71a1-ac7d-7a4abe4e978f"><p id="_f3f5734b-b649-34f1-e8c0-3d0d57391340"><b>Enums</b>: shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>).</p>
+</li>
+<li id="_350eec24-f7e5-a450-1114-3844c59cc49f"><p id="_738dcb0b-9111-30d3-83b5-dce470c0863d"><b>Dictionary entries</b>: diagnostic codes namespaced per library, each with a one-line summary, advisory default severity and optional documentation URL.</p>
+</li>
+<li id="_c8b1d815-0f19-f681-2b92-2f2e60a23404"><p id="_0fe57513-600d-6027-4715-51809f26d2de"><b>Object references</b>: for example <tt>Diagnostic.location</tt> to <tt>Location</tt>, and <tt>Diagnostics.diagnostics[]</tt> to <tt>Diagnostic</tt>.</p>
+</li>
+<li id="_d501d254-eb0e-192a-a980-a7c95651ab33"><p id="_35f06cc8-5360-8198-bdd6-fe27e5db6973"><b>Arrays and maps</b>: <tt>notes</tt> (array of strings), <tt>related</tt> (array of <tt>RelatedDiagnostic</tt>), <tt>metadata</tt>, <tt>attributes</tt> and <tt>unmapped</tt> (maps of free-form JSON values).</p>
+</li>
+</ul></div>
+</div><div id="_b73d2361-2f4a-5a43-afb3-1e4d27741956"><h2 id="_08d7bd2f-dcea-eb83-3e7a-a1420a20592b"><a class="anchor" href="#_b73d2361-2f4a-5a43-afb3-1e4d27741956"></a><a class="header" href="#_b73d2361-2f4a-5a43-afb3-1e4d27741956">1.3  Requirement levels</a></h2>
+
+<table id="_f3f8a975-6c69-6599-7d48-9f2894135bce" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 2</caption><colgroup><col style="width: 25%;" /><col style="width: 75%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Level</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Meaning</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Must be present in a valid message (JSON Schema <tt>required</tt>).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">recommended</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Producers should populate it when meaningful; validators accept its absence.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Free to omit or include.</td></tr></tbody></table>
+
+<p id="_1d86004e-9680-8c28-cb9f-4dde63686f2f">An at-least-one constraint is expressed with <tt>minProperties</tt>: a <tt>Location</tt> must contain at least one locating attribute.</p>
+</div><div id="_5ada4726-c95a-52c4-a346-5b0dc21f08e8"><h2 id="_cd5c07e4-3d91-bdb3-b915-19457df62f82"><a class="anchor" href="#_5ada4726-c95a-52c4-a346-5b0dc21f08e8"></a><a class="header" href="#_5ada4726-c95a-52c4-a346-5b0dc21f08e8">1.4  Single source of truth</a></h2>
+
+<p id="_76524ebb-fdc6-d953-dc6e-c3bb0a2754c8">The schema repository (<tt>precono-schema</tt>) holds JSON Schema documents (draft 2020-12) for the core objects, the <tt>enums.json</tt> vocabulary, the shared <tt>dictionary.json</tt>, the profile metaschema and profile fragments. Every runtime embeds or loads the same schema documents and passes the same conformance vectors from <tt>precono-testsuite</tt>.</p>
+
+<div class="ul_wrap"><ul id="_a8c12a9c-c98f-9a25-5065-fac4168defc5"><li id="_1f5c840d-49c3-15a4-0e78-459a7bf56deb"><p id="_7e9367fb-abac-add1-a135-5426e2957032"><b>One schema, many runtimes.</b> Runtimes do not invent their own model: they validate against the shared schema and agree on all conformance cases.</p>
+</li>
+<li id="_175f5edd-5400-70ce-37fd-c63f7f87cd40"><p id="_b99b7b92-8c3c-8920-11f8-e358c5041cf7"><b>Emit-time validation.</b> Required attributes, enum membership and code namespace ownership are checked when a library constructs a message — fail fast in specs, not at the consumer.</p>
+</li>
+<li id="_7a195680-1571-8201-02e7-8b5807ae0850"><p id="_9ea98d23-fc5b-4250-fda4-0ef9b28b57ee"><b>Adapters outside the core.</b> JSON, text, SARIF, LSP and OCSF-style projections consume the neutral models.</p>
+</li>
+</ul></div>
+</div></div><div id="_d9c8d21b-94be-cfeb-7fb6-b04331cb2641"><h1 id="_707d07b2-b5a4-8ac6-46b7-cc1c901afc90"><a class="anchor" href="#_d9c8d21b-94be-cfeb-7fb6-b04331cb2641"></a><a class="header" href="#_d9c8d21b-94be-cfeb-7fb6-b04331cb2641">2  Message shapes</a></h1><p id="_54b83d05-dacc-1803-641f-654de0caa702">All message objects are JSON objects in snake_case.</p><div id="_b3af339b-b906-66ff-d904-a942581cd7d2"><h2 id="_bb261672-f1eb-f21c-c15d-356ee8b6bc8a"><a class="anchor" href="#_b3af339b-b906-66ff-d904-a942581cd7d2"></a><a class="header" href="#_b3af339b-b906-66ff-d904-a942581cd7d2">2.1  Diagnostic</a></h2>
+
+<table id="_e2d60146-3ec2-757f-0713-186d0d66a007" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 3</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>schema_version</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string (SemVer)</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">optional, default <tt>0.1.0</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Precono schema version. Runtimes materialise the default and always serialize it.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>code</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, <tt>^[A-Z][A-Z0-9_]*$</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Namespaced diagnostic code, e.g. <tt>ACME_PARSE_ERROR</tt>. The prefix is owned by the emitting library’s profile.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">enum <tt>severity</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>error</tt>, <tt>warning</tt>, <tt>info</tt> or <tt>hint</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Human-readable message text.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, <tt>^[a-z][a-z0-9_]*$</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Library that emitted the diagnostic, e.g. <tt>acme</tt>, <tt>globex</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">enum <tt>status</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Lifecycle status: <tt>open</tt>, <tt>resolved</tt>, <tt>suppressed</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">recommended</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Where the problem applies.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>notes</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">array of string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Additional free-text notes.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>related</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">array of <tt>RelatedDiagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Other diagnostics related to this one.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>correlation_id</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string (non-empty)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Opaque identifier shared by diagnostics and log events from one operation.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>metadata</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">object (free-form map)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Namespaced extension attributes, e.g. <tt>acme.record_id</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>unmapped</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">object (free-form map)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">input-side bag</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Unknown fields preserved verbatim.</td></tr></tbody></table>
+
+<p id="_78e33e1f-e4eb-565f-cc07-19f187e5e224">Unknown top-level fields are allowed (<tt>additionalProperties: true</tt>).</p>
+</div><div id="_75c2432a-12cf-e7b8-840a-0d5fbc930ec1"><h2 id="_8a113de4-3bbd-ffb9-87d8-a874a38b1b78"><a class="anchor" href="#_75c2432a-12cf-e7b8-840a-0d5fbc930ec1"></a><a class="header" href="#_75c2432a-12cf-e7b8-840a-0d5fbc930ec1">2.2  RelatedDiagnostic</a></h2>
+
+<table id="_b60dce1e-42e7-b281-865d-aa620c9ef4a2" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 4</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>code</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string, <tt>^[A-Z][A-Z0-9_]*$</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Diagnostic code of the related diagnostic.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Human-readable message.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>Location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Location of the related diagnostic.</td></tr></tbody></table>
+</div><div id="_112b7a47-4da3-08a3-d755-2949307e4854"><h2 id="_952d46de-9714-f7b7-07df-bf6053cccf91"><a class="anchor" href="#_112b7a47-4da3-08a3-d755-2949307e4854"></a><a class="header" href="#_112b7a47-4da3-08a3-d755-2949307e4854">2.3  Location</a></h2>
+
+<p id="_668be93c-474c-e11c-37dc-9b390ff007ac">Where a diagnostic applies within a document or input. At least one locating attribute must be present (<tt>minProperties: 1</tt>).</p>
+
+<table id="_40db8c34-945d-cd6f-02d6-efcdebd29668" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 5</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>document</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Document path or URI.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>element_id</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Identifier of the element within the document.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>line</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">integer &#x3e;= 1</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">1-based line number.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>column</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">integer &#x3e;= 1</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">1-based column number.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>span</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">object (<tt>start</tt>, <tt>end</tt>)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Half-open character offset range, integers &#x3e;= 0. No additional properties.</td></tr></tbody></table>
+</div><div id="_26798eff-7513-a4a5-ff4b-0ce2789bdce2"><h2 id="_cfa6d3fe-5f50-bfd4-ed12-06aea64b6e8a"><a class="anchor" href="#_26798eff-7513-a4a5-ff4b-0ce2789bdce2"></a><a class="header" href="#_26798eff-7513-a4a5-ff4b-0ce2789bdce2">2.4  Channel</a></h2>
+
+<p id="_e6873beb-5d57-9179-3063-6a8b71101120">A declared logging or telemetry channel.</p>
+
+<table id="_a88c594b-c47d-edb9-753c-50c0aadbb557" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 6</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>schema_version</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string (SemVer)</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">optional, default <tt>0.1.0</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Precono schema version.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>name</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, dot-namespaced, e.g. <tt>globex.compile</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>^[a-z]<b>(\.[a-z][a-z0-9_]</b>)+$</tt>. The first segment is owned by the declaring profile.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">enum <tt>level</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Declared minimum level the channel emits; hosts filter events below it.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, <tt>^[a-z][a-z0-9_]*$</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Library that owns the channel.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>description</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Human-readable description.</td></tr></tbody></table>
+</div><div id="_17949e4c-bfbd-e65b-9680-2320730612a7"><h2 id="_ffad989e-ed1f-b2e7-88eb-90cf61df5c6d"><a class="anchor" href="#_17949e4c-bfbd-e65b-9680-2320730612a7"></a><a class="header" href="#_17949e4c-bfbd-e65b-9680-2320730612a7">2.5  LogEvent</a></h2>
+
+<table id="_6278ea38-430d-4a21-bdaf-97f420acf4c9" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 7</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>schema_version</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string (SemVer)</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">optional, default <tt>0.1.0</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Precono schema version.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>timestamp</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, RFC 3339 <tt>date-time</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">e.g. <tt>2026-12-29T02:00:00Z</tt>. Format is enforced by validators.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>channel</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string, dot-namespaced</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Channel the event was emitted on.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">enum <tt>level</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Level of this event.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">recommended</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Human-readable event text.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>attributes</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">object (free-form map)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Structured event attributes.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>correlation_id</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">string (non-empty)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Ties events and diagnostics from one operation together.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>unmapped</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">object</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">input-side bag</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Unknown fields preserved verbatim.</td></tr></tbody></table>
+</div><div id="_ab91c890-7675-0edb-074b-9f3adba8fcba"><h2 id="_dfd3d891-18a1-76f8-0cac-e4939ca61251"><a class="anchor" href="#_ab91c890-7675-0edb-074b-9f3adba8fcba"></a><a class="header" href="#_ab91c890-7675-0edb-074b-9f3adba8fcba">2.6  Diagnostics</a></h2>
+
+<table id="_a5ec8a3b-0ece-f129-04c8-8c8bb1e6b0dd" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 8</caption><colgroup><col style="width: 25%;" /><col style="width: 12.5%;" /><col style="width: 12.5%;" /><col style="width: 50%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Type</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>schema_version</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">string (SemVer)</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">optional, default <tt>0.1.0</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Precono schema version.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>diagnostics</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">array of <tt>Diagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">The diagnostics in this payload; may be empty.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>unmapped</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">object</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">input-side bag</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Unknown fields preserved verbatim.</td></tr></tbody></table>
+</div><div id="_ee3c6185-159d-8148-fe8e-acf1f98ee271"><h2 id="_a395fe8c-fcef-caae-1817-b2572e4fd764"><a class="anchor" href="#_ee3c6185-159d-8148-fe8e-acf1f98ee271"></a><a class="header" href="#_ee3c6185-159d-8148-fe8e-acf1f98ee271">2.7  Parse and serialize semantics</a></h2>
+
+<p id="_eacb4ec5-ea0b-60b9-e94c-9d5996cd4421">The following rules are enforced identically by every runtime and tested by the conformance testsuite:</p>
+
+<div class="ul_wrap"><ul id="_35dd3fec-33d4-33a3-5605-7aa099e47fb2"><li id="_aeeaa48d-780c-fefc-a209-5c4773d4d47d"><p id="_39cb455a-a13a-f8c7-0cbb-5c513d5c4e13"><b>Defaults.</b> <tt>schema_version</tt> is optional on input; parsing materialises <tt>0.1.0</tt> when absent and serialization always writes it.</p>
+</li>
+<li id="_b2d6ee3a-a265-8b93-e799-25992928e36c"><p id="_279c7be3-fbba-fab3-f130-6f165c25c3b5"><b>Optional attributes.</b> Absent optional attributes stay absent; present empty arrays (for example  <tt>notes: []</tt>) stay present. Optionals are never serialized as  <tt>null</tt>.</p>
+</li>
+<li id="_af643653-89c0-3025-d413-d06e2a166bae"><p id="_01f459e8-45e1-0468-8f02-d02cd79a4b94"><b>Round-trip.</b> Parsing followed by serialization deep-equals the canonical output; serializing the parsed output again is idempotent.</p>
+</li>
+<li id="_71bc1088-95c0-5efb-abbb-9de2b649767c"><p id="_5e051875-4106-19c9-dba1-85d6a6620b0e"><b>Recursion.</b> <tt>Diagnostics</tt> parsing applies the same defaults and <tt>unmapped</tt> rules to each  <tt>Diagnostic</tt> item.</p>
+</li>
+</ul></div>
+</div><div id="_71dc0d81-ab1c-8582-5b34-d27e79dcf7eb"><h2 id="_416426c8-961f-fc3f-ab48-0f6740e88453"><a class="anchor" href="#_71dc0d81-ab1c-8582-5b34-d27e79dcf7eb"></a><a class="header" href="#_71dc0d81-ab1c-8582-5b34-d27e79dcf7eb">2.8  Unknown fields and unmapped</a></h2>
+
+<p id="_ffdb79b9-22b6-e69f-c473-446d97b7a005"><tt>unmapped</tt> preserves fields a newer emitter sent that the current schema does not know:</p>
+
+<div class="ol_wrap"><ol type="1" id="_80038d22-4150-0ee0-bc87-c1c65b93ce38"><li id="_b9b8ebae-8452-5b42-b8aa-3cdb06acb043"><p id="_b29338be-727d-3136-d3f2-e4a987b82487">On parse: every unknown top-level field is captured into the model’s <tt>unmapped</tt> map. An explicit input <tt>unmapped</tt> object is merged into the same map.</p>
+</li>
+<li id="_516acd00-446a-2107-9687-5a9db5c9f3ab"><p id="_2382f2ae-4194-adf0-b177-c117e10a5674">In memory: the model’s <tt>unmapped</tt> map exposes those entries.</p>
+</li>
+<li id="_dc83fa19-af92-cb44-0141-82e2377af2a7"><p id="_4d1e23d6-d0f7-951f-482c-0307ffa70714">On serialize: <tt>unmapped</tt> entries are written back as <b>top-level</b> fields. The literal  <tt>unmapped</tt> key never appears on the wire. If an unmapped key collides with a declared attribute, the declared attribute wins.</p>
+</li>
+</ol></div>
+
+<figure id="_9ece1f27-b9bc-c13e-6c37-8a5a85ae82dc" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME_PARSE_ERROR"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unexpected token at line 1"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"future_field"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"a"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span><span class="w"><br />  </span><span class="nl">"future_flag"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 1</figcaption></figure>
+
+
+<p id="_eef7818f-ee40-eb5f-9787-eb1003c2bea6">Parsing this yields <tt>unmapped</tt> containing <tt>future_field</tt> and <tt>future_flag</tt>; serializing writes both fields back at the top level.</p>
+</div><div id="_05783a5d-5c04-5aad-2c31-7912f9c84cb6"><h2 id="_2306bbd1-208c-40cf-d787-8c0ebc6bc165"><a class="anchor" href="#_05783a5d-5c04-5aad-2c31-7912f9c84cb6"></a><a class="header" href="#_05783a5d-5c04-5aad-2c31-7912f9c84cb6">2.9  Validation errors</a></h2>
+
+<table id="_df412b5e-3adc-1546-57e4-1160018ee89a" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 9</caption><colgroup><col style="width: 25%;" /><col style="width: 75%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Meaning</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>pointer</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">JSON Pointer (RFC 6901) into the validated input, relative to its root (<tt>""</tt> is the root). For a missing required property the pointer is the pointer of the <b>missing property</b> (e.g. <tt>/code</tt>, <tt>/diagnostics/1/severity</tt>).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>keyword</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">The failed JSON Schema keyword (<tt>type</tt>, <tt>required</tt>, <tt>enum</tt>, <tt>pattern</tt>, <tt>minLength</tt>, <tt>minimum</tt>, <tt>minProperties</tt>, <tt>format</tt>, <tt>additionalProperties</tt>) or a Precono extension keyword (<tt>namespace</tt>, <tt>const</tt>, <tt>unregistered_source</tt>, <tt>undeclared_extension</tt>).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Optional human-readable text.</td></tr></tbody></table>
+
+<p id="_2747ba4c-bf96-03ee-14df-48ae8c0211ff">The validator subset covers <tt>type</tt>, <tt>required</tt>, <tt>properties</tt>, <tt>additionalProperties</tt>, <tt>items</tt>, <tt>enum</tt>, <tt>pattern</tt> (regex search), <tt>minLength</tt>, <tt>minimum</tt>, <tt>minProperties</tt>, <tt>format: date-time</tt> (enforced RFC 3339) and file <tt>$ref</tt>s.</p>
+</div><div id="_00c2208a-8863-9a02-3e2d-53008bcca689"><h2 id="_3f3b282f-d498-c0b4-22f0-eb0067c7b642"><a class="anchor" href="#_00c2208a-8863-9a02-3e2d-53008bcca689"></a><a class="header" href="#_00c2208a-8863-9a02-3e2d-53008bcca689">2.10  Examples</a></h2>
+
+<div id="_b765660b-7a3d-13ca-5e79-cb200052fc7c"><h3><a class="anchor" href="#_b765660b-7a3d-13ca-5e79-cb200052fc7c"></a><a class="header" href="#_b765660b-7a3d-13ca-5e79-cb200052fc7c">2.10.1  Diagnostic — full</a></h3>
+
+<figure id="_461df459-df58-3758-d74f-fa6bd70fe822" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VALIDATE_XREF_UNRESOLVED"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unresolved cross-reference to '#clause-5'."</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />    </span><span class="nl">"document"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sources/doc-12345.adoc"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"element_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clause-5"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"span"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="mi">1240</span><span class="w"> </span><span class="p">}</span><span class="w"><br />  </span><span class="p">},</span><span class="w"><br />  </span><span class="nl">"notes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Check the anchor name."</span><span class="p">],</span><span class="w"><br />  </span><span class="nl">"related"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"><br />    </span><span class="p">{</span><span class="w"><br />      </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DOC_XREF_UNRESOLVED"</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Same target referenced here."</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"document"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sources/doc-12345.adoc"</span><span class="p">,</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span><span class="w"><br />    </span><span class="p">}</span><span class="w"><br />  </span><span class="p">],</span><span class="w"><br />  </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8d5f1c0e-4d7a-4d1e-9a55-000000000001"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />    </span><span class="nl">"globex.document_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"article"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"globex.profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"acme.record_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REC-12345"</span><span class="w"><br />  </span><span class="p">}</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 2</figcaption></figure>
+
+</div>
+
+<div id="_56c46fd7-1ce9-ad86-802d-11089bc56e15"><h3><a class="anchor" href="#_56c46fd7-1ce9-ad86-802d-11089bc56e15"></a><a class="header" href="#_56c46fd7-1ce9-ad86-802d-11089bc56e15">2.10.2  Channel</a></h3>
+
+<figure id="_3ec62630-6dbf-64af-a783-fe4c9b7fba56" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex.compile"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Document compile pipeline progress."</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 3</figcaption></figure>
+
+</div>
+
+<div id="_e7fc3766-21f9-a805-e7bb-dc02da77f587"><h3><a class="anchor" href="#_e7fc3766-21f9-a805-e7bb-dc02da77f587"></a><a class="header" href="#_e7fc3766-21f9-a805-e7bb-dc02da77f587">2.10.3  LogEvent</a></h3>
+
+<figure id="_9f351324-491d-a874-d989-4a21c3b31141" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-29T02:00:00Z"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex.compile"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compiled document"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"document"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sources/doc-12345.adoc"</span><span class="p">,</span><span class="w"> </span><span class="nl">"duration_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">1200</span><span class="w"> </span><span class="p">},</span><span class="w"><br />  </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8d5f1c0e-4d7a-4d1e-9a55-000000000001"</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 4</figcaption></figure>
+
+</div>
+
+<div id="_1564a932-827e-56a5-e06a-1c21eb8bf796"><h3><a class="anchor" href="#_1564a932-827e-56a5-e06a-1c21eb8bf796"></a><a class="header" href="#_1564a932-827e-56a5-e06a-1c21eb8bf796">2.10.4  Diagnostics collection</a></h3>
+
+<figure id="_aecb3824-1093-cad0-3985-526504191e9b" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"><br />    </span><span class="p">{</span><span class="w"><br />      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME_PARSE_ERROR"</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unexpected token at line 1"</span><span class="p">,</span><span class="w"><br />      </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="w"><br />    </span><span class="p">}</span><span class="w"><br />  </span><span class="p">]</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 5</figcaption></figure>
+
+</div>
+</div></div><div id="_6fd61bbd-63af-2d5b-6f4a-3c438fccc242"><h1 id="_f5fdae9c-3b19-9e1e-b39d-d8c7f4ba2ec6"><a class="anchor" href="#_6fd61bbd-63af-2d5b-6f4a-3c438fccc242"></a><a class="header" href="#_6fd61bbd-63af-2d5b-6f4a-3c438fccc242">3  Vocabulary</a></h1><div id="_64e55929-e6a8-8e95-126d-d71cdc44f327"><h2 id="_fd5533c2-7041-cbd0-d74b-b7e79bc24228"><a class="anchor" href="#_64e55929-e6a8-8e95-126d-d71cdc44f327"></a><a class="header" href="#_64e55929-e6a8-8e95-126d-d71cdc44f327">3.1  Enums</a></h2>
+
+<table id="_ae5b31a3-b349-b23a-2f21-6d7ae37848b5" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 10</caption><colgroup><col style="width: 20%;" /><col style="width: 40%;" /><col style="width: 40%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Enum</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Values</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Used by</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>error</tt>, <tt>warning</tt>, <tt>info</tt>, <tt>hint</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>Diagnostic.severity</tt>, dictionary <tt>default_severity</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>trace</tt>, <tt>debug</tt>, <tt>info</tt>, <tt>warn</tt>, <tt>error</tt>, <tt>fatal</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Channel.level</tt>, <tt>LogEvent.level</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>status</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>open</tt>, <tt>resolved</tt>, <tt>suppressed</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>Diagnostic.status</tt></td></tr></tbody></table>
+
+<p id="_5a99f391-54c2-a86c-9832-6820097f6824">Runtimes expose the vocabularies as constants (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt> in Ruby; <tt>Severity::ALL</tt>, <tt>Level::ALL</tt>, <tt>Status::ALL</tt> in Rust; <tt>SEVERITIES</tt>, <tt>LEVELS</tt>, <tt>STATUSES</tt> in Python and TypeScript). The conformance testsuite asserts that the runtime vocabularies equal  <tt>enums.json</tt> and that every rejected test value fails validation with keyword  <tt>enum</tt>.</p>
+
+<p id="_6c5ad8a3-2103-2981-65b9-b24f4d1fa82c"><tt>level</tt> is ordered from most to least verbose: <tt>trace &#x3c; debug &#x3c; info &#x3c; warn &#x3c; error &#x3c; fatal</tt>. <tt>warn</tt> is deliberately spelled  <tt>warn</tt> (not <tt>warning</tt>): it is the logging level vocabulary. Diagnostics use the separate  <tt>severity</tt> vocabulary, whose second value is <tt>warning</tt>.</p>
+</div><div id="_8abe403c-76a7-9efc-4130-59b765b7fe1b"><h2 id="_a6168512-056a-4aba-5453-f481cc8f3d7b"><a class="anchor" href="#_8abe403c-76a7-9efc-4130-59b765b7fe1b"></a><a class="header" href="#_8abe403c-76a7-9efc-4130-59b765b7fe1b">3.2  Diagnostic-code dictionary</a></h2>
+
+<p id="_ae284b66-cb84-3cce-f93f-ac924e025bce">Every diagnostic code is namespaced by the library that owns it. The schema ships a neutral example world:</p>
+
+<table id="_a3032e0b-5e71-8523-3faf-430135affbc2" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 11</caption><colgroup><col style="width: 28.5714%;" /><col style="width: 28.5714%;" /><col style="width: 42.8572%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Namespace prefix</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Source</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Sample usage</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>ACME_</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>acme</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Sample record-parsing library (<tt>ACME_PARSE_ERROR</tt>, …​)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>globex</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Sample document pipeline (compile, structure validation, templates)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>EXAMPLE_</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>example</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Illustrative profile showing every feature</td></tr></tbody></table>
+
+<p id="_3c0ee387-e87a-7f98-869d-27fd9a696a97">Each entry has the shape:</p>
+
+<figure id="_17fe43de-c8dc-8091-431c-a6fada544818" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"ACME_PARSE_ERROR"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"default_severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme could not parse the input record."</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"doc_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://www.precono.org/docs/"</span><span class="w"><br />  </span><span class="p">}</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 6</figcaption></figure>
+
+
+<table id="_b93803f3-ca28-14cb-e135-6def40e512ac" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 12</caption><colgroup><col style="width: 20%;" /><col style="width: 20%;" /><col style="width: 60%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Library that owns the code (matches a profile <tt>source</tt>).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>summary</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">One-line description.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>default_severity</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Advisory default severity for the code.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>doc_url</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Link to the library’s documentation for the code.</td></tr></tbody></table>
+</div><div id="_ea6aa75a-b64a-5ed1-b794-c15e78e48490"><h2 id="_144ab911-68d7-c80f-6257-1e15d9b118cd"><a class="anchor" href="#_ea6aa75a-b64a-5ed1-b794-c15e78e48490"></a><a class="header" href="#_ea6aa75a-b64a-5ed1-b794-c15e78e48490">3.3  Ownership</a></h2>
+
+<div class="ul_wrap"><ul id="_e95b0b41-ca68-0663-9e2b-e25d73bbd0d4"><li id="_0e3ed52b-4a0e-5d1f-c3ea-e1029b8078fd"><p id="_4981349d-3087-ebc7-5224-e6140abd6d35">A code’s namespace is the source’s uppercased name plus <tt>_</tt> (<tt>ACME_</tt>), extended by a profile’s  <tt>code_prefixes</tt> (<tt>globex</tt> owns <tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt>).</p>
+</li>
+<li id="_ec4e3ed5-3489-59fa-5954-3ac81959e389"><p id="_2b52353e-81ec-6562-c012-a2ce825a632c">A library must not emit code <tt>OTHER_LIB_X</tt> under its own source; the profile-registry validator rejects it with  <tt>/code [namespace]</tt>.</p>
+</li>
+<li id="_96e57e17-1be9-d3b1-5511-f5b5fe2e1791"><p id="_b1c17a45-3468-d4c4-3c9d-003e91ae8d0f">Profiles are views of the dictionary: every code in a profile’s <tt>codes</tt> must match its shared dictionary entry exactly (checked by <tt>ruby scripts/validate_schema.rb</tt> in precono-schema).</p>
+</li>
+</ul></div>
+</div><div id="_d4dd9cb6-cc98-c61a-081c-32f2ddfd5dee"><h2 id="_b2b2fd9d-fb0d-221a-90b0-cd337ed50396"><a class="anchor" href="#_d4dd9cb6-cc98-c61a-081c-32f2ddfd5dee"></a><a class="header" href="#_d4dd9cb6-cc98-c61a-081c-32f2ddfd5dee">3.4  Adding a code</a></h2>
+
+<div class="ol_wrap"><ol type="1" id="_76560efc-4181-1bb9-2a1d-f148fe5d4018"><li id="_d80c61f4-a8aa-7c96-0bd0-26157912b8a9"><p id="_223ff504-c4aa-b5e0-530e-1bbf14fad10e">Add the entry to <tt>schema/dictionary.json</tt>.</p>
+</li>
+<li id="_88670f0a-44e7-66a4-6eb9-d8fd66bb2946"><p id="_b554122e-5ae5-a53d-9a1d-433d8fec7c72">Add the same entry to the owning library’s <tt>profiles/&#x3c;library&#x3e;.json</tt> (and the profile path to  <tt>manifest.json</tt> if it is a new profile).</p>
+</li>
+<li id="_9ebe4eb8-c841-94eb-90c8-0e78bdb42708"><p id="_4db0377d-d9e4-8d4c-d1af-ed951320f270">Run <tt>ruby scripts/validate_schema.rb</tt> in precono-schema.</p>
+</li>
+<li id="_075454a7-3f99-08d5-ecf0-f27f1cfbe19a"><p id="_8cc7a907-1de7-b824-fcca-5a3f3615d3b9">Add conformance vectors if the code introduces a new behaviour.</p>
+</li>
+<li id="_7f2d1866-7e36-e4d5-875f-b3f43e0a3875"><p id="_5eb776b2-4f13-55b1-2fa9-3393cf3bf7b5">Bump the schema’s minor version (additive change).</p>
+</li>
+</ol></div>
+</div></div><div id="_5608c0b8-4247-8265-216d-1a103ca9a5bb"><h1 id="_ec701d00-f1dc-8c9e-e3a5-4d49405b243c"><a class="anchor" href="#_5608c0b8-4247-8265-216d-1a103ca9a5bb"></a><a class="header" href="#_5608c0b8-4247-8265-216d-1a103ca9a5bb">4  Profiles and registry</a></h1><p id="_d3ac30aa-53c9-9ff4-c82f-380509cc915b">A profile is a library’s contribution to the Precono registry. A deep toolchain has many libraries with different lifecycles; codes, attributes and channel names are owned by different libraries, so no single file owns them all. Profile fragments live in  <tt>precono-schema/profiles/&#x3c;library&#x3e;.json</tt> and are validated against  <tt>schema/profile.schema.json</tt>.</p><div id="_c871ea14-fe39-6389-fcc8-01c6e20b8400"><h2 id="_519cf29d-71d4-4da6-afb3-6ad9f8ac3a6a"><a class="anchor" href="#_c871ea14-fe39-6389-fcc8-01c6e20b8400"></a><a class="header" href="#_c871ea14-fe39-6389-fcc8-01c6e20b8400">4.1  Profile fields</a></h2>
+
+<table id="_414830cd-f176-0649-0348-bc0769e2b9be" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 13</caption><colgroup><col style="width: 28.5714%;" /><col style="width: 14.2857%;" /><col style="width: 57.1429%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Field</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Requirement</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>profile</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Profile name, <tt>^[a-z][a-z0-9_]*$</tt> (same namespace as <tt>source</tt>).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Value used in <tt>Diagnostic.source</tt> and <tt>Channel.source</tt> for this library.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>schema_version</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">required</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Precono schema SemVer the profile targets.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>profile_version</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional, default <tt>0.1.0</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">SemVer of the profile itself.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>description</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Human-readable description.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>code_prefixes</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Diagnostic-code prefixes owned by the profile (<tt>^[A-Z][A-Z0-9_]*_$</tt>). Extends the implicit <tt>SOURCE_</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>codes</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Diagnostic-code dictionary entries owned by the profile.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>extensions</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Extension attributes the profile owns: key to <tt>type</tt>, <tt>description</tt>, <tt>applies_to</tt>.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>channels</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">optional</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Channels the profile declares: <tt>name</tt>, <tt>level</tt>, <tt>source</tt>, <tt>description</tt>.</td></tr></tbody></table>
+</div><div id="_dec0117d-a8b9-086c-265b-3244428e3ba9"><h2 id="_92352239-e960-b5fd-4712-8e346a51130a"><a class="anchor" href="#_dec0117d-a8b9-086c-265b-3244428e3ba9"></a><a class="header" href="#_dec0117d-a8b9-086c-265b-3244428e3ba9">4.2  Namespace ownership lint</a></h2>
+
+<table id="_43dc296a-22e6-e766-92a1-1c1d88a1b64b" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 14</caption><colgroup><col style="width: 57.1428%;" /><col style="width: 14.2857%;" /><col style="width: 28.5715%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Rule</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Violation keyword</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Pointer</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Every code starts with <tt>source</tt> uppercased plus <tt>_</tt>, or one of <tt>code_prefixes</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>namespace</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>/codes/&#x3c;CODE&#x3e;</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Every extension key is <tt>&#x3c;profile&#x3e;.&#x3c;attribute&#x3e;</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>namespace</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>/extensions/&#x3c;key&#x3e;</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Every channel’s first name segment equals <tt>source</tt> or <tt>profile</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>namespace</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>/channels/&#x3c;index&#x3e;/name</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Every channel’s <tt>source</tt> equals the profile’s <tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>const</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>/channels/&#x3c;index&#x3e;/source</tt></td></tr></tbody></table>
+</div><div id="_a4d83790-21ba-5270-7fdb-bb813920fc9c"><h2 id="_add2d0e1-c3c7-4b14-ef81-8c55d97fcccc"><a class="anchor" href="#_a4d83790-21ba-5270-7fdb-bb813920fc9c"></a><a class="header" href="#_a4d83790-21ba-5270-7fdb-bb813920fc9c">4.3  Extension mechanism</a></h2>
+
+<p id="_e5e2395d-c72c-ed9e-5d8f-ee087a75fdd9">Extension attributes are carried in the <tt>metadata</tt> map of a <tt>Diagnostic</tt> and in  <tt>attributes</tt> of a <tt>LogEvent</tt>, keyed as <tt>&#x3c;profile&#x3e;.&#x3c;attribute&#x3e;</tt>:</p>
+
+<figure id="_9a305c3a-7835-89cf-88eb-924e2b42c7c8" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />    </span><span class="nl">"acme.record_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REC-12345"</span><span class="p">,</span><span class="w"><br />    </span><span class="nl">"globex.document_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"article"</span><span class="w"><br />  </span><span class="p">}</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 7</figcaption></figure>
+
+
+<p id="_1153c941-34f1-e356-d0d2-de3840643996">An <tt>extensions</tt> declaration gives each attribute a JSON type (<tt>string</tt>, <tt>integer</tt>, <tt>number</tt>, <tt>boolean</tt>, <tt>object</tt>, <tt>array</tt>), an optional description, and the objects it  <tt>applies_to</tt> (<tt>Diagnostic</tt>, <tt>LogEvent</tt>, <tt>Channel</tt>).</p>
+
+<p id="_5d9afa4d-0b7a-6e51-330f-d2279272d2f8">Registry validation (<tt>validate_with_registry</tt>) runs schema validation, then the registry checks for a diagnostic:</p>
+
+<table id="_f8c35078-03eb-7983-489b-3cc5b35931c6" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 15</caption><colgroup><col style="width: 50%;" /><col style="width: 20%;" /><col style="width: 30%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Rule</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Violation keyword</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Pointer</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>source</tt> must name a registered profile source; skip the code check when it does not</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>unregistered_source</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>/source</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>code</tt> must start with an allowed prefix of that source</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>namespace</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>/code</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A namespaced <tt>metadata</tt> key (<tt>&#x3c;prefix&#x3e;.&#x3c;attribute&#x3e;</tt>) must be declared by some registered profile</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>undeclared_extension</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>/metadata/&#x3c;key&#x3e;</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Its JSON value type must match the declared <tt>type</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>type</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>/metadata/&#x3c;key&#x3e;</tt></td></tr></tbody></table>
+
+<p id="_5ec8bb60-753a-2271-0481-8f5143a6dbea">Extension lookup is across the merged registry; plain (unnamespaced) <tt>metadata</tt> keys are free-form and never rejected.</p>
+</div><div id="_921ea0a9-2803-2137-3d1e-54650dfe6679"><h2 id="_8c150949-e617-c5bc-42bd-2c44cd46c4f0"><a class="anchor" href="#_921ea0a9-2803-2137-3d1e-54650dfe6679"></a><a class="header" href="#_921ea0a9-2803-2137-3d1e-54650dfe6679">4.4  Declaring a profile</a></h2>
+
+<div class="ol_wrap"><ol type="1" id="_6833f57d-5dd9-40c8-2ae3-8bf613ac831e"><li id="_25f450ae-4db7-da09-a47f-d26286d05e7d"><p id="_2afbdfdb-d543-58fb-1daa-6868539f77b9">Copy <tt>profiles/example.json</tt> to <tt>profiles/&#x3c;library&#x3e;.json</tt> in precono-schema and remove the illustrative entries.</p>
+</li>
+<li id="_751345ab-a1cb-b162-06b2-b1a430666f4a"><p id="_a0103ed4-d191-8264-fa39-ccc1f1a86ae1">Fill in <tt>source</tt>, <tt>code_prefixes</tt>, <tt>codes</tt> (identical entries in <tt>schema/dictionary.json</tt>), <tt>extensions</tt> and <tt>channels</tt>.</p>
+</li>
+<li id="_a81d10b2-bc1f-643c-72df-2d7bd0c05971"><p id="_89558ff5-5994-09b2-0d9a-5f4d252e5405">Add the path to <tt>profiles</tt> in <tt>manifest.json</tt>.</p>
+</li>
+<li id="_6eb355dc-bfe3-9461-f5cf-dc4f114fab79"><p id="_3b9df997-7312-8b56-51a5-393bd65775e9">Run <tt>ruby scripts/validate_schema.rb</tt>.</p>
+</li>
+</ol></div>
+
+<p id="_85ad94cd-111a-814e-79a1-340f8988466f">At runtime, the library exposes a read-only provider API: a small function or constant returning its profile fragment and declared channels. For example, in Ruby:</p>
+
+<figure id="_32ea5a46-844b-0a20-b28e-655b939fe83d" class="sourcecode" spellcheck="false" translation="no"><pre><span class="k">module</span> <span class="nn">Acme</span><br />  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">precono_profile</span><br />    <span class="no">PRECONO_PROFILE</span><br />  <span class="k">end</span><br /><br />  <span class="k">def</span> <span class="nc">self</span><span class="o">.</span><span class="nf">precono_channels</span><br />    <span class="n">precono_profile</span><span class="p">[</span><span class="s2">"channels"</span><span class="p">]</span><br />  <span class="k">end</span><br /><span class="k">end</span></pre><figcaption class="SourceTitle">Figure 8</figcaption></figure>
+
+
+<p id="_b33ccc20-8c09-cec3-e486-22da69ef9a29">A library depends only on Precono (to construct validated <tt>Diagnostic</tt>, <tt>Channel</tt> and <tt>LogEvent</tt> value objects). It never depends on the host, and never on another library’s profile. Emit-time validation enforces the essential part of ownership: the constructor rejects a diagnostic whose code does not match an allowed prefix, or whose severity is not in the shared enum.</p>
+</div><div id="_f7816796-6b32-b8b4-6d5d-bf1f6ee9b90c"><h2 id="_338036a9-233a-aa3a-9853-7e91d2465cfa"><a class="anchor" href="#_f7816796-6b32-b8b4-6d5d-bf1f6ee9b90c"></a><a class="header" href="#_f7816796-6b32-b8b4-6d5d-bf1f6ee9b90c">4.5  Host aggregation</a></h2>
+
+<p id="_20ca65ba-baaa-8ada-de16-993600cf0fcd">The host is the only component that sees many libraries. It queries provider APIs to collect the profile fragments of the providers it has loaded or was configured with, and builds a  <tt>Registry</tt>:</p>
+
+<figure id="_93889966-ed9d-02a9-c70d-b021ab94528b" class="sourcecode" spellcheck="false" translation="no"><pre><span class="n">providers</span> <span class="o">=</span> <span class="p">[</span><span class="no">Acme</span><span class="p">.</span><span class="nf">precono_profile</span><span class="p">,</span> <span class="no">Globex</span><span class="p">.</span><span class="nf">precono_profile</span><span class="p">]</span><br /><span class="n">registry</span> <span class="o">=</span> <span class="no">Precono</span><span class="o">::</span><span class="no">Registry</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">providers</span><span class="p">)</span><br /><br /><span class="n">registry</span><span class="p">.</span><span class="nf">sources</span>     <span class="c1">#=&#x3e; ["acme", "globex"]</span><br /><span class="n">registry</span><span class="p">.</span><span class="nf">codes</span>       <span class="c1"># merged diagnostic-code dictionary</span><br /><span class="n">registry</span><span class="p">.</span><span class="nf">extensions</span>  <span class="c1"># merged extension declarations</span><br /><span class="n">registry</span><span class="p">.</span><span class="nf">channels</span>    <span class="c1"># every declared channel</span><br /><span class="n">registry</span><span class="p">.</span><span class="nf">validate</span><span class="p">(</span><span class="s2">"diagnostic"</span><span class="p">,</span> <span class="n">diagnostic</span><span class="p">.</span><span class="nf">to_h</span><span class="p">)</span></pre><figcaption class="SourceTitle">Figure 9</figcaption></figure>
+
+
+<p id="_6e39aa26-37ac-38fa-ce1c-9e14b5f923b9">The aggregate is generated, not hand-maintained: the code dictionary is the union of the profiles’  <tt>codes</tt> (one view of <tt>schema/dictionary.json</tt>); the configurable channel list is the union of the profiles’ declared channels; the extension declarations are the union of the profiles’  <tt>extensions</tt>; and documentation can be generated from the same merged dictionary.</p>
+
+<p id="_53f7f8f8-9d4f-76da-a25a-d0b8dc0255b2">Dependency direction is one-way: every library depends only on Precono, and the host depends on Precono and on the provider APIs. No library depends on the host.</p>
+</div><div id="_e05a0191-4bfc-61ee-6352-c3cf635aea7c"><h2 id="_03474277-85a5-49dc-dae8-df7afde74cf9"><a class="anchor" href="#_e05a0191-4bfc-61ee-6352-c3cf635aea7c"></a><a class="header" href="#_e05a0191-4bfc-61ee-6352-c3cf635aea7c">4.6  Per-Ractor loggers from frozen config</a></h2>
+
+<p id="_d7052a99-0eda-3007-f2d6-b5d63c681ec9">The merged registry, profile fragments and channel declarations are immutable data. A host can build the registry once, deep-freeze it (<tt>Precono::Registry</tt> is frozen after construction) and pass it to worker Ractors. Each Ractor materialises its own logger from that frozen configuration instead of sharing a mutable logger object. See <a href="#ractor-safety">Clause 6</a>.</p>
+</div></div><div id="_53927d91-1d52-31ac-e9e2-860cf05fa733"><h1 id="_e8ad3789-8a82-c689-d232-67997ed4c3d7"><a class="anchor" href="#_53927d91-1d52-31ac-e9e2-860cf05fa733"></a><a class="header" href="#_53927d91-1d52-31ac-e9e2-860cf05fa733">5  Versioning</a></h1><div id="_6044d2fe-7f51-fe05-7504-4fe7f88d5003"><h2 id="_bb15efa5-c3c2-e905-2b3c-26f285f0fd42"><a class="anchor" href="#_6044d2fe-7f51-fe05-7504-4fe7f88d5003"></a><a class="header" href="#_6044d2fe-7f51-fe05-7504-4fe7f88d5003">5.1  SemVer schema_version</a></h2>
+
+<p id="_78733e39-730b-d15b-9425-17d3dbc4943c">The Precono schema version is SemVer (<tt>MAJOR.MINOR.PATCH</tt>), currently <b>0.1.0</b>. It is carried in the models as the <tt>schema_version</tt> attribute, is optional on input, is materialised to the default by runtimes and is always serialized. Schema file identifiers are versioned (<tt><a href="https://precono.org/schema/0.1/&#x3c;file&gt">https://precono.org/schema/0.1/&#x3c;file&#x26;gt</a>;</tt>). Profiles declare the schema version they target in  <tt>schema_version</tt>. The conformance testsuite declares <tt>suite_version</tt> and <tt>schema_version</tt>.</p>
+</div><div id="_8c7f6ba7-8663-56f9-3b3c-542f95c383a8"><h2 id="_cced95fc-a58d-2b9f-c139-0da43cd5619f"><a class="anchor" href="#_8c7f6ba7-8663-56f9-3b3c-542f95c383a8"></a><a class="header" href="#_8c7f6ba7-8663-56f9-3b3c-542f95c383a8">5.2  Change policy: additive</a></h2>
+
+<table id="_db8acf6d-135a-9fce-9f0d-b8b569cac4aa" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 16</caption><colgroup><col style="width: 80%;" /><col style="width: 20%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Change</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Bump</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">New optional attribute on an existing object</td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">New diagnostic code in the dictionary or a profile</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">New profile fragment</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">New channel declared by a profile</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">New enum value</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">New extension declaration</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">minor</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">major</td></tr></tbody></table>
+
+<p id="_b834810b-a096-2133-6b2a-f888c7fdac7a">Minor releases are additive and backwards compatible: existing messages remain valid; consumers built for an older minor version tolerate messages from a newer emitter because unknown fields are preserved in  <tt>unmapped</tt> (and written back on serialization); new codes from a newer library do not require the consumer to know them, because the schema only constrains the code’s shape.</p>
+
+<p id="_3bdfe054-931a-bef4-8a8c-756e70334428">Major releases (breaking changes) require explicit migration: consumers pin the  <tt>schema_version</tt> major.minor they validate against and reject unknown majors rather than guessing.</p>
+</div><div id="_815480f1-2047-0d36-dde7-d97563b5c5b7"><h2 id="_dad2d062-8f20-168a-ff74-256ef467b2d3"><a class="anchor" href="#_815480f1-2047-0d36-dde7-d97563b5c5b7"></a><a class="header" href="#_815480f1-2047-0d36-dde7-d97563b5c5b7">5.3  Pinning and compatibility checks</a></h2>
+
+<div class="ul_wrap"><ul id="_451ded2e-6238-9090-08b0-10d001b6d479"><li id="_b06dae21-31f8-80b0-1a44-c9fbb696ba06"><p id="_d448aefa-36b8-6730-2a50-bd08f3fbc26a">Runtimes pin the schema version they implement (<tt>SCHEMA_VERSION</tt>) and embed or load the matching schema files.</p>
+</li>
+<li id="_9a60297e-7953-26f1-4b0a-954c837c16f1"><p id="_b81f64f9-8784-54d1-f626-04ce08bc86f7">The conformance testsuite manifest pins <tt>schema_version</tt>; each runtime’s conformance test asserts its  <tt>SCHEMA_VERSION</tt> equals the manifest’s.</p>
+</li>
+<li id="_bc021944-0f4b-a59b-7237-3031ffe252f6"><p id="_cbf0dcf5-e796-d014-5340-aeeb5de7595d">Profile fragments state <tt>schema_version</tt> (target) and optionally <tt>profile_version</tt>.</p>
+</li>
+<li id="_4c78bcd5-433e-78ce-609b-7c766908218c"><p id="_3cd304e4-78ac-d3b2-7070-1e42230302f8"><tt>ruby scripts/validate_schema.rb</tt> in precono-schema enforces that every schema enum, every profile’s  <tt>schema_version</tt> and the dictionary <tt>schema_version</tt> match the manifest’s version.</p>
+</li>
+</ul></div>
+</div><div id="_5a78bc1d-ac41-1a3f-7476-6a8d4c82d80e"><h2 id="_853a86d3-b1d3-9c68-97fe-00d17f143805"><a class="anchor" href="#_5a78bc1d-ac41-1a3f-7476-6a8d4c82d80e"></a><a class="header" href="#_5a78bc1d-ac41-1a3f-7476-6a8d4c82d80e">5.4  Deprecation</a></h2>
+
+<p id="_8351ded5-3379-a8b4-0374-b6d144f127b2">Before a code or attribute is ever removed (a major change):</p>
+
+<div class="ol_wrap"><ol type="1" id="_317433dc-3274-17e0-e4b9-b26b084bfdca"><li id="_02dc1380-f815-97b1-66b1-aaea90c40f53"><p id="_c4991c86-0561-29a2-9279-4c40566102db">Mark the dictionary entry <tt>"deprecated": true</tt> with a summary naming the replacement (additive, minor version).</p>
+</li>
+<li id="_16d16a4a-fa68-f7b1-d96c-fb43fab1f0a7"><p id="_600f9b40-9a89-6b23-cde7-0a956895ecf1">Keep emitting and accepting it for at least one minor cycle.</p>
+</li>
+<li id="_dcb00480-abae-ab5a-e5ca-de62158bd351"><p id="_00f2c3b5-9d4e-e2c5-d232-7ca89949727a">Remove it only in a major version.</p>
+</li>
+</ol></div>
+</div><div id="_bf00b1a5-7237-6b1c-482f-d68f3c84a06e"><h2 id="_6334aa8a-cb57-746a-d971-3a8dab1da03e"><a class="anchor" href="#_bf00b1a5-7237-6b1c-482f-d68f3c84a06e"></a><a class="header" href="#_bf00b1a5-7237-6b1c-482f-d68f3c84a06e">5.5  Testsuite versioning</a></h2>
+
+<p id="_49dd00f9-c85a-59fc-bcb3-9dc44229de74">The shared vectors evolve with the schema: <tt>suite_version</tt> tracks the testsuite itself and  <tt>schema_version</tt> pins the schema the vectors target. New vectors are additive. Every runtime must pass every vector for the pinned schema version.</p>
+</div></div><div id="ractor-safety"><h1 id="_4ed21fec-4c40-0ab7-23d9-abc7811417cb"><a class="anchor" href="#ractor-safety"></a><a class="header" href="#ractor-safety">6  Ractor safety</a></h1><p id="_7de1f5f5-154b-61b9-70da-60546192cdba">Precono’s Ruby runtime is designed for the Ractor stack: models are immutable, shareable value objects, and no mutable global state sits between Ractors.</p><div id="_d8b8b421-59f2-987a-e489-35d5187604e4"><h2 id="_a6d68e80-82b4-4f7f-8ff8-f34126ccf6b1"><a class="anchor" href="#_d8b8b421-59f2-987a-e489-35d5187604e4"></a><a class="header" href="#_d8b8b421-59f2-987a-e489-35d5187604e4">6.1  Frozen, shareable value objects</a></h2>
+
+<div class="ul_wrap"><ul id="_07700444-2a12-2c81-df63-46fc2f25c0a1"><li id="_294f8104-25d3-b101-d608-0d05a03a766d"><p id="_9b4de170-fa8b-8c12-02d4-b04d88207b05">Models are <tt>Data</tt>-based value objects: <tt>Precono::Diagnostic</tt>, <tt>Precono::Location</tt>, <tt>Precono::Span</tt>, <tt>Precono::RelatedDiagnostic</tt>, <tt>Precono::Channel</tt>, <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostics</tt>. <tt>Data</tt> instances are frozen at construction.</p>
+</li>
+<li id="_bb912e48-9ac3-3d56-9a2f-f8272c9d30ff"><p id="_86c15540-5da4-f1bc-8ca6-ca3b82c3f1b2">Constructors deep-freeze every nested value — strings are frozen; arrays and hashes are rebuilt and frozen recursively (<tt>Precono::DeepFreeze</tt>). A parsed  <tt>Diagnostic</tt> is therefore <tt>Ractor.shareable?</tt> even when it carries <tt>location</tt>, <tt>related</tt>, <tt>notes</tt>, <tt>metadata</tt> and <tt>unmapped</tt>.</p>
+</li>
+<li id="_46b0b057-4319-041e-e458-3bd36b04ddc6"><p id="_fefa3bd3-e755-1be4-10e1-8a8d65650be3"><tt>Ractor.shareable?</tt> holds for the enum vocabularies (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt>) and for <tt>Precono::Registry</tt> instances (frozen after construction, profiles deep-frozen).  <tt>Violation</tt> value objects returned by validation are frozen.</p>
+</li>
+<li id="_c4b2a334-a412-e1b1-4673-73e9f3fa7825"><p id="_f00e89d3-73c6-acdd-4f0a-cb00e2fcde7e"><tt>Data.define</tt> requires Ruby &#x3e;= 3.2; the gem is stdlib-only (<tt>json</tt>).</p>
+</li>
+</ul></div>
+</div><div id="_8163a3b1-8468-9a16-cac2-ab69399f8533"><h2 id="_0d9edf33-d9aa-444b-5089-ef9024c1759d"><a class="anchor" href="#_8163a3b1-8468-9a16-cac2-ab69399f8533"></a><a class="header" href="#_8163a3b1-8468-9a16-cac2-ab69399f8533">6.2  Stateless validation and immutable schema data</a></h2>
+
+<p id="_5c0c343d-c2a5-fed7-2af3-27f19554a3e8">Schema documents, enums and the profile metaschema are loaded once at require time into deeply frozen constants. There is no mutable cache, no memoized class variable and no global registry. Validation is stateless: <tt>Precono.validate</tt> builds nothing shared; it reads the frozen constants and returns fresh frozen violations. Calling validation and parsing inside a Ractor works.</p>
+</div><div id="_07ed8f5c-4ac6-b018-a212-e0274fa25476"><h2 id="_244a34dc-197f-0b13-18e6-dd5371c39c10"><a class="anchor" href="#_07ed8f5c-4ac6-b018-a212-e0274fa25476"></a><a class="header" href="#_07ed8f5c-4ac6-b018-a212-e0274fa25476">6.3  Per-Ractor loggers</a></h2>
+
+<p id="_a2640de7-db0f-ad67-5773-161ed08ff7ee">A logger is stateful (buffers, IO, level thresholds) and must not cross Ractors. Precono separates configuration from logger state:</p>
+
+<div class="ol_wrap"><ol type="1" id="_b60f521a-4715-4b3e-355f-684f904a5aea"><li id="_6ecf9b1f-d537-6585-9114-5cd67395ce28"><p id="_95d7b465-1f3f-009b-b07f-f55de220d7d4">The host builds the frozen, shareable configuration once — the <tt>Precono::Registry</tt> (merged channels, code dictionary, extension declarations) and the host’s frozen log configuration (selected channel names, thresholds, correlation ids).</p>
+</li>
+<li id="_16acb150-b8c0-b09c-b59c-f1976d897ae5"><p id="_3b253fe6-d99d-f17c-add4-d5b5b064e938">Each Ractor receives the frozen configuration and materialises its own logger from it: a per-Ractor emitter that filters declared channels by level and constructs  <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostic</tt> values.</p>
+</li>
+<li id="_0d71f6c1-0da3-8054-670a-d99be4c736ce"><p id="_7dca37ac-641f-612b-fd09-2881c6e92a6f">Emitted messages are shareable value objects and can be moved out of the Ractor or serialized to JSON there.</p>
+</li>
+</ol></div>
+
+<p id="_0a68fd7d-63d2-a926-2d97-5624820e1c95">The Ruby conformance suite (<tt>spec/ractor_spec.rb</tt>) asserts that parsed diagnostics are frozen and  <tt>Ractor.shareable?</tt> including nested values, that channels, log events and collections are shareable, that a diagnostic can be moved to another Ractor and serialized there, and that validation and parsing run inside a Ractor.</p>
+
+<p id="_82fc4039-81cc-3d7c-69e4-f388ceb14d9a">Ractor APIs remain experimental in Ruby 4.0; the runtime prints an experimental warning when a Ractor is spawned.</p>
+</div></div><div id="_23777c73-53ae-faaf-1616-8ca79e926ddf"><h1 id="_a1207974-162f-1477-332d-c7efd1cd9e20"><a class="anchor" href="#_23777c73-53ae-faaf-1616-8ca79e926ddf"></a><a class="header" href="#_23777c73-53ae-faaf-1616-8ca79e926ddf">7  Export adapters</a></h1><p id="_0aa42700-2b2a-f163-1afc-f808e6eb926c">Export adapters live outside the core. The core emits neutral <tt>Diagnostic</tt>, <tt>Channel</tt>, <tt>LogEvent</tt> and <tt>Diagnostics</tt> models; presenters and projections consume those models.</p><div id="_c0cae20d-b8fe-e83d-2421-cdb0bc3c8738"><h2 id="_c85b530a-dc94-b126-84ed-b7bae0d3c1c9"><a class="anchor" href="#_c0cae20d-b8fe-e83d-2421-cdb0bc3c8738"></a><a class="header" href="#_c0cae20d-b8fe-e83d-2421-cdb0bc3c8738">7.1  JSON adapter</a></h2>
+
+<p id="_736510b9-df32-673b-c35e-b86065df8731">Every model serializes to a JSON object. Serialization rules: <tt>schema_version</tt> is always present; optional attributes are omitted when absent, never <tt>null</tt>; unknown fields captured in <tt>unmapped</tt> are written back as top-level fields. Dispatch on the presence of  <tt>diagnostics</tt> (a <tt>Diagnostics</tt> payload), <tt>channel</tt> plus <tt>timestamp</tt> (a <tt>LogEvent</tt>), <tt>severity</tt> plus <tt>code</tt> (a <tt>Diagnostic</tt>), or <tt>name</tt> plus <tt>level</tt> plus <tt>source</tt> (a <tt>Channel</tt>). For structured logs, one JSON object per line (NDJSON) is the natural stream format.</p>
+</div><div id="_4dd4a4e6-acde-6c76-b3c5-6b112ac09049"><h2 id="_48e34e36-b08d-4aac-3ed6-c8f9a7c39ec1"><a class="anchor" href="#_4dd4a4e6-acde-6c76-b3c5-6b112ac09049"></a><a class="header" href="#_4dd4a4e6-acde-6c76-b3c5-6b112ac09049">7.2  Text presenter</a></h2>
+
+<figure id="_39d0d428-f0c0-1dcf-202c-d89c3ddecb60" class="sourcecode" spellcheck="false" translation="no"><pre>sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.<br />  note: Check the anchor name.<br />  related: DOC_XREF_UNRESOLVED (sources/doc-12345.adoc:17:1)</pre><figcaption class="SourceTitle">Figure 10</figcaption></figure>
+
+
+<div class="ul_wrap"><ul id="_073bdc3a-8d2d-8469-3e56-39da6eed259f"><li id="_61e0df41-a510-9c8d-c100-f3033c31a315"><p id="_acb658d7-6dce-d742-726c-5d88f6a5b71d"><tt>&#x3c;document&#x3e;:&#x3c;line&#x3e;:&#x3c;column&#x3e;: &#x3c;severity&#x3e;[&#x3c;code&#x3e;]: &#x3c;message&#x3e;</tt></p>
+</li>
+<li id="_9109a0b0-3216-61b3-5c98-7efa9fbd9cf1"><p id="_401c4cd6-80a5-d16f-fd00-fdd714e439e5">one indented line per <tt>notes</tt> entry</p>
+</li>
+<li id="_9cf99077-f85a-6c36-79c6-cbfa6ba428d2"><p id="_f7aa4975-d9e6-b81e-b076-3237791cbb97">one indented line per <tt>related</tt> entry</p>
+</li>
+<li id="_82918c77-8c49-a174-b00c-a4d983af90ba"><p id="_3e81046c-33cf-4ca2-9af4-8a09daef6cc9"><tt>status</tt> and <tt>metadata</tt> shown only in verbose mode</p>
+</li>
+<li id="_0d82882a-9d49-b70a-1962-e236cebe5979"><p id="_bf414427-63ce-ab7f-6b89-0aa8384f13d1">a <tt>LogEvent</tt> renders as <tt>&#x3c;timestamp&#x3e; &#x3c;LEVEL&#x3e; &#x3c;channel&#x3e; &#x3c;message&#x3e; &#x3c;attributes as key=value&#x3e;</tt></p>
+</li>
+</ul></div>
+</div><div id="_9a28f712-008f-79b5-d94b-16f5d3f0cd3c"><h2 id="_3836fef0-47da-99d8-4fc3-d372c81b7957"><a class="anchor" href="#_9a28f712-008f-79b5-d94b-16f5d3f0cd3c"></a><a class="header" href="#_9a28f712-008f-79b5-d94b-16f5d3f0cd3c">7.3  SARIF projection</a></h2>
+
+<table id="_76669d6b-8933-3d5e-3df0-fd80b00d55ee" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 17</caption><colgroup><col style="width: 40%;" /><col style="width: 60%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Precono</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">SARIF 2.1.0</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>code</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>ruleId</tt> (and a <tt>rules</tt> entry with <tt>id: code</tt> and <tt>shortDescription.text</tt> from the dictionary)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>message.text</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>error</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level: "error"</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>warning</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level: "warning"</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level: "note"</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location.document</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>artifactLocation.uri</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location.line</tt>, <tt>location.column</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>region.startLine</tt>, <tt>region.startColumn</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location.span</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>region.charOffset</tt>, <tt>region.charLength</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>notes</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">appended lines of <tt>message.text</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>related</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>relatedLocations</tt> or additional <tt>locations</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>correlation_id</tt>, <tt>metadata</tt>, <tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>properties.&#x3c;key&#x3e;</tt></td></tr></tbody></table>
+
+<figure id="_667eb0e6-7738-db35-b418-14130789af98" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.1.0"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"runs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"><br />    </span><span class="p">{</span><span class="w"><br />      </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />        </span><span class="nl">"driver"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"host-tool"</span><span class="p">,</span><span class="w"><br />          </span><span class="nl">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VALIDATE_XREF_UNRESOLVED"</span><span class="w"> </span><span class="p">}]</span><span class="w"><br />        </span><span class="p">}</span><span class="w"><br />      </span><span class="p">},</span><span class="w"><br />      </span><span class="nl">"results"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"><br />        </span><span class="p">{</span><span class="w"><br />          </span><span class="nl">"ruleId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VALIDATE_XREF_UNRESOLVED"</span><span class="p">,</span><span class="w"><br />          </span><span class="nl">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span><span class="w"><br />          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unresolved cross-reference to '#clause-5'."</span><span class="w"> </span><span class="p">},</span><span class="w"><br />          </span><span class="nl">"locations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"><br />            </span><span class="p">{</span><span class="w"><br />              </span><span class="nl">"physicalLocation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />                </span><span class="nl">"artifactLocation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sources/doc-12345.adoc"</span><span class="w"> </span><span class="p">},</span><span class="w"><br />                </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"startLine"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"startColumn"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span><span class="w"><br />              </span><span class="p">}</span><span class="w"><br />            </span><span class="p">}</span><span class="w"><br />          </span><span class="p">],</span><span class="w"><br />          </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex"</span><span class="p">,</span><span class="w"> </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8d5f1c0e"</span><span class="w"> </span><span class="p">}</span><span class="w"><br />        </span><span class="p">}</span><span class="w"><br />      </span><span class="p">]</span><span class="w"><br />    </span><span class="p">}</span><span class="w"><br />  </span><span class="p">]</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 11</figcaption></figure>
+
+</div><div id="_bf293ad7-15f9-a846-f644-929d3e188012"><h2 id="_8a9b6ffd-e427-4264-19c9-3a06cc4cf37b"><a class="anchor" href="#_bf293ad7-15f9-a846-f644-929d3e188012"></a><a class="header" href="#_bf293ad7-15f9-a846-f644-929d3e188012">7.4  LSP projection</a></h2>
+
+<table id="_754f267e-dcdd-d2f5-ba38-da6b02cb7edc" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 18</caption><colgroup><col style="width: 40%;" /><col style="width: 60%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Precono</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">LSP 3.17 Diagnostic</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>error</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity: 1</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>warning</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity: 2</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>info</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity: 3</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>hint</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity: 4</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>code</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>code</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>source</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location.line</tt>, <tt>column</tt> (1-based)</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>range.start.line = line - 1</tt>, <tt>range.start.character = column - 1</tt> (0-based, UTF-16 code units)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>location.span</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">convert offsets to <tt>range.end</tt> using the document text</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>related</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>relatedInformation</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>metadata</tt>, <tt>correlation_id</tt>, <tt>status</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>data</tt> (opaque to the client)</td></tr></tbody></table>
+
+<figure id="_aeafe6a0-7eb5-82d1-7571-73d39e283f2a" class="sourcecode" spellcheck="false" translation="no"><pre><span class="p">{</span><span class="w"><br />  </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"><br />    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">41</span><span class="p">,</span><span class="w"> </span><span class="nl">"character"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span><span class="w"><br />    </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">41</span><span class="p">,</span><span class="w"> </span><span class="nl">"character"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}</span><span class="w"><br />  </span><span class="p">},</span><span class="w"><br />  </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VALIDATE_XREF_UNRESOLVED"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"globex"</span><span class="p">,</span><span class="w"><br />  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unresolved cross-reference to '#clause-5'."</span><span class="w"><br /></span><span class="p">}</span></pre><figcaption class="SourceTitle">Figure 12</figcaption></figure>
+
+
+<p id="_48f486e9-a837-bf24-4802-4c6352db6c42">A <tt>Location</tt> without a line has no LSP range; such diagnostics go to a file-level diagnostic (from line 0 to the document end) or the host’s output panel.</p>
+</div><div id="_7b534006-0526-738e-c49a-6aa7856b5f9a"><h2 id="_f940d58e-6e7c-fb01-71c3-58a5b4d6cdfb"><a class="anchor" href="#_7b534006-0526-738e-c49a-6aa7856b5f9a"></a><a class="header" href="#_7b534006-0526-738e-c49a-6aa7856b5f9a">7.5  OCSF-style mapping notes</a></h2>
+
+<p id="_2ea9c42a-279f-3b3d-8fcc-a73b6985d87b">OCSF (Open Cybersecurity Schema Framework) is a security-telemetry schema. Precono adopted OCSF’s meta-model structure, not its vocabulary. An optional OCSF event adapter lets Precono messages flow into OCSF or SIEM pipelines; it is a host-side adapter, never part of the core model.</p>
+
+<table id="_d4ff044c-f006-1c0c-5a97-311a676f6a8f" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 19</caption><colgroup><col style="width: 40%;" /><col style="width: 60%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Precono</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">OCSF-style field</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>message</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>correlation_id</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>correlation_uid</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>error</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 4</tt> (High)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>warning</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 3</tt> (Medium)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 1</tt> (Informational)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt> <tt>fatal</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 6</tt> (Fatal)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt> <tt>error</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 4</tt> (High)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt> <tt>warn</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 3</tt> (Medium)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>level</tt> <tt>info</tt>, <tt>debug</tt>, <tt>trace</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>severity_id: 1</tt> (Informational)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status</tt> <tt>open</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status_id: 1</tt> (New)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status</tt> <tt>resolved</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status_id: 2</tt> (Closed)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status</tt> <tt>suppressed</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>status_id: 3</tt> (Suppressed)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>timestamp</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>time</tt> (Unix epoch milliseconds)</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>channel</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">event class or activity, or <tt>metadata.log_name</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>attributes</tt>, <tt>metadata</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">top-level OCSF attributes or <tt>unmapped</tt></td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">unknown Precono fields</td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">OCSF <tt>unmapped</tt> map</td></tr></tbody></table>
+
+<p id="_f41b9534-0289-37af-dede-f9de62a5de3d">Notes: <tt>class_uid</tt>, <tt>type_uid</tt>, <tt>activity_id</tt> and <tt>metadata.version</tt> are OCSF-required and event-class specific — the host supplies them. OpenTelemetry log pipelines can consume the same fields without OCSF (<tt>severity</tt> to <tt>SeverityText</tt> and <tt>SeverityNumber</tt>, <tt>channel</tt> to instrumentation scope or  <tt>event.name</tt>, <tt>correlation_id</tt> to a trace or span correlation attribute,  <tt>attributes</tt> to log record attributes). Keep the adapter lossless: any Precono field with no OCSF counterpart goes into the OCSF  <tt>unmapped</tt> map or <tt>additional_fields</tt> rather than being dropped.</p>
+</div></div><div id="_ea74c8fd-05d7-0d83-f1e2-a02fc7d30a2c"><h1 id="_5b2df5d7-cc32-db8b-1b11-13edb8b9d613"><a class="anchor" href="#_ea74c8fd-05d7-0d83-f1e2-a02fc7d30a2c"></a><a class="header" href="#_ea74c8fd-05d7-0d83-f1e2-a02fc7d30a2c">8  Conformance</a></h1><div id="_400e14c4-5c04-e662-95d7-9f0ffe3b0340"><h2 id="_82c08f5f-ea56-9bcf-bc3c-483c3be8a35d"><a class="anchor" href="#_400e14c4-5c04-e662-95d7-9f0ffe3b0340"></a><a class="header" href="#_400e14c4-5c04-e662-95d7-9f0ffe3b0340">8.1  Tests</a></h2>
+
+<p id="_23bbe7c4-57c4-f3a2-badf-48ae7ced3c1d">The conformance testsuite (precono-testsuite) holds shared JSON vectors: <tt>valid.json</tt>, <tt>invalid.json</tt>, <tt>roundtrip.json</tt>, <tt>unmapped.json</tt>, <tt>enums.json</tt> and  <tt>profiles.json</tt>. Every runtime runs every vector:</p>
+
+<div class="ul_wrap"><ul id="_51096a46-5e60-441b-f2c2-e71f1d3548e3"><li id="_4c02e478-2d77-6fc5-6233-7bc556350cc4"><p id="_636f5030-e783-3c8d-e77a-d5120a148b56"><b>valid</b>: input validates and parses;</p>
+</li>
+<li id="_bd42c56a-be17-32c2-e50e-82e4317cd58d"><p id="_5e4282be-9bba-7bbd-2ce1-9edcfa691e81"><b>invalid</b>: input fails validation with the listed (pointer, keyword) pairs and parse fails;</p>
+</li>
+<li id="_6835199c-1590-4983-3a5b-6e264fa5baed"><p id="_6d53cc30-8484-f73f-dd0d-5bee0a44e9e6"><b>roundtrip</b>: parse then serialize deep-equals the canonical output and is idempotent;</p>
+</li>
+<li id="_d5c445b9-a46b-1b38-aaf2-db8054659b25"><p id="_407f234f-abb3-e117-9f65-37bd8e226ec5"><b>unmapped</b>: unknown fields captured in the model map and written back at the top level;</p>
+</li>
+<li id="_95f26a5e-f0e0-f810-14a9-92241ae85258"><p id="_b9c8ef46-e516-3289-9a9a-619b3fe607be"><b>enums</b>: runtime vocabularies equal the schema enums and rejected values fail with keyword  <tt>enum</tt>;</p>
+</li>
+<li id="_ff69ab09-b36d-bd72-da8c-db0701dbbe5f"><p id="_d28fe595-22f2-e801-9f2a-0d05a9052608"><b>profiles</b>: profile-fragment metaschema and namespace lint, plus registry validation.</p>
+</li>
+</ul></div>
+</div><div id="_61f3acdc-e63b-7e7b-19d3-6e73655ea8c4"><h2 id="_d5410d43-df4c-8283-a9ea-fd55f0ada612"><a class="anchor" href="#_61f3acdc-e63b-7e7b-19d3-6e73655ea8c4"></a><a class="header" href="#_61f3acdc-e63b-7e7b-19d3-6e73655ea8c4">8.2  Runtimes</a></h2>
+
+<table id="_586d6a6c-89e1-8c7a-a179-0b68497953ac" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 20</caption><colgroup><col style="width: 40%;" /><col style="width: 60%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Repository</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Role</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>precono-schema</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>precono-testsuite</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Cross-runtime JSON conformance vectors.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>precono-rs</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>precono-ruby</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, generator specs.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>precono-python</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Python package (<tt>precono</tt>): frozen dataclasses, stdlib validation, pytest suite.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>precono-ts</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, <tt>node --test</tt> suite.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>precono.github.io</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">Website.</td></tr></tbody></table>
+
+<p id="_8466409c-82a8-31e5-dd4f-912fa13d9f7c">All repositories are licensed under the MIT License.</p>
+</div></div></main><script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": {
+      preferredFont: "STIX",
+      linebreaks: {
+        automatic: true,
+        width: "container"  // or specify something like "90%"/"30em"
+      }
+    },
+    MathML: {
+      linebreaks: {
+        automatic: true
+      }
+    },
+    asciimath2jax: { delimiters: [['(#(', ')#)']] }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=MML_HTMLorMML-full" async="async"></script>
+  <script>
+    $("#toc").on('click', 'li', function(e) {
+    $(this).parent().find('li.toc-active').removeClass('toc-active');
+    $(this).addClass('toc-active');
+});
+  </script>
+
+  <script>
+    //TOC toggle animation
+    (function() {
+      const jqNav = $('nav');
+      const jqBody = $('body');
+      const jqToggle = $('#toggle');
+      const animationSpeed = 'slow';
+
+      if(!jqNav.length || !jqToggle.length) {
+        return;
+      }
+
+      const navWidthExpanded = jqNav.outerWidth();
+      const bodyPaddingLeftExpanded =
+        parseFloat(jqBody.css('paddingLeft')) > 0 ?
+          jqBody.css('paddingLeft') : navWidthExpanded + 'px';
+      const expandedToggleLeft = navWidthExpanded + 'px';
+      let bandWidth = 0;
+
+      $('.document-stage-band:visible, .document-type-band:visible')
+        .each(function() {
+          const bounds = this.getBoundingClientRect();
+          bandWidth = Math.max(bandWidth, bounds.right);
+        });
+
+      const toggleWidth = jqToggle.outerWidth();
+      const collapsedToggleLeft = bandWidth + 'px';
+      const collapsedBodyPaddingLeft = bandWidth + toggleWidth + 'px';
+      jqToggle.css({
+        'left': jqNav.is(':visible') ? expandedToggleLeft : collapsedToggleLeft,
+        'top': '0px'
+      });
+
+      jqToggle.on('click', function() {
+        const isNavVisible = jqNav.is(':visible');
+        const navLeft = isNavVisible ? '-' + navWidthExpanded + 'px' : '0px';
+        const bodyPaddingLeft =
+          isNavVisible ? collapsedBodyPaddingLeft : bodyPaddingLeftExpanded;
+        const toggleLeft =
+          isNavVisible ? collapsedToggleLeft : expandedToggleLeft;
+
+        jqNav.stop(true, true);
+        jqBody.stop(true, true);
+        jqToggle.stop(true, true);
+
+        if(!isNavVisible) {
+          jqNav.show();
+        }
+        jqNav.animate({'left': navLeft}, animationSpeed, function() {
+          if(isNavVisible) {jqNav.hide()}
+        });
+        jqBody.animate({'paddingLeft': bodyPaddingLeft}, animationSpeed);
+        jqToggle.animate({'left': toggleLeft}, animationSpeed);
+      });
+    })();
+  </script>
+
+<script>
+    // Scroll to top button
+    window.onscroll = function() {scrollFunction()};
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            document.getElementById("myBtn").style.display = "block";
+        } else {
+            document.getElementById("myBtn").style.display = "none";
+        }
+    }
+
+    // When the user clicks on the button, scroll to the top of the document
+    function topFunction() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+    </script>
+
+<script>
+/*
+  $(document).ready(function() {
+	  $('[id^=toc]').each(function ()
+	  {
+	     var currentToc = $(this);
+       var url = window.location.href;
+            currentToc.wrap("<a href='" + url + "#" + currentToc.attr("id") + "'></a>");
+	  });
+});
+*/
+</script>
+
+  <script>
+    document.querySelectorAll('*|svg a').forEach(function(item) {
+      var loc = item.getAttribute('href');
+      if (loc !== null && loc.startsWith('#')) {
+  item.setAttribute('href', location.pathname + loc);
+      }
+});
+  </script>
+
+
+<script>
+
+// jQuery Inline Footnotes v1.0.3
+// Copyright (c) 2011 Vesa Vänskä, released under the MIT License.
+
+// Generated by CoffeeScript 1.6.1
+(function() {
+
+  (function($) {
+    $.inlineFootnote = function(el, options) {
+      var _this = this;
+      this.el = $(el);
+      this.el.data("inlineFootnote", this);
+      this.initialize = function() {
+        this.options = $.extend({}, $.inlineFootnote.defaultOptions, options);
+        this.footnoteId = this.el.attr("href").match(/#(.*)/)[1];
+        if (this.footnoteId) {
+          this.el.mouseenter(this.openBox);
+          return $("body").mousemove(this.closeBox);
+        }
+      };
+      this.openBox = function(event) {
+        var footnoteContent, linkOffset;
+        if (!_this.box) {
+          footnoteContent = $("[id='" + _this.footnoteId + "']").children().filter(":not('" + _this.options.hideFromContent + "')");
+          linkOffset = _this.el.offset();
+          _this.box = $("<div ></div>", {
+            id: _this.options.boxId,
+            html: footnoteContent.clone().find(_this.options.hideFromContent).remove().end(),
+            css: {
+              position: "absolute",
+              top: linkOffset.top,
+              left: linkOffset.left + _this.el.outerWidth()
+            }
+          }).appendTo("body");
+          return _this.positionBox();
+        }
+      };
+      this.closeBox = function(event) {
+        if (_this.box) {
+          if (_this.isHoveringFootnote(event)) {
+            clearTimeout(_this.closeTimeout);
+            return _this.closeTimeout = null;
+          } else {
+            if (!_this.closeTimeout) {
+              return _this.closeTimeout = setTimeout((function() {
+                _this.box.remove();
+                return _this.box = null;
+              }), _this.options.hideDelay);
+            }
+          }
+        }
+      };
+      this.isHoveringFootnote = function(event) {
+        return this.box.is(event.target) || $(event.target).closest(this.box).length > 0 || event.target === this.el[0];
+      };
+      this.positionBox = function() {
+        var boxHorizontalPadding, boxLeft, boxWidth, linkLeftOffset, windowWidth;
+        boxHorizontalPadding = parseInt(this.box.css("padding-left")) + parseInt(this.box.css("padding-right"));
+        linkLeftOffset = this.el.offset().left;
+        windowWidth = $(window).width();
+        if ((windowWidth / 2) > linkLeftOffset) {
+          boxLeft = linkLeftOffset + 20;
+          boxWidth = windowWidth - boxLeft - boxHorizontalPadding - this.options.boxMargin * 2;
+          if (boxWidth > this.options.maximumBoxWidth) {
+            boxWidth = this.options.maximumBoxWidth;
+          }
+        } else {
+          boxWidth = linkLeftOffset - boxHorizontalPadding - this.options.boxMargin * 2;
+          if (boxWidth > this.options.maximumBoxWidth) {
+            boxWidth = this.options.maximumBoxWidth;
+          }
+          boxLeft = linkLeftOffset - boxWidth - this.options.boxMargin * 2;
+        }
+        return this.box.css({
+          width: boxWidth,
+          left: boxLeft
+        });
+      };
+      return this.initialize();
+    };
+    $.inlineFootnote.defaultOptions = {
+      boxMargin: 20,
+      hideDelay: 200,
+      hideFromContent: "[rel=footnote]",
+      maximumBoxWidth: 500,
+      boxId: "footnote_box"
+    };
+    return $.fn.inlineFootnote = function(options) {
+      return this.each(function() {
+        return new $.inlineFootnote(this, options);
+      });
+    };
+  })(jQuery);
+
+}).call(this);
+</script>
+
+<script>
+      $(function() {
+        $("[rel=footnote]").inlineFootnote();
+        });
+</script>
+  <script>
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
+//
+// AnchorJS - v4.2.2 - 2020-04-20
+// https://www.bryanbraun.com/anchorjs/
+// Copyright (c) 2020 Bryan Braun; Licensed MIT
+//
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
+!function(A,e){"use strict";"function"==typeof define&&define.amd?define([],e):"object"==typeof module&&module.exports?module.exports=e():(A.AnchorJS=e(),A.anchors=new A.AnchorJS)}(this,function(){"use strict";return function(A){function f(A){A.icon=A.hasOwnProperty("icon")?A.icon:"",A.visible=A.hasOwnProperty("visible")?A.visible:"hover",A.placement=A.hasOwnProperty("placement")?A.placement:"right",A.ariaLabel=A.hasOwnProperty("ariaLabel")?A.ariaLabel:"Anchor",A.class=A.hasOwnProperty("class")?A.class:"",A.base=A.hasOwnProperty("base")?A.base:"",A.truncate=A.hasOwnProperty("truncate")?Math.floor(A.truncate):64,A.titleText=A.hasOwnProperty("titleText")?A.titleText:""}function p(A){var e;if("string"==typeof A||A instanceof String)e=[].slice.call(document.querySelectorAll(A));else{if(!(Array.isArray(A)||A instanceof NodeList))throw new Error("The selector provided to AnchorJS was invalid.");e=[].slice.call(A)}return e}this.options=A||{},this.elements=[],f(this.options),this.isTouchDevice=function(){return!!("ontouchstart"in window||window.DocumentTouch&&document instanceof DocumentTouch)},this.add=function(A){var e,t,i,n,o,s,a,r,c,h,l,u,d=[];if(f(this.options),"touch"===(l=this.options.visible)&&(l=this.isTouchDevice()?"always":"hover"),0===(e=p(A=A||"h2, h3, h4, h5, h6")).length)return this;for(!function(){if(null!==document.head.querySelector("style.anchorjs"))return;var A,e=document.createElement("style");e.className="anchorjs",e.appendChild(document.createTextNode("")),void 0===(A=document.head.querySelector('[rel="stylesheet"],style'))?document.head.appendChild(e):document.head.insertBefore(e,A);e.sheet.insertRule(".anchorjs-link{opacity:0;text-decoration:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}",e.sheet.cssRules.length),e.sheet.insertRule(":hover>.anchorjs-link,.anchorjs-link:focus{opacity:1}",e.sheet.cssRules.length),e.sheet.insertRule("[data-anchorjs-icon]::after{content:attr(data-anchorjs-icon)}",e.sheet.cssRules.length),e.sheet.insertRule('@font-face{font-family:anchorjs-icons;src:url(data:n/a;base64,AAEAAAALAIAAAwAwT1MvMg8yG2cAAAE4AAAAYGNtYXDp3gC3AAABpAAAAExnYXNwAAAAEAAAA9wAAAAIZ2x5ZlQCcfwAAAH4AAABCGhlYWQHFvHyAAAAvAAAADZoaGVhBnACFwAAAPQAAAAkaG10eASAADEAAAGYAAAADGxvY2EACACEAAAB8AAAAAhtYXhwAAYAVwAAARgAAAAgbmFtZQGOH9cAAAMAAAAAunBvc3QAAwAAAAADvAAAACAAAQAAAAEAAHzE2p9fDzz1AAkEAAAAAADRecUWAAAAANQA6R8AAAAAAoACwAAAAAgAAgAAAAAAAAABAAADwP/AAAACgAAA/9MCrQABAAAAAAAAAAAAAAAAAAAAAwABAAAAAwBVAAIAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAMCQAGQAAUAAAKZAswAAACPApkCzAAAAesAMwEJAAAAAAAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAAAAAAAAQAAg//0DwP/AAEADwABAAAAAAQAAAAAAAAAAAAAAIAAAAAAAAAIAAAACgAAxAAAAAwAAAAMAAAAcAAEAAwAAABwAAwABAAAAHAAEADAAAAAIAAgAAgAAACDpy//9//8AAAAg6cv//f///+EWNwADAAEAAAAAAAAAAAAAAAAACACEAAEAAAAAAAAAAAAAAAAxAAACAAQARAKAAsAAKwBUAAABIiYnJjQ3NzY2MzIWFxYUBwcGIicmNDc3NjQnJiYjIgYHBwYUFxYUBwYGIwciJicmNDc3NjIXFhQHBwYUFxYWMzI2Nzc2NCcmNDc2MhcWFAcHBgYjARQGDAUtLXoWOR8fORYtLTgKGwoKCjgaGg0gEhIgDXoaGgkJBQwHdR85Fi0tOAobCgoKOBoaDSASEiANehoaCQkKGwotLXoWOR8BMwUFLYEuehYXFxYugC44CQkKGwo4GkoaDQ0NDXoaShoKGwoFBe8XFi6ALjgJCQobCjgaShoNDQ0NehpKGgobCgoKLYEuehYXAAAADACWAAEAAAAAAAEACAAAAAEAAAAAAAIAAwAIAAEAAAAAAAMACAAAAAEAAAAAAAQACAAAAAEAAAAAAAUAAQALAAEAAAAAAAYACAAAAAMAAQQJAAEAEAAMAAMAAQQJAAIABgAcAAMAAQQJAAMAEAAMAAMAAQQJAAQAEAAMAAMAAQQJAAUAAgAiAAMAAQQJAAYAEAAMYW5jaG9yanM0MDBAAGEAbgBjAGgAbwByAGoAcwA0ADAAMABAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAH//wAP) format("truetype")}',e.sheet.cssRules.length)}(),t=document.querySelectorAll("[id]"),i=[].map.call(t,function(A){return A.id}),o=0;o<e.length;o++)if(this.hasAnchorJSLink(e[o]))d.push(o);else{if(e[o].hasAttribute("id"))n=e[o].getAttribute("id");else if(e[o].hasAttribute("data-anchor-id"))n=e[o].getAttribute("data-anchor-id");else{for(c=r=this.urlify(e[o].textContent),a=0;void 0!==s&&(c=r+"-"+a),a+=1,-1!==(s=i.indexOf(c)););s=void 0,i.push(c),e[o].setAttribute("id",c),n=c}(h=document.createElement("a")).className="anchorjs-link "+this.options.class,h.setAttribute("aria-label",this.options.ariaLabel),h.setAttribute("data-anchorjs-icon",this.options.icon),this.options.titleText&&(h.title=this.options.titleText),u=document.querySelector("base")?window.location.pathname+window.location.search:"",u=this.options.base||u,h.href=u+"#"+n,"always"===l&&(h.style.opacity="1"),""===this.options.icon&&(h.style.font="1em/1 anchorjs-icons","left"===this.options.placement&&(h.style.lineHeight="inherit")),"left"===this.options.placement?(h.style.position="absolute",h.style.marginLeft="-1em",h.style.paddingRight="0.5em",e[o].insertBefore(h,e[o].firstChild)):(h.style.paddingLeft="0.375em",e[o].appendChild(h))}for(o=0;o<d.length;o++)e.splice(d[o]-o,1);return this.elements=this.elements.concat(e),this},this.remove=function(A){for(var e,t,i=p(A),n=0;n<i.length;n++)(t=i[n].querySelector(".anchorjs-link"))&&(-1!==(e=this.elements.indexOf(i[n]))&&this.elements.splice(e,1),i[n].removeChild(t));return this},this.removeAll=function(){this.remove(this.elements)},this.urlify=function(A){return this.options.truncate||f(this.options),A.trim().replace(/\'/gi,"").replace(/[& +$,:;=?@"#{}|^~[`%!'<>\]\.\/\(\)\*\\\n\t\b\v]/g,"-").replace(/-{2,}/g,"-").substring(0,this.options.truncate).replace(/^-+|-+$/gm,"").toLowerCase()},this.hasAnchorJSLink=function(A){var e=A.firstChild&&-1<(" "+A.firstChild.className+" ").indexOf(" anchorjs-link "),t=A.lastChild&&-1<(" "+A.lastChild.className+" ").indexOf(" anchorjs-link ");return e||t||!1}}});
+// @license-end
+  </script>
+    <script>
+  anchors.options = {
+  placement: 'left'
+};
+anchors.add('h1, h2, h3, h4');
+</script>
+
+<script>
+// use .collapsible element to toggle visibility of element following it
+var coll = document.getElementsByClassName("collapsible");
+var i;
+
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.maxHeight){
+      content.style.maxHeight = null;
+    } else {
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
+  });
+}
+</script>
+</body></html>
