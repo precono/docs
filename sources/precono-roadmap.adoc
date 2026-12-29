@@ -1,0 +1,238 @@
+= Precono -- 2028 design agenda
+:edition: 1.0
+:doctype: standard
+:docnumber: PS 0002
+:published-date: 2026-12-29
+:status: published
+:security: unrestricted
+:committee: Precono
+:committee-type: technical
+:imagesdir: images
+:mn-document-class: ribose
+:mn-output-extensions: xml,html,pdf,rxl
+:fullname: Ronald Tse
+:surname: Tse
+:givenname: Ronald
+:affiliation: Ribose
+:local-cache-only:
+:data-uri-image:
+:publisher: Ribose Inc.
+:pub-address: 167-169 Great Portland Street + \
+5th Floor + \
+London + \
+W1W 5PF + \
+United Kingdom
+
+== Introduction
+
+These design notes record the Precono 2028 design agenda: the capabilities
+that the schema 0.2 core deliberately leaves out, and the direction for
+developing them without breaking the neutral, engine-independent contract.
+
+Each section corresponds to one design issue in the `precono/docs`
+repository (docs#2 to docs#9), plus schema-registry federation from
+precono-schema#6. The notes are design inputs, not normative text: they
+state the problem, a proposed shape and the open questions, and become
+normative only when a future revision of PS 0001 adopts them.
+
+== Profiles as contracts (docs#2)
+
+*Problem.* OpenTelemetry semantic conventions are centralized conventions,
+instrumentation scope is a bare string, and nobody can ask a library "what
+codes and channels do you declare?" or validate a message against its
+emitter's contract.
+
+*Design.*
+
+* A profile is a library's contract, not merely a registry input: it
+  declares its codes (with owner, default severity, documentation,
+  stability and deprecation), its channels, its extension attributes and
+  its JSON-LD context fragment.
+* *Capability discovery.* The provider API (`precono_profile`,
+  `precono_channels`) lets a host enumerate what a library declares; the
+  host merges the fragments into one `Registry` (schema 0.2, PS 0001).
+* *Validation at ingest.* A receiver or collector validates an incoming
+  message against the emitter's profile or the merged registry — the
+  `unregistered_source`, `namespace` and `undeclared_extension` checks are
+  the seed. Unknown codes are flagged; a strict mode rejects them.
+* *Signed profiles.* A profile may carry a detached signature over its
+  canonical JSON (RFC 8785) digest, so a host can pin the contract it
+  validates against.
+* *Open questions.* Who owns the signing key and its revocation; how a
+  signed profile is distributed; how registries of profiles are federated
+  (see <<registry-federation>>).
+
+== Namespace policy, filter and routing grammar (docs#3)
+
+*Problem.* Every runtime has its own filter syntax (`RUST_LOG`/EnvFilter,
+logging configs), and routing lives in collector configurations
+(OpenTelemetry processors, Vector VRL, Fluent Bit). Suppression, routing
+and scaling policy are not portable across tools or runtimes.
+
+*Design.* A portable, model-aware policy grammar over Precono namespaces:
+
+* *filter*: hierarchical namespace selectors with a level, e.g.
+  `PRECONO_LOG="relaton.*=warn,metanorma.compile=debug"`, matched against
+  channel names, source names and diagnostic code namespaces.
+* *routing*: rules by namespace, code or severity to sinks, e.g.
+  `metanorma.validate=>sarif://` and `*=otlp://`, with `text://`,
+  `jsonl://`, `file://` and the host's output panel as targets.
+* *policy*: severity escalation in CI (a warning promoted to an error in
+  a strict run), sample and budget limits, and suppressions carrying an
+  owner and an expiry.
+* *reload*: re-read the policy on signal, or from an OpAMP-like control
+  plane; the policy itself is data, validated like any other Precono
+  object.
+
+== Actionable diagnostics: machine-applicable fix objects (docs#4)
+
+*Problem.* Compiler diagnostics are passive text. rustc and LSP carry
+suggestions and code actions and SARIF carries fixes, but no neutral
+model puts a machine-applicable remediation next to a diagnostic across
+runtimes and stacks, and nothing standardizes an LLM/agent-consumable
+diagnostic.
+
+*Design.* A `fix` object on `Diagnostic`:
+
+[source,json]
+----
+"fix": {
+  "applicability": "safe",
+  "confidence": 0.9,
+  "rationale": "The anchor is defined in a later include.",
+  "edits": [
+    {
+      "location": {
+        "range": { "start": { "offset": 1200 }, "end": { "offset": 1240 } }
+      },
+      "replacement": "<>"
+    }
+  ],
+  "links": ["https://www.precono.org/docs/"]
+}
+----
+
+* `edits`: machine-applicable text edits or structural patches; each
+  `location` is a 0.2 `Location` (typically a `range` with `offset`).
+* `applicability`: `safe`, `unsafe` or `manual`; `confidence` in [0, 1].
+* `rationale` and `links`: remediation rationale and documentation.
+* *Agent-native profile*: token-budgeted context slices (a context window
+  around the location) for an LLM or agent consumer.
+
+== Content-addressed diagnostics: dedupe, baseline, delta (docs#5)
+
+*Problem.* Repeated runs and processes re-emit the same findings;
+incremental compilers key findings to source hashes; no general telemetry
+system does baseline/delta diagnostics.
+
+*Design.*
+
+* *Identity*: a content key over `(code, input digest, location)` —
+  canonical JSON (RFC 8785) followed by a SHA-256 digest. Two runs of the
+  same input yield the same key for the same finding.
+* *Baseline/delta*: a baseline state file records the keys seen; a run
+  reports "new in this change" (keys not in the baseline) and the
+  diagnostics that disappeared.
+* *Multiplicity*: repeated occurrences of the same key count; severity
+  can be escalated by multiplicity.
+* *Scope*: filter diagnostics to the changed files (matched on
+  `Location.artifact`) for pull-request delta reporting.
+
+== Provenance, deterministic replay and attestations (docs#6)
+
+*Problem.* Diagnostics are not verifiable artifacts: there is no input
+digest, tool version, schema version or attestation.
+
+*Design.*
+
+* *Provenance*: accompany a diagnostic set with the input artifact
+  digest, the tool and schema version, and the correlation id graph.
+* *Deterministic replay*: the same input and the same runtime produce the
+  same canonical output; golden conformance streams across runtimes are
+  the replayable artifacts.
+* *Attestation*: an in-toto/SLSA-style statement over the emitted
+  diagnostic set — the subject is the digest of the set's canonical JSON;
+  the predicate names the producer, the tool version and the schema
+  version.
+
+== Data classification labels and redaction (docs#7)
+
+*Problem.* Redaction and privacy are done by ad-hoc exporter processors;
+sensitivity is not part of the message model.
+
+*Design.*
+
+* A classification label (`public`, `internal`, `private`, `secret`)
+  may be declared on channels, on attributes and on profile extension
+  declarations.
+* The most restrictive label in scope wins; the boundary (collector,
+  serializer) applies redaction or routing from the label: drop, replace
+  with a redaction marker, or restrict the sink.
+* Classification labels are additive (minor schema bump) and flow through
+  `unmapped` on older consumers.
+
+== OTLP, SARIF and LSP projections (docs#8)
+
+*Problem.* The core model is neutral; consumers need OTLP logs, SARIF
+(GitHub code scanning), LSP diagnostics or text, and no mapping exists
+yet.
+
+*Design.* Specify and implement the projections (PS 0001 sketches the
+mapping tables):
+
+* *OTLP*: `Diagnostic` → OpenTelemetry LogRecord/Event with attributes
+  `precono.code`, `precono.severity` and the location; `correlation_id` →
+  default to a trace attribute; semconv `code.*` mapping; `LogEvent` →
+  OTLP logs.
+* *SARIF*: a result with `ruleId` = code, and
+  physicalLocation/artifactLocation/region from `Location.artifact` and
+  `Location.range`.
+* *LSP*: an LSP Diagnostic plus a code action for `fix` objects
+  (docs#4); remember the Unicode scalar → UTF-16 code unit conversion.
+* The OTel Collector, Vector and Splunk remain the transport tier:
+  Precono does not reinvent them.
+
+== Stream contract and preconod (docs#9)
+
+*Problem.* In-process collectors cover one VM. Multi-process,
+multi-runtime stacks (metanorma → mn2pdf/JVM, forked compilers, Rust and
+Python tools) have no shared correlation, and OTLP expects an endpoint.
+
+*Design.*
+
+* A JSON-lines stream envelope over stdout, a file descriptor, a file or
+  a Unix socket: `schema_version`, `correlation_id`, `process` (`pid`,
+  `runtime`, `command`), `seq`, `timestamp` and the message.
+* *Discovery*: opt-in via `PRECONO_ENDPOINT` / `PRECONO_SINK`; fail open
+  to the local default sink; `correlation_id` passthrough like
+  `TRACEPARENT`.
+* `precono collect --merge` for CI artifacts (shards across VMs).
+* An optional thin `preconod` local, model-aware session aggregator
+  (Rust single binary: registry validation, dedupe, fan-out to OTLP,
+  SARIF and text) — no daemon by default; the OTel Collector stays the
+  fleet-tier sink.
+
+[[registry-federation]]
+== Schema registry federation and evolution (precono-schema#6)
+
+*Problem.* OpenTelemetry's `schema_url` is the only nod to versioning;
+code dictionaries and schemas have no federation, deprecation or aliasing
+story.
+
+*Design.*
+
+* Semver'd code dictionary with deprecation and aliasing (`old → new`
+  code), marked on dictionary entries and profiles (additive, minor).
+* Schema registry federation: a host negotiates the schema and profile
+  versions it supports with a producer (consumer compatibility
+  negotiation).
+* Versioned JSON-LD contexts: every `@vocab` namespace carries its
+  version (`https://precono.org/ns/0.2#`); a newer context is published
+  alongside, never over the old one.
+
+== Conformance
+
+The design notes above are not yet normative. When a future revision of
+PS 0001 adopts any of them, the corresponding change adds schema
+keywords, conformance vectors in `precono-testsuite` and runtime support
+in all four runtimes, exactly as the schema 0.2 work did.

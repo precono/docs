@@ -3,6 +3,7 @@ metanorma:
   source:
     files:
       - sources/precono-spec.adoc
+      - sources/precono-roadmap.adoc
 
   collection:
     organization: "Precono"
