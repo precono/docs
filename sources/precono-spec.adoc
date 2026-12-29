@@ -46,12 +46,18 @@ Precono standardizes:
 
 * the shapes and semantics of diagnostic messages and logging-channel
   telemetry;
+* the abstract, platform-neutral `Location` model, and the JSON-LD
+  vocabulary and context for the message objects;
 * the shared closed vocabularies (`severity`, `level`, `status`) and the
   namespaced diagnostic-code dictionary;
 * the mechanism by which a library declares a profile (its source value,
-  code prefixes, dictionary entries, extension attributes and channels),
-  and by which a host aggregates declared profiles into one registry;
+  code prefixes, dictionary entries, extension attributes, channels and
+  context fragment), and by which a host aggregates declared profiles into
+  one registry;
 * the versioning and forward-compatibility policy;
+* the cross-platform and runtime-independence guarantees (Unicode scalar
+  offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical
+  JSON);
 * the cross-runtime conformance vectors every implementation must pass.
 
 Out of scope: transport, storage, log sinks and user interfaces. Export
@@ -76,7 +82,7 @@ an OCSF event adapter is an optional export rather than the core model.
 |===
 | Object | Purpose
 | `Diagnostic` | A single error, warning, info or hint emitted as API data.
-| `Location` | Where a diagnostic applies: document, element id, line, column, half-open span.
+| `Location` | An abstract, platform-neutral locator: artifact URI reference, range of positions, pointer/pointer_scheme, symbol, context.
 | `Channel` | A declared telemetry channel: dot-namespaced name, minimum level, owning source.
 | `LogEvent` | A telemetry event emitted on a channel.
 | `Diagnostics` | A collection payload of `Diagnostic` objects.
@@ -94,6 +100,8 @@ an OCSF event adapter is an optional export rather than the core model.
 * *Arrays and maps*: `notes` (array of strings), `related` (array of
   `RelatedDiagnostic`), `metadata`, `attributes` and `unmapped` (maps of
   free-form JSON values).
+* *JSON-LD keywords*: `@context`, `@type` and `@id` are accepted on every
+  message object as first-class attributes (see <<jsonld>>).
 
 === Requirement levels
 
@@ -134,7 +142,7 @@ All message objects are JSON objects in snake_case.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version. Runtimes materialise the default and always serialize it.
+| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version. Runtimes materialise the default and always serialize it.
 | `code` | string, `^[A-Z][A-Z0-9_]*$` | required | Namespaced diagnostic code, e.g. `ACME_PARSE_ERROR`. The prefix is owned by the emitting library's profile.
 | `severity` | enum `severity` | required | `error`, `warning`, `info` or `hint`.
 | `message` | string | required | Human-readable message text.
@@ -146,6 +154,9 @@ All message objects are JSON objects in snake_case.
 | `correlation_id` | string (non-empty) | optional | Opaque identifier shared by diagnostics and log events from one operation.
 | `metadata` | object (free-form map) | optional | Namespaced extension attributes, e.g. `acme.record_id`.
 | `unmapped` | object (free-form map) | input-side bag | Unknown fields preserved verbatim.
+| `@context` | string, object or array | optional | JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. `https://precono.org/ns/0.2/context.jsonld`).
+| `@type` | string or array | optional | JSON-LD type, e.g. `precono:Diagnostic`.
+| `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
 
 Unknown top-level fields are allowed (`additionalProperties: true`).
@@ -160,19 +171,48 @@ Unknown top-level fields are allowed (`additionalProperties: true`).
 | `location` | `Location` | optional | Location of the related diagnostic.
 |===
 
+[[location]]
 === Location
 
-Where a diagnostic applies within a document or input. At least one locating
-attribute must be present (`minProperties: 1`).
+`Location` is an abstract, platform-neutral locator. Any subset of the
+generic locating facets may be present; at least one must be
+(`minProperties: 1`):
 
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `document` | string | optional | Document path or URI.
-| `element_id` | string | optional | Identifier of the element within the document.
-| `line` | integer >= 1 | optional | 1-based line number.
-| `column` | integer >= 1 | optional | 1-based column number.
-| `span` | object (`start`, `end`) | optional | Half-open character offset range, integers >= 0. No additional properties.
+| `artifact` | string, RFC 3986 URI reference | optional | The unit being analyzed: a `file:` URI (`file:///home/user/doc.adoc`, `file:///C:/work/doc.adoc`), an `https:` URL, a `urn:` URI, or a relative reference (`sources/doc.adoc`). A URI, never a bare OS path. Replaces the 0.1 `document` field.
+| `range` | object (`start`, `end` positions) | optional | Half-open range: `start` is inclusive, `end` is exclusive.
+| `pointer` | string | optional | Structural pointer or selector within the artifact, interpreted according to `pointer_scheme`.
+| `pointer_scheme` | string | optional | Names the pointer's scheme. Recommended: `json-pointer`, `jsonpath`, `xpath`, `css-selector`, `element-id`, `symbol`, `uri-fragment`; open for profile schemes.
+| `symbol` | string | optional | Symbolic name the message applies to: a function, rule, type or concept.
+| `context` | string | optional | Text snippet around the location.
+|===
+
+A position is `{offset?, line?, column?}` with at least one coordinate:
+
+[cols="2,1,4",options="header"]
+|===
+| Coordinate | Type | Meaning
+| `offset` | integer >= 0 | 0-based offset from the start of the artifact's text, in Unicode scalar values (not UTF-16 code units, not UTF-8 bytes).
+| `line` | integer >= 1 | 1-based line number; the newline is LF (CRLF and CR are normalised to LF).
+| `column` | integer >= 1 | 1-based column number, counted in Unicode scalar values from the start of the line.
+|===
+
+Profile-declared extension attributes are namespaced (for example
+`metanorma:element_id`) and unknown fields are preserved
+(`additionalProperties: true`). The JSON-LD keywords `@context`, `@type` and
+`@id` are accepted as first-class fields.
+
+==== Migration from 0.1
+
+[cols="1,2",options="header"]
+|===
+| 0.1 Location field | 0.2 equivalent
+| `document` | `artifact` as an RFC 3986 URI reference (e.g. `file:///home/user/sources/a.adoc`, `file:///C:/work/sources/a.adoc`, or the relative reference `sources/a.adoc`).
+| `element_id` | `pointer` with `pointer_scheme: "element-id"`, e.g. `{"pointer": "clause-5", "pointer_scheme": "element-id"}`; a profile may instead declare a namespaced extension such as `metanorma:element_id`.
+| `line`, `column` | `range: {"start": {"line": 42, "column": 3}, "end": {"line": 42, "column": 3}}` (use the same position for a point).
+| `span` | `range: {"start": {"offset": 1200}, "end": {"offset": 1240}}` (half-open, Unicode scalar values).
 |===
 
 === Channel
@@ -182,11 +222,14 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
 | `name` | string, dot-namespaced, e.g. `globex.compile` | required | `^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$`. The first segment is owned by the declaring profile.
 | `level` | enum `level` | required | Declared minimum level the channel emits; hosts filter events below it.
 | `source` | string, `^[a-z][a-z0-9_]*$` | required | Library that owns the channel.
 | `description` | string | optional | Human-readable description.
+| `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
+| `@type` | string or array | optional | JSON-LD type, e.g. `precono:Channel`.
+| `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
 
 === LogEvent
@@ -194,7 +237,7 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
 | `timestamp` | string, RFC 3339 `date-time` | required | e.g. `2026-12-29T02:00:00Z`. Format is enforced by validators.
 | `channel` | string, dot-namespaced | required | Channel the event was emitted on.
 | `level` | enum `level` | required | Level of this event.
@@ -202,6 +245,9 @@ A declared logging or telemetry channel.
 | `attributes` | object (free-form map) | optional | Structured event attributes.
 | `correlation_id` | string (non-empty) | optional | Ties events and diagnostics from one operation together.
 | `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
+| `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
+| `@type` | string or array | optional | JSON-LD type, e.g. `precono:LogEvent`.
+| `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
 
 === Diagnostics
@@ -209,9 +255,12 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.1.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
 | `diagnostics` | array of `Diagnostic` | required | The diagnostics in this payload; may be empty.
 | `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
+| `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
+| `@type` | string or array | optional | JSON-LD type, e.g. `precono:Diagnostics`.
+| `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
 
 === Parse and serialize semantics
@@ -220,7 +269,7 @@ The following rules are enforced identically by every runtime and tested by
 the conformance testsuite:
 
 * *Defaults.* `schema_version` is optional on input; parsing materialises
-  `0.1.0` when absent and serialization always writes it.
+  `0.2.0` when absent and serialization always writes it.
 * *Optional attributes.* Absent optional attributes stay absent; present
   empty arrays (for example `notes: []`) stay present. Optionals are never
   serialized as `null`.
@@ -228,6 +277,10 @@ the conformance testsuite:
   output; serializing the parsed output again is idempotent.
 * *Recursion.* `Diagnostics` parsing applies the same defaults and `unmapped`
   rules to each `Diagnostic` item.
+* *JSON-LD keywords.* `@context`, `@type` and `@id` are first-class
+  attributes (`jsonld_context`, `jsonld_type`, `jsonld_id` in the models);
+  they never land in `unmapped` and are written back unchanged on
+  serialization.
 
 === Unknown fields and unmapped
 
@@ -241,6 +294,10 @@ not know:
 . On serialize: `unmapped` entries are written back as *top-level* fields.
   The literal `unmapped` key never appears on the wire. If an unmapped key
   collides with a declared attribute, the declared attribute wins.
+
+A `Location` carries its own `unmapped` map the same way, so namespaced
+extension attributes (for example `metanorma:element_id`) survive parse and
+serialize; unknown fields of nested locations are preserved.
 
 [source,json]
 ----
@@ -279,25 +336,36 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "code": "VALIDATE_XREF_UNRESOLVED",
   "severity": "warning",
   "message": "Unresolved cross-reference to '#clause-5'.",
   "source": "globex",
   "status": "open",
   "location": {
-    "document": "sources/doc-12345.adoc",
-    "element_id": "clause-5",
-    "line": 42,
-    "column": 3,
-    "span": { "start": 1200, "end": 1240 }
+    "artifact": "file:///home/user/sources/doc-12345.adoc",
+    "range": {
+      "start": { "line": 42, "column": 3 },
+      "end": { "line": 42, "column": 40 }
+    },
+    "pointer": "/sections/clause-5",
+    "pointer_scheme": "json-pointer",
+    "symbol": "validate.xref",
+    "context": "Unresolved cross-reference to '#clause-5'.",
+    "metanorma:element_id": "clause-5"
   },
   "notes": ["Check the anchor name."],
   "related": [
     {
       "code": "DOC_XREF_UNRESOLVED",
       "message": "Same target referenced here.",
-      "location": { "document": "sources/doc-12345.adoc", "line": 17, "column": 1 }
+      "location": {
+        "artifact": "file:///home/user/sources/doc-12345.adoc",
+        "range": {
+          "start": { "line": 17, "column": 1 },
+          "end": { "line": 17, "column": 20 }
+        }
+      }
     }
   ],
   "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
@@ -314,7 +382,7 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "name": "globex.compile",
   "level": "info",
   "source": "globex",
@@ -327,7 +395,7 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "timestamp": "2026-12-29T02:00:00Z",
   "channel": "globex.compile",
   "level": "info",
@@ -342,10 +410,10 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "diagnostics": [
     {
-      "schema_version": "0.1.0",
+      "schema_version": "0.2.0",
       "code": "ACME_PARSE_ERROR",
       "severity": "error",
       "message": "Unexpected token at line 1",
@@ -354,6 +422,70 @@ The validator subset covers `type`, `required`, `properties`,
   ]
 }
 ----
+
+[[jsonld]]
+== JSON-LD vocabulary
+
+The core vocabulary uses `@vocab` = `https://precono.org/ns/0.2#`.
+
+* *Context*: `vocabulary/context.jsonld` defines the `precono` prefix and
+  coerces `severity`, `level` and `status` with `@type: @vocab`, so enum
+  values expand to IRIs (`"severity": "error"` →
+  `https://precono.org/ns/0.2#error`).
+* *Ontology*: `vocabulary/ontology.jsonld` (and `vocabulary/ontology.ttl`)
+  declares the classes `Diagnostic`, `Location`, `Channel`, `LogEvent` and
+  `Diagnostics` (plus `Range`, `Position`, `RelatedDiagnostic` and the enum
+  classes `Severity`, `Level`, `Status`), their properties and the enum
+  individuals.
+* *Keywords*: a message may carry top-level `@context`, `@type` (for example
+  `"@type": "precono:Diagnostic"`) and `@id`. The schemas accept the keywords
+  with the right JSON types, and runtimes keep them as first-class fields,
+  never as `unmapped`.
+* *Profiles*: a profile fragment may contribute a `context` map — a JSON-LD
+  local context for its namespaced extension attributes. A message context
+  merges the core context with the contributing profile fragments.
+
+[source,json]
+----
+{
+  "@context": [
+    "https://precono.org/ns/0.2/context.jsonld",
+    { "example.run_id": "https://precono.org/ns/example#run_id" }
+  ],
+  "@type": "precono:Diagnostic",
+  "code": "EXAMPLE_NOTICE",
+  "severity": "info",
+  "message": "Workflow step completed.",
+  "source": "example",
+  "metadata": { "example.run_id": "run-42" }
+}
+----
+
+== Cross-platform and runtime independence
+
+These rules are normative for every runtime:
+
+* *One schema, plain JSON Schema.* The schemas use JSON Schema draft
+  2020-12 only. Every runtime validates from the same schema files against
+  the same shared conformance vectors, in a CI matrix over Linux, macOS and
+  Windows.
+* *Unicode scalar values.* Offsets, lines and columns are counted in
+  Unicode scalar values — not UTF-16 code units and not UTF-8 bytes. The
+  newline is LF; CRLF and CR are normalised to LF before counting.
+* *URI references.* `Location.artifact` is an RFC 3986 URI reference.
+* *Timestamps.* `timestamp` is an RFC 3339 date-time with an offset.
+* *Integers.* Declared integers are JSON integers.
+* *Canonical JSON.* Canonical JSON for hashing and signing is RFC 8785
+  (JCS): deterministic serialisation with object keys sorted by UTF-16 code
+  units, ECMAScript number formatting, and minimal JSON string escaping.
+  Every runtime exposes a canonical-JSON entry point (`Precono.canonical_json`
+  in Ruby, `precono::canonical_json` in Rust, `precono.canonical_json` in
+  Python, `canonicalJson` in TypeScript) and the `canonical` conformance
+  vectors pin its output byte for byte.
+* *Deterministic serialisation.* The same input serialises to the same
+  output in every runtime; parsing and serializing are idempotent.
+* *Forward compatibility.* Unknown fields are preserved in `unmapped` and
+  written back at the top level.
 
 == Vocabulary
 
@@ -452,12 +584,13 @@ and are validated against `schema/profile.schema.json`.
 | `profile` | required | Profile name, `^[a-z][a-z0-9_]*$` (same namespace as `source`).
 | `source` | required | Value used in `Diagnostic.source` and `Channel.source` for this library.
 | `schema_version` | required | Precono schema SemVer the profile targets.
-| `profile_version` | optional, default `0.1.0` | SemVer of the profile itself.
+| `profile_version` | optional, default `0.2.0` | SemVer of the profile itself.
 | `description` | optional | Human-readable description.
 | `code_prefixes` | optional | Diagnostic-code prefixes owned by the profile (`^[A-Z][A-Z0-9_]*_$`). Extends the implicit `SOURCE_`.
 | `codes` | optional | Diagnostic-code dictionary entries owned by the profile.
 | `extensions` | optional | Extension attributes the profile owns: key to `type`, `description`, `applies_to`.
 | `channels` | optional | Channels the profile declares: `name`, `level`, `source`, `description`.
+| `context` | optional | JSON-LD context fragment for the profile's namespaced extension attributes (a JSON-LD local context map, merged into a message `@context` alongside the core context).
 |===
 
 === Namespace ownership lint
@@ -488,7 +621,9 @@ in `attributes` of a `LogEvent`, keyed as `<profile>.<attribute>`:
 
 An `extensions` declaration gives each attribute a JSON type (`string`,
 `integer`, `number`, `boolean`, `object`, `array`), an optional description,
-and the objects it `applies_to` (`Diagnostic`, `LogEvent`, `Channel`).
+and the objects it `applies_to` (`Diagnostic`, `LogEvent`, `Channel`). A
+profile may also carry a `context` fragment so its extension attributes have
+IRIs; see <<jsonld>>.
 
 Registry validation (`validate_with_registry`) runs schema validation, then
 the registry checks for a diagnostic:
@@ -580,12 +715,18 @@ configuration instead of sharing a mutable logger object. See
 === SemVer schema_version
 
 The Precono schema version is SemVer (`MAJOR.MINOR.PATCH`), currently
-*0.1.0*. It is carried in the models as the `schema_version` attribute, is
+*0.2.0*. It is carried in the models as the `schema_version` attribute, is
 optional on input, is materialised to the default by runtimes and is always
 serialized. Schema file identifiers are versioned
-(`https://precono.org/schema/0.1/<file>`). Profiles declare the schema
+(`https://precono.org/schema/0.2/<file>`), and the JSON-LD vocabulary
+namespace is `https://precono.org/ns/0.2#`. Profiles declare the schema
 version they target in `schema_version`. The conformance testsuite declares
 `suite_version` and `schema_version`.
+
+0.2.0 is a breaking change for `Location`: the document-shaped 0.1
+`{document, element_id, line, column, span}` became the abstract locator of
+<<location>>. Unknown fields from newer emitters are preserved in `unmapped`,
+so older consumers never break on additive changes.
 
 === Change policy: additive
 
@@ -650,9 +791,9 @@ Ractors.
 === Frozen, shareable value objects
 
 * Models are `Data`-based value objects: `Precono::Diagnostic`,
-  `Precono::Location`, `Precono::Span`, `Precono::RelatedDiagnostic`,
-  `Precono::Channel`, `Precono::LogEvent` and `Precono::Diagnostics`.
-  `Data` instances are frozen at construction.
+  `Precono::Location`, `Precono::Position`, `Precono::Range`,
+  `Precono::RelatedDiagnostic`, `Precono::Channel`, `Precono::LogEvent` and
+  `Precono::Diagnostics`. `Data` instances are frozen at construction.
 * Constructors deep-freeze every nested value -- strings are frozen; arrays
   and hashes are rebuilt and frozen recursively (`Precono::DeepFreeze`). A
   parsed `Diagnostic` is therefore `Ractor.shareable?` even when it carries
@@ -661,7 +802,10 @@ Ractors.
   (`Precono::SEVERITIES`, `Precono::LEVELS`, `Precono::STATUSES`) and for
   `Precono::Registry` instances (frozen after construction, profiles
   deep-frozen). `Violation` value objects returned by validation are frozen.
-* `Data.define` requires Ruby >= 3.2; the gem is stdlib-only (`json`).
+* The gem is stdlib-only (`json`) and supports Ruby >= 3.1. Ruby < 3.2 has
+  no `Data.define`: the runtime carries a small `Data` shim in
+  `lib/precono.rb`, built with class-eval strings so its methods stay
+  Ractor-shareable.
 
 === Stateless validation and immutable schema data
 
@@ -718,12 +862,15 @@ format.
 
 [source,text]
 ----
-sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
+file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
   note: Check the anchor name.
-  related: DOC_XREF_UNRESOLVED (sources/doc-12345.adoc:17:1)
+  related: DOC_XREF_UNRESOLVED (file:///home/user/sources/doc-12345.adoc:17:1)
 ----
 
-* `<document>:<line>:<column>: <severity>[<code>]: <message>`
+* `<artifact>:<line>:<column>: <severity>[<code>]: <message>`, from
+  `location.artifact` and `location.range.start`; when no `range` is present,
+  fall back to `location.pointer` or `location.symbol`, then to the artifact
+  alone
 * one indented line per `notes` entry
 * one indented line per `related` entry
 * `status` and `metadata` shown only in verbose mode
@@ -740,9 +887,12 @@ sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross
 | `severity` `error` | `level: "error"`
 | `severity` `warning` | `level: "warning"`
 | `severity` `info`, `hint` | `level: "note"`
-| `location.document` | `artifactLocation.uri`
-| `location.line`, `location.column` | `region.startLine`, `region.startColumn`
-| `location.span` | `region.charOffset`, `region.charLength`
+| `location.artifact` | `artifactLocation.uri`
+| `location.range.start.line`, `location.range.start.column` | `region.startLine`, `region.startColumn`
+| `location.range.end.line`, `location.range.end.column` | `region.endLine`, `region.endColumn`
+| `location.range.start.offset`, `location.range.end.offset` | `region.charOffset`, `region.charLength` (end − start)
+| `location.pointer` | `logicalLocations[].fullyQualifiedName` (or `properties.pointer`)
+| `location.symbol` | `logicalLocations[].name` (or `properties.symbol`)
 | `notes` | appended lines of `message.text`
 | `related` | `relatedLocations` or additional `locations`
 | `correlation_id`, `metadata`, `source` | `properties.<key>`
@@ -768,8 +918,8 @@ sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "sources/doc-12345.adoc" },
-                "region": { "startLine": 42, "startColumn": 3 }
+                "artifactLocation": { "uri": "file:///home/user/sources/doc-12345.adoc" },
+                "region": { "startLine": 42, "startColumn": 3, "endLine": 42, "endColumn": 40 }
               }
             }
           ],
@@ -793,8 +943,9 @@ sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross
 | `severity` `hint` | `severity: 4`
 | `code` | `code`
 | `source` | `source`
-| `location.line`, `column` (1-based) | `range.start.line = line - 1`, `range.start.character = column - 1` (0-based, UTF-16 code units)
-| `location.span` | convert offsets to `range.end` using the document text
+| `location.range.start.line`, `location.range.start.column` (1-based) | `range.start.line = line - 1`; `range.start.character` = the 0-based UTF-16 code-unit column
+| `location.range.end` | `range.end` the same way
+| `location.pointer` | `code` (when `code` is absent) or `data.pointer`
 | `related` | `relatedInformation`
 | `metadata`, `correlation_id`, `status` | `data` (opaque to the client)
 |===
@@ -804,7 +955,7 @@ sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross
 {
   "range": {
     "start": { "line": 41, "character": 2 },
-    "end": { "line": 41, "character": 2 }
+    "end": { "line": 41, "character": 39 }
   },
   "severity": 2,
   "code": "VALIDATE_XREF_UNRESOLVED",
@@ -813,9 +964,13 @@ sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross
 }
 ----
 
-A `Location` without a line has no LSP range; such diagnostics go to a
+A `Location` without a `range` has no LSP range; such diagnostics go to a
 file-level diagnostic (from line 0 to the document end) or the host's output
 panel.
+
+Precono counts offsets, lines and columns in Unicode scalar values; LSP
+counts `character` in UTF-16 code units. A host converting between the two
+reads the artifact text.
 
 === OCSF-style mapping notes
 
@@ -859,8 +1014,9 @@ OCSF `unmapped` map or `additional_fields` rather than being dropped.
 === Tests
 
 The conformance testsuite (precono-testsuite) holds shared JSON vectors:
-`valid.json`, `invalid.json`, `roundtrip.json`, `unmapped.json`, `enums.json`
-and `profiles.json`. Every runtime runs every vector:
+`valid.json`, `invalid.json`, `roundtrip.json`, `unmapped.json`,
+`enums.json`, `profiles.json`, `jsonld.json` and `canonical.json`. Every
+runtime runs every vector:
 
 * *valid*: input validates and parses;
 * *invalid*: input fails validation with the listed (pointer, keyword) pairs
@@ -872,7 +1028,11 @@ and `profiles.json`. Every runtime runs every vector:
 * *enums*: runtime vocabularies equal the schema enums and rejected values
   fail with keyword `enum`;
 * *profiles*: profile-fragment metaschema and namespace lint, plus registry
-  validation.
+  validation;
+* *jsonld*: messages carrying `@context`, `@type` and `@id` validate, parse
+  and serialize with the keywords as first-class fields;
+* *canonical*: `canonical_json(input)` equals the RFC 8785 golden output
+  byte for byte.
 
 === Runtimes
 
