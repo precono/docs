@@ -37,11 +37,13 @@
 <p id="_ace8af1b-8faf-1380-6497-ea3b3ea492a9" anchor="boilerplate-address" align="left">167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom<br/> <br/> <link target="mailto:copyright@ribose.com"/><br/> <link target="https://www.ribose.com">www.ribose.com</link></p>
 </clause>
 </feedback-statement>
-</boilerplate><preface><introduction id="_49028edd-aa12-9036-2d77-dd62541de7ef" obligation="informative">
+</boilerplate><preface><introduction id="_f592b12e-559f-1027-992f-7130db80d049" obligation="informative">
 <title id="_2b2e98d1-114a-3da4-8556-01ae0a724280">Introduction</title>
 <p id="_78d8ca18-6e0d-074b-70af-993fd7d03b81">These design notes record the Precono 2028 design agenda: the capabilities that the schema 0.2 core deliberately leaves out, and the direction for developing them without breaking the neutral, engine-independent contract.</p>
 
-<p id="_838fa58e-d0e4-d549-7c12-6451f450f6b7">Each section corresponds to one design issue in the <tt>precono/docs</tt> repository (docs#2 to docs#9), plus schema-registry federation from precono-schema#6. The notes are design inputs, not normative text: they state the problem, a proposed shape and the open questions, and become normative only when a future revision of PS 0001 adopts them.</p>
+<p id="_ba23b580-3a95-b9f9-5724-ffc3ff08952a">The agenda is adopted in <strong>schema 0.3.0</strong> and PS 0001 as amended for 0.3.0. The design notes below are retained as design history; the normative text lives in PS 0001.</p>
+
+<p id="_5ec1ef91-aa26-b592-beb9-d5f755776811">Each section corresponds to one design issue in the <tt>precono/docs</tt> repository (docs#2 to docs#9), plus schema-registry federation from precono-schema#6. The notes state the problem, the proposed shape and the open questions; each item became normative when PS 0001 adopted it in schema 0.3.0.</p>
 </introduction></preface><sections>
 <clause id="_11219b7d-f422-6da8-d08e-92b2d2eca57b" obligation="normative">
 <title id="_5bb85262-d977-8eb7-15c6-c982fae491cb">Profiles as contracts (docs#2)</title>
@@ -208,9 +210,9 @@
 </ul>
 </clause>
 
-<clause id="_edd4f40c-0173-7ca9-5a90-21433aed818e" obligation="normative">
+<clause id="_6ab12bc2-acd8-e707-888e-efb45779e904" obligation="normative">
 <title id="_f2801bd6-942a-fe2c-f432-adc173f999cf">Conformance</title>
-<p id="_91038d99-8681-048c-2f77-b3c6f45cfebc">The design notes above are not yet normative. When a future revision of PS 0001 adopts any of them, the corresponding change adds schema keywords, conformance vectors in  <tt>precono-testsuite</tt> and runtime support in all four runtimes, exactly as the schema 0.2 work did.</p>
+<p id="_27e9fd10-195d-ac73-b3c0-56ae54edb50a">The design notes above are adopted normatively in schema 0.3.0 and PS 0001. The corresponding schema keywords (<tt>fix</tt>, <tt>classification</tt>, provenance, stream envelope, policy,  <tt>maximum</tt>), conformance vectors in <tt>precono-testsuite</tt> (<tt>projections.json</tt>, <tt>derived.json</tt>, <tt>policy.json</tt> and <tt>stream.json</tt> alongside the 0.2 vectors) and runtime support in all four runtimes implement them, exactly as the schema 0.2 work did. Further agenda items beyond 0.3.0 follow the same process: design notes here, then schema change, vectors and runtimes, then adoption in a future revision of PS 0001.</p>
 </clause>
 </sections>
 </metanorma>
