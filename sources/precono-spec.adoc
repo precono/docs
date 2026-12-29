@@ -155,6 +155,14 @@ documents and passes the same conformance vectors from
   fail fast in specs, not at the consumer.
 * *Adapters outside the core.* JSON, text, SARIF, LSP and OCSF-style
   projections consume the neutral models.
+* *Canonical hosting.* Schema documents are served at
+  `https://www.precono.org/schema/0.3/<file>` (indexed at
+  `https://www.precono.org/schema/`), and the JSON-LD vocabulary at
+  `https://www.precono.org/ns/0.3/` (`context.jsonld`, `ontology.jsonld`,
+  `ontology.ttl`), matching the `$id` and `@vocab` IRIs of schema 0.3.0.
+* *Additive-only compatibility check.* `scripts/check_compat.rb` in
+  precono-schema compares a candidate schema against the base revision and
+  fails CI on any change that violates the additive change policy.
 
 == Message shapes
 
@@ -597,10 +605,11 @@ See <<stream-envelope-validation>> for the `stream_envelope` validation rule.
 
 The core vocabulary uses `@vocab` = `https://precono.org/ns/0.3#`.
 
-* *Context*: `vocabulary/context.jsonld` defines the `precono` prefix and
-  coerces `severity`, `level`, `status`, `classification` and `applicability`
-  with `@type: @vocab`, so enum values expand to IRIs (`"severity": "error"` →
-  `https://precono.org/ns/0.3#error`).
+* *Context*: `vocabulary/context.jsonld` (hosted at
+  `https://precono.org/ns/0.3/context.jsonld`) defines the `precono` prefix
+  and coerces `severity`, `level`, `status`, `classification` and
+  `applicability` with `@type: @vocab`, so enum values expand to IRIs
+  (`"severity": "error"` → `https://precono.org/ns/0.3#error`).
 * *Ontology*: `vocabulary/ontology.jsonld` (and `vocabulary/ontology.ttl`)
   declares the classes `Diagnostic`, `Location`, `Channel`, `LogEvent`,
   `Diagnostics`, `StreamEnvelope`, `Fix`, `FixEdit`, `Provenance` and
@@ -654,10 +663,13 @@ These rules are normative for every runtime:
 * *Canonical JSON.* Canonical JSON for hashing and signing is RFC 8785
   (JCS): deterministic serialisation with object keys sorted by UTF-16 code
   units, ECMAScript number formatting, and minimal JSON string escaping.
-  Every runtime exposes a canonical-JSON entry point (`Precono.canonical_json`
-  in Ruby, `precono::canonical_json` in Rust, `precono.canonical_json` in
-  Python, `canonicalJson` in TypeScript) and the `canonical` conformance
-  vectors pin its output byte for byte.
+  Numbers follow the ECMAScript data model -- every number is an IEEE 754
+  double, so integers outside the exact double range (|n| > 2^53) round to
+  the nearest double (`12345678901234567890` canonicalises to
+  `12345678901234567000`). Every runtime exposes a canonical-JSON entry
+  point (`Precono.canonical_json` in Ruby, `precono::canonical_json` in
+  Rust, `precono.canonical_json` in Python, `canonicalJson` in TypeScript)
+  and the `canonical` conformance vectors pin its output byte for byte.
 * *Deterministic serialisation.* The same input serialises to the same
   output in every runtime; parsing and serializing are idempotent.
 * *Forward compatibility.* Unknown fields are preserved in `unmapped` and
@@ -1131,12 +1143,12 @@ Unknown top-level envelope fields are allowed (`additionalProperties: true`).
 
 Validating a `stream_envelope` first validates the envelope against
 `stream_envelope.schema.json`, then validates `message` against the message
-target detected by dispatch:
+target detected by this dispatch rule, in order (first match wins):
 
-* `diagnostic` when `severity`, `code` and `source` are present;
-* `log_event` when `timestamp` and `channel` are present;
 * `diagnostics` when `diagnostics` is present;
-* `channel` when `name`, `level` and `source` are present.
+* `diagnostic` when `severity` or `code` is present;
+* `log_event` when `channel` or `timestamp` is present;
+* `channel` when `name` is present, or both `level` and `source` are present.
 
 Errors inside `message` are reported at `/message/<pointer>`. A `message`
 that matches no target (or is not an object) is a `type` violation at
@@ -1191,6 +1203,23 @@ Every runtime ships a `precono` command-line interface:
   envelopes), takes all `Diagnostic` messages in input order, and writes one
   `Diagnostics` JSON payload (diagnostics serialized in input order) -- for
   merging CI artifacts produced by shards across machines.
+* `precono schema [NAME]` lists the schema target names, or with `NAME`
+  prints one embedded schema, enums, dictionary or manifest document
+  (exit `2` on an unknown name).
+* `precono version` and `precono --version` print the runtime version.
+
+`precono validate FILE` detects the document target of a file by this rule,
+in order:
+
+. `message` is an object and none of `diagnostics`, `code`, `severity`,
+  `name`, `level`, `source` is present -> `stream_envelope` (an envelope may
+  carry `timestamp` or `correlation_id`, so it is checked first);
+. else the message target of the dispatch rule in <<stream-envelope-validation>>,
+  when one matches;
+. else `tool` or `input_digest` is present -> `provenance`;
+. else any of `filter`, `routing`, `escalations`, `suppressions`, `sampling`,
+  `budget` is present -> `policy`;
+. else the document target cannot be determined (exit `1`).
 
 Exit codes are `0` for success, `1` for a validation or parse error, and `2`
 for a usage or I/O error.
@@ -1207,9 +1236,20 @@ remains the fleet-tier sink.
   (violations are reported on stderr; exit status 1 when `--strict-errors`);
 * `--dedupe` drops repeated diagnostics and log events by content key or
   canonical JSON and reports the counts on stderr;
+* `--policy FILE` validates a policy document (an invalid policy exits `2`)
+  and evaluates every message with the policy engine: filter levels, severity
+  escalation applied to emitted diagnostics, expiring suppressions,
+  deterministic sampling, routing to the sinks named in routing rules and a
+  run-wide `budget.max`. Dropped messages are counted in the stderr summary
+  `preconod: policy: <emitted> emitted, <dropped> dropped (...)`.
 * `--sink URI` is repeatable and fans out to `text://stdout|stderr|<path>`,
-  `jsonl://stdout|stderr|<path>`, `sarif://stdout|stderr|<path>` and
-  `otlp://stdout|stderr|<path>` (default `text://stdout`).
+  `jsonl://stdout|stderr|<path>`, `sarif://stdout|stderr|<path>`,
+  `otlp://stdout|stderr|<path>` and `otlp-http://HOST:PORT[/path]` (default
+  path `/v1/logs`), which POSTs OTLP JSON logs over HTTP/1.1 with
+  `Content-Type: application/json` (plain HTTP; no TLS). Non-2xx HTTP
+  responses are reported on stderr and cause exit `1`. When a policy routing
+  rule matches, its sinks are used; otherwise the explicit `--sink` flags
+  apply. Default `text://stdout`.
 
 == Content-addressed diagnostics
 
@@ -1855,6 +1895,19 @@ the normative OTLP projection above (`severity` to `severityNumber` and
 lossless: any Precono field with no OCSF counterpart goes into the OCSF
 `unmapped` map or `additional_fields` rather than being dropped.
 
+== Security posture
+
+Precono processes untrusted input: messages, profiles, registries, policies
+and streams are untrusted JSON data. Validation, parsing and evaluation never
+execute code and perform no I/O beyond reading the given files and writing to
+the configured output sinks. Each runtime ships a `SECURITY.md` describing its
+threat model and scope; vulnerabilities are reported privately through GitHub
+private vulnerability reporting and never as public issues. The command-line
+tools perform no network transport except explicit `otlp-http://` sinks,
+which use plain HTTP without TLS (terminate TLS in front of the receiver or
+on the OpenTelemetry Collector). Each runtime includes deterministic fuzz
+smoke tests over random JSON input in addition to the conformance vectors.
+
 == Conformance
 
 === Tests
@@ -1890,6 +1943,15 @@ runtime runs every vector:
 * *stream*: golden `encode_stream`, `decode_stream`, `sink_from_env` and
   `correlation_id_from_env` results.
 
+Beyond the shared vectors, precono-testsuite CI runs independent-engine
+checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors
+are re-validated with Python `jsonschema` and with `ajv` (draft 2020-12),
+projection goldens are structurally checked, and the JSON-LD vocabulary is
+expanded with `pyld`. A seeded cross-runtime differential fuzz harness
+(`scripts/differential_fuzz.py`) runs `validate` and `canonicalize` through
+the Ruby, Rust, Python and TypeScript CLIs and requires identical exit codes,
+normalized error sets and canonical output.
+
 === Runtimes
 
 [cols="2,3",options="header"]
@@ -1900,11 +1962,15 @@ runtime runs every vector:
 | `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, and the optional `preconod` local aggregator binary.
 | `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
 | `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
-| `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite.
+| `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite, and the `precono/browser` entry.
 | `precono.github.io` | Website.
 |===
 
 Each runtime also ships the `precono` command-line interface (`validate`,
-`canonicalize` and `collect --merge`).
+`canonicalize`, `collect --merge`, `schema [NAME]` and `version` /
+`--version`). The TypeScript package additionally exposes a browser/edge
+entry, `precono/browser`: the same core API with the 0.3.0 schema documents
+embedded at build time and no Node built-ins in the module graph -- hashing
+uses Web Crypto when available with a pure TypeScript SHA-256 fallback.
 
 All repositories are licensed under the MIT License.
