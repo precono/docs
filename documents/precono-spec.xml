@@ -37,7 +37,7 @@
 <p id="_ace8af1b-8faf-1380-6497-ea3b3ea492a9" anchor="boilerplate-address" align="left">167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom<br/> <br/> <link target="mailto:copyright@ribose.com"/><br/> <link target="https://www.ribose.com">www.ribose.com</link></p>
 </clause>
 </feedback-statement>
-</boilerplate><preface><introduction id="_0d24bc00-e70f-8b4e-c898-2822935722ac" obligation="informative">
+</boilerplate><preface><introduction id="_9e2a6801-abc4-47cf-bda9-c5776a7a9b8f" obligation="informative">
 <title id="_2b2e98d1-114a-3da4-8556-01ae0a724280">Introduction</title>
 <p id="_9b971765-4200-ebc0-56b4-4d2bf6da1c84"><strong>Precono</strong> is the shared core data model for harmonized diagnostics and logging channels in multi-library toolchains. The name comes from Latin <em>praeco</em> — herald, crier.</p>
 
@@ -51,19 +51,23 @@
 
 <p id="_ebc62dd8-f8a4-28ea-bf68-41afd1e3d27b">The contract is schema-driven. One single source of truth defines the objects, enums, dictionary, profiles and extensions; every runtime is validated against it and against the same cross-runtime conformance vectors.</p>
 
-<clause id="_96a4db27-314e-d2ff-6c15-13006519911c" obligation="informative">
+<clause id="_5b1d883f-e3f9-fac4-576c-63ded156a0e0" obligation="informative">
 <title id="_2543ebe2-c602-0347-2b1d-18b4dcdfe989">Scope</title>
 <p id="_7d278491-7cc2-57a5-af4a-0a672f628ab2">Precono standardizes:</p>
 
-<ul id="_44ad41dc-9568-fddf-a04f-e0c62190b36a"><li><p id="_2dfe7300-2125-e8e9-1150-ae920f8b7cff">the shapes and semantics of diagnostic messages and logging-channel telemetry;</p>
+<ul id="_6d002d7f-1bba-3b30-1e20-eea06079d9d5"><li><p id="_2dfe7300-2125-e8e9-1150-ae920f8b7cff">the shapes and semantics of diagnostic messages and logging-channel telemetry;</p>
 </li>
-<li><p id="_f9420dc7-16df-2e52-dad9-2148616c31b8">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>) and the namespaced diagnostic-code dictionary;</p>
+<li><p id="_359ac599-3a48-0b26-9436-1e0612485d0a">the abstract, platform-neutral <tt>Location</tt> model, and the JSON-LD vocabulary and context for the message objects;</p>
 </li>
-<li><p id="_5cf4e181-90e5-e211-a173-35223f1b9edf">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes and channels), and by which a host aggregates declared profiles into one registry;</p>
+<li><p id="_18c93af2-bc4a-98d4-74b0-9795c2e90b1a">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>) and the namespaced diagnostic-code dictionary;</p>
 </li>
-<li><p id="_e3c4140b-6222-97dd-9dc0-8c6e3aeb4e06">the versioning and forward-compatibility policy;</p>
+<li><p id="_a0f16d6c-c598-c777-1f72-3e86877df610">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes, channels and context fragment), and by which a host aggregates declared profiles into one registry;</p>
 </li>
-<li><p id="_950b3472-7836-0cb9-b5e1-65740cdddc41">the cross-runtime conformance vectors every implementation must pass.</p>
+<li><p id="_c9d2fcb2-bb42-f406-1f3e-d284dce0075f">the versioning and forward-compatibility policy;</p>
+</li>
+<li><p id="_3195ba8e-4b6c-3bf6-4515-c62da394cf5c">the cross-platform and runtime-independence guarantees (Unicode scalar offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical JSON);</p>
+</li>
+<li><p id="_b50e8fb4-a31f-3553-3047-d2e860893f62">the cross-runtime conformance vectors every implementation must pass.</p>
 </li>
 </ul>
 
@@ -75,17 +79,17 @@
 <p id="_51df4ab5-358c-a07e-6048-865e75d6e7f8">Precono adopts the OCSF <strong>meta-model structure</strong>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
 </clause>
 </introduction></preface><sections>
-<clause id="_a7e9d661-3fce-24d5-a519-0bd85bd638dc" obligation="normative">
+<clause id="_6866ee66-c9cd-a1bb-1a2f-60d08db6a619" obligation="normative">
 <title id="_6cbfd482-8aed-1904-c7f0-3ba4d128a05d">Meta-model</title>
-<clause id="_ad6947a8-3097-0871-9afe-7323e850d28b" obligation="normative">
+<clause id="_bb029fb1-8e41-533c-b9fb-099a1b1c6c96" obligation="normative">
 <title id="_0b1a9dde-bd07-6eee-a19c-54f721d68b28">Core objects</title>
-<table id="_6ad294f1-06fc-0399-800e-2e29270fdeb9"><colgroup><col width="25%"/><col width="75%"/></colgroup><thead><tr id="_f4c07f6f-7949-0aa9-2f2b-d00fdcbf9fd2"><th id="_06c7cbd0-9426-a1a9-2df7-a8e303e40906" valign="top" align="left">Object</th>
+<table id="_5feed25f-247f-bc2c-bbac-47488ff2e071"><colgroup><col width="25%"/><col width="75%"/></colgroup><thead><tr id="_f4c07f6f-7949-0aa9-2f2b-d00fdcbf9fd2"><th id="_06c7cbd0-9426-a1a9-2df7-a8e303e40906" valign="top" align="left">Object</th>
 <th id="_6cd8526d-b93a-15b5-3573-8f021fb0b4e1" valign="top" align="left">Purpose</th>
 </tr></thead>
 <tbody><tr id="_bf916b51-01ec-336a-b831-d06e158c062f"><td id="_cdc7f80d-bc2e-f742-9f5b-9384829f1d3e" valign="top" align="left"><tt>Diagnostic</tt></td>
 <td id="_aa658f59-50f5-42e4-7b05-2ef3ac0d840e" valign="top" align="left">A single error, warning, info or hint emitted as API data.</td>
-</tr><tr id="_a33dfaa3-c749-64cc-7af4-f4009b479cd9"><td id="_f20c34bd-edfb-0aa1-cb45-813579a08579" valign="top" align="left"><tt>Location</tt></td>
-<td id="_6c6b950e-bcfb-1b6e-6c20-596ced5c1711" valign="top" align="left">Where a diagnostic applies: document, element id, line, column, half-open span.</td>
+</tr><tr id="_e795d8f7-b27e-7b27-2b1f-06fad59339a7"><td id="_f20c34bd-edfb-0aa1-cb45-813579a08579" valign="top" align="left"><tt>Location</tt></td>
+<td id="_99721b6d-d759-b5aa-e1d4-b996eb48bcca" valign="top" align="left">An abstract, platform-neutral locator: artifact URI reference, range of positions, pointer/pointer_scheme, symbol, context.</td>
 </tr><tr id="_b83b8131-c8ca-a6af-c960-8492957e1e7c"><td id="_aacb8a9a-e864-e01f-5558-4058e1c61048" valign="top" align="left"><tt>Channel</tt></td>
 <td id="_76bc3be4-27c9-d298-7c0e-4fe9b2f5e606" valign="top" align="left">A declared telemetry channel: dot-namespaced name, minimum level, owning source.</td>
 </tr><tr id="_862ca719-5d01-dc96-48fd-8233aade6762"><td id="_c1ebd94b-bcd8-12af-93d8-f808202727f9" valign="top" align="left"><tt>LogEvent</tt></td>
@@ -98,9 +102,9 @@
 </table>
 </clause>
 
-<clause id="_b93a4d8a-bc01-95a0-92e8-d0802579a42f" obligation="normative">
+<clause id="_be5056a6-cf37-06ec-cf52-d2585ebce73b" obligation="normative">
 <title id="_e6fb4dc4-a536-3354-1a22-82e13d60a0fc">Attribute types</title>
-<ul id="_97a9797f-9924-f93f-2c98-f9e3794d162b"><li><p id="_908c3105-79ac-ef30-8bfa-dc487079ee66"><strong>Primitives</strong>: string, integer, number, boolean, object, array.</p>
+<ul id="_1f677fa2-3ebd-7cbc-6fd3-dabe9da967e1"><li><p id="_908c3105-79ac-ef30-8bfa-dc487079ee66"><strong>Primitives</strong>: string, integer, number, boolean, object, array.</p>
 </li>
 <li><p id="_f3f5734b-b649-34f1-e8c0-3d0d57391340"><strong>Enums</strong>: shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>).</p>
 </li>
@@ -109,6 +113,8 @@
 <li><p id="_0fe57513-600d-6027-4715-51809f26d2de"><strong>Object references</strong>: for example <tt>Diagnostic.location</tt> to <tt>Location</tt>, and <tt>Diagnostics.diagnostics[]</tt> to <tt>Diagnostic</tt>.</p>
 </li>
 <li><p id="_35f06cc8-5360-8198-bdd6-fe27e5db6973"><strong>Arrays and maps</strong>: <tt>notes</tt> (array of strings), <tt>related</tt> (array of <tt>RelatedDiagnostic</tt>), <tt>metadata</tt>, <tt>attributes</tt> and <tt>unmapped</tt> (maps of free-form JSON values).</p>
+</li>
+<li><p id="_91ff6fa7-2714-70d4-51b6-670b8871b10f"><strong>JSON-LD keywords</strong>: <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> are accepted on every message object as first-class attributes (see  <xref target="jsonld"/>).</p>
 </li>
 </ul>
 </clause>
@@ -144,20 +150,20 @@
 </clause>
 </clause>
 
-<clause id="_d9c8d21b-94be-cfeb-7fb6-b04331cb2641" obligation="normative">
+<clause id="_c87194b2-56da-df86-4513-9a410d48fd8f" obligation="normative">
 <title id="_0a8b3fcc-1923-f09c-c122-f703ccfc3771">Message shapes</title>
 <p id="_54b83d05-dacc-1803-641f-654de0caa702">All message objects are JSON objects in snake_case.</p>
 
-<clause id="_b3af339b-b906-66ff-d904-a942581cd7d2" obligation="normative">
+<clause id="_9fb46fdb-65a5-4b56-8fb6-ea425f4a936b" obligation="normative">
 <title id="_5eac7ffb-9181-4c79-0ac5-c38ad6c3b45b">Diagnostic</title>
-<table id="_e2d60146-3ec2-757f-0713-186d0d66a007"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_eac2988b-2613-0089-9ae0-0e0384a92819"><th id="_a9301f25-d21f-6284-b61d-ceae886dc61d" valign="top" align="left">Field</th>
+<table id="_6e537438-b80f-2d2b-1e8d-e782d48ea49d"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_eac2988b-2613-0089-9ae0-0e0384a92819"><th id="_a9301f25-d21f-6284-b61d-ceae886dc61d" valign="top" align="left">Field</th>
 <th id="_c793bbbc-32bb-e735-b47a-a69f292752ac" valign="top" align="left">Type</th>
 <th id="_7ef92b4d-8c25-7810-6dde-ea8b8138d398" valign="top" align="left">Requirement</th>
 <th id="_23ed63ad-c276-a4e3-614c-e5c6d0520e1a" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_e780d7d9-bafc-603b-fd60-b036706794f1"><td id="_7b78cf2b-467e-1c26-1452-721e2fc6a78c" valign="top" align="left"><tt>schema_version</tt></td>
+<tbody><tr id="_d5f2f899-6272-ed76-ac43-fb58d8346c00"><td id="_7b78cf2b-467e-1c26-1452-721e2fc6a78c" valign="top" align="left"><tt>schema_version</tt></td>
 <td id="_53d274b3-52d6-e56a-171a-79f8cd79abdd" valign="top" align="left">string (SemVer)</td>
-<td id="_8f9c708d-1bfc-4c80-3dae-8531be5e37b2" valign="top" align="left">optional, default <tt>0.1.0</tt></td>
+<td id="_dd57ef68-9887-07fd-725f-2c6242093eba" valign="top" align="left">optional, default <tt>0.2.0</tt></td>
 <td id="_ddb51421-2c86-9dc8-d95e-5e20aa8c576a" valign="top" align="left">Precono schema version. Runtimes materialise the default and always serialize it.</td>
 </tr><tr id="_2da15c57-a4c5-675a-182a-5fb6dada433b"><td id="_ee95b980-ed51-b558-0704-550df510c357" valign="top" align="left"><tt>code</tt></td>
 <td id="_e40f533d-cb3f-96bc-ebe3-5825c8aefa1b" valign="top" align="left">string, <tt>^[A-Z][A-Z0-9_]*$</tt></td>
@@ -203,6 +209,18 @@
 <td id="_1cf48992-84af-ff66-d3be-e3b30378ab31" valign="top" align="left">object (free-form map)</td>
 <td id="_10eee665-d004-9ae0-cdb3-d53296d202a8" valign="top" align="left">input-side bag</td>
 <td id="_20e3bf43-b7fc-3663-890e-83244a34529f" valign="top" align="left">Unknown fields preserved verbatim.</td>
+</tr><tr id="_61ab45d0-355e-86fb-213a-668259bcd3c1"><td id="_2a21ee44-ea89-4f72-1082-a3d55cbf2442" valign="top" align="left"><tt>@context</tt></td>
+<td id="_66712b43-e7a6-a137-bc73-a36b070de8b5" valign="top" align="left">string, object or array</td>
+<td id="_e5c4b64e-1280-7b46-b226-840e3afb0126" valign="top" align="left">optional</td>
+<td id="_90afbd31-b060-04a7-06ea-9892c8e1131b" valign="top" align="left">JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. <tt><link target="https://precono.org/ns/0.2/context.jsonld"/></tt>).</td>
+</tr><tr id="_724008f0-30db-633a-5a17-61a8972176c3"><td id="_1fab20d5-5411-0878-95b5-79ab97780c27" valign="top" align="left"><tt>@type</tt></td>
+<td id="_9a750989-6189-3e0c-6543-800c6e1e8f04" valign="top" align="left">string or array</td>
+<td id="_ce2c83d4-7a72-68d7-4674-3f598d1053df" valign="top" align="left">optional</td>
+<td id="_7b72e078-5a96-dcd8-5947-5cdb84f8201d" valign="top" align="left">JSON-LD type, e.g. <tt>precono:Diagnostic</tt>.</td>
+</tr><tr id="_53a6b1f5-e8f4-8085-e661-89005b469c8e"><td id="_583c3b15-5c66-1a69-4c64-fb61fbba6559" valign="top" align="left"><tt>@id</tt></td>
+<td id="_ccb00747-122a-593e-981d-09dc91a68aa5" valign="top" align="left">string</td>
+<td id="_effa3a76-18c3-58d1-f6df-00adef0a2181" valign="top" align="left">optional</td>
+<td id="_b24ce979-4008-09c8-b795-3f704ada57e1" valign="top" align="left">JSON-LD node identifier (an IRI).</td>
 </tr></tbody>
 </table>
 
@@ -232,51 +250,92 @@
 </table>
 </clause>
 
-<clause id="_112b7a47-4da3-08a3-d755-2949307e4854" obligation="normative">
+<clause id="_423e5911-5f3b-084f-72d6-c8260f6586be" anchor="location" obligation="normative">
 <title id="_01abac2e-649e-764d-bcfc-37137716a744">Location</title>
-<p id="_668be93c-474c-e11c-37dc-9b390ff007ac">Where a diagnostic applies within a document or input. At least one locating attribute must be present (<tt>minProperties: 1</tt>).</p>
+<p id="_743f8eb3-39bb-7f34-09d0-70ed347a5b74"><tt>Location</tt> is an abstract, platform-neutral locator. Any subset of the generic locating facets may be present; at least one must be (<tt>minProperties: 1</tt>):</p>
 
-<table id="_40db8c34-945d-cd6f-02d6-efcdebd29668"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_4eedd650-8178-ac72-d461-307c8a9c0b80"><th id="_43f3aeff-8f56-4e35-029e-e01c825f5f80" valign="top" align="left">Field</th>
-<th id="_0654b922-0e05-45b6-4c26-ebafddbb63f3" valign="top" align="left">Type</th>
-<th id="_5028d997-15ee-74af-180b-3e91de738087" valign="top" align="left">Requirement</th>
-<th id="_8b42b294-f8e3-616b-63fe-669e29831c21" valign="top" align="left">Description</th>
+<table id="_8f6e054d-189c-6a67-4993-8b65c62076b5"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_0cf6e55e-a52b-80fd-3dc4-f20b94f01516"><th id="_6bea6f32-3fa5-237e-e2ac-2abafbbe073b" valign="top" align="left">Field</th>
+<th id="_153f15c6-2641-200c-4740-3e898ec7ab7b" valign="top" align="left">Type</th>
+<th id="_2101b3bb-e81f-9ce1-b954-70c6e1a37418" valign="top" align="left">Requirement</th>
+<th id="_933ab3be-004a-f134-96d1-69a6d749b045" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_086f123f-592a-4010-52a0-c1254e2ec6f7"><td id="_7842c312-e2e5-4f8d-e1a4-d933e3aba735" valign="top" align="left"><tt>document</tt></td>
-<td id="_cfe72184-76b5-19e4-4b9b-de938e1ff13b" valign="top" align="left">string</td>
-<td id="_aab30167-9d50-60a4-3205-97d334b2e921" valign="top" align="left">optional</td>
-<td id="_2d2917c6-15fb-9e33-7f64-5be90fce93dc" valign="top" align="left">Document path or URI.</td>
-</tr><tr id="_2a6bc20e-f9ad-1fd5-9d04-0513dbe2f96d"><td id="_1be26762-0971-ee90-1626-dc1cf118a8c6" valign="top" align="left"><tt>element_id</tt></td>
-<td id="_33be4f65-0917-535b-5f43-4503256ba63a" valign="top" align="left">string</td>
-<td id="_35025a3c-33c1-bf7d-7a67-9449662c1be1" valign="top" align="left">optional</td>
-<td id="_bd42382c-d9c5-c5a9-8b82-13771c6b92f1" valign="top" align="left">Identifier of the element within the document.</td>
-</tr><tr id="_dd9b1ff3-83a5-4a1a-2b3e-9dfe73863fbf"><td id="_592a6314-f2da-89f1-9a49-230127602440" valign="top" align="left"><tt>line</tt></td>
-<td id="_efef1106-2b82-713e-fb15-2f7726414779" valign="top" align="left">integer &gt;= 1</td>
-<td id="_0be32e50-441d-52e8-82f2-fe4c85393b56" valign="top" align="left">optional</td>
-<td id="_b0b1146d-e2ad-f219-dd64-c85ed7fc0872" valign="top" align="left">1-based line number.</td>
-</tr><tr id="_8d2dfc95-495a-bb23-811e-a562ca562433"><td id="_11d032ce-7735-bd74-fe13-155554814cbd" valign="top" align="left"><tt>column</tt></td>
-<td id="_bd5020c5-47c4-b52f-0893-f8fe0e0082cd" valign="top" align="left">integer &gt;= 1</td>
-<td id="_78e7cbed-4fc6-9757-7122-365f19250828" valign="top" align="left">optional</td>
-<td id="_8b507a47-3dd4-780d-399e-2cee69f1c717" valign="top" align="left">1-based column number.</td>
-</tr><tr id="_016f0a99-c1ac-bab6-3c85-0481dce170e2"><td id="_ce0f10d1-d292-b25b-cb0c-a7166ecb5dc4" valign="top" align="left"><tt>span</tt></td>
-<td id="_021984c3-d448-5809-0c35-c7ee582cd588" valign="top" align="left">object (<tt>start</tt>, <tt>end</tt>)</td>
-<td id="_a1dfc503-2b3c-fff9-a944-aa38d1ac90ea" valign="top" align="left">optional</td>
-<td id="_f3844edf-142a-23c7-4eb2-90657fc024c5" valign="top" align="left">Half-open character offset range, integers &gt;= 0. No additional properties.</td>
+<tbody><tr id="_5bfb1aa0-c838-5dcb-e082-464acde80e19"><td id="_4518d9e9-e2e5-447c-1879-4abc234bad20" valign="top" align="left"><tt>artifact</tt></td>
+<td id="_16e1c523-75d5-fc73-73a2-ac3d962bf8aa" valign="top" align="left">string, RFC 3986 URI reference</td>
+<td id="_0398382b-3dae-a1b9-9595-1bb045a2c7c7" valign="top" align="left">optional</td>
+<td id="_018ed489-84a2-2850-ad80-2ac0558e10cc" valign="top" align="left">The unit being analyzed: a <tt>file:</tt> URI (<tt><link target="file:///home/user/doc.adoc"/></tt>, <tt><link target="file:///C:/work/doc.adoc"/></tt>), an <tt>https:</tt> URL, a <tt>urn:</tt> URI, or a relative reference (<tt>sources/doc.adoc</tt>). A URI, never a bare OS path. Replaces the 0.1 <tt>document</tt> field.</td>
+</tr><tr id="_7e4978c4-4107-8f8f-d577-33f67b467c18"><td id="_8d8bdc65-4f8d-5fa4-9103-2a0f133eee94" valign="top" align="left"><tt>range</tt></td>
+<td id="_66e8d102-585a-21e7-38f0-a28c246af1e8" valign="top" align="left">object (<tt>start</tt>, <tt>end</tt> positions)</td>
+<td id="_098d43ce-5529-61f3-5713-c4b0b2e2044e" valign="top" align="left">optional</td>
+<td id="_63add87f-2db3-641d-75e9-7df113f8fda7" valign="top" align="left">Half-open range: <tt>start</tt> is inclusive, <tt>end</tt> is exclusive.</td>
+</tr><tr id="_438fc8e8-749a-8409-30e3-ab139ec5ef90"><td id="_70332fbc-1b8c-03cf-2bed-8363fe5715c9" valign="top" align="left"><tt>pointer</tt></td>
+<td id="_007588c9-771e-4104-d23e-8ae151298eff" valign="top" align="left">string</td>
+<td id="_663f8670-0d0f-097d-dbb2-75164dc042e1" valign="top" align="left">optional</td>
+<td id="_0abc7cbc-f8f9-0c14-a851-80f628b881fa" valign="top" align="left">Structural pointer or selector within the artifact, interpreted according to <tt>pointer_scheme</tt>.</td>
+</tr><tr id="_bab6ea4b-dba5-61d1-3ee7-50c9cf00c862"><td id="_5922ece9-dcb9-1e1d-993c-92e3ba708a30" valign="top" align="left"><tt>pointer_scheme</tt></td>
+<td id="_3520c016-af1a-c5eb-eac4-14aff757b129" valign="top" align="left">string</td>
+<td id="_0a1cbdca-004a-536a-d902-679fffba20c1" valign="top" align="left">optional</td>
+<td id="_b80c93b6-c17f-0b55-d02b-b08c823174bb" valign="top" align="left">Names the pointer’s scheme. Recommended: <tt>json-pointer</tt>, <tt>jsonpath</tt>, <tt>xpath</tt>, <tt>css-selector</tt>, <tt>element-id</tt>, <tt>symbol</tt>, <tt>uri-fragment</tt>; open for profile schemes.</td>
+</tr><tr id="_b1b59013-544f-d460-230b-b797cd13fcc4"><td id="_7d86ee56-297a-2f0d-96c4-ce18536fc3db" valign="top" align="left"><tt>symbol</tt></td>
+<td id="_c7c8223e-4137-134f-7215-7666381386e0" valign="top" align="left">string</td>
+<td id="_26d61871-460d-92a8-36a5-365cbc593a7d" valign="top" align="left">optional</td>
+<td id="_bb8cd07b-9c2a-d5de-031d-e4a2a8e19a7a" valign="top" align="left">Symbolic name the message applies to: a function, rule, type or concept.</td>
+</tr><tr id="_00b531fb-1ba4-670d-b4ba-d23879b8ab3b"><td id="_21cde6ab-5134-d57a-e0b7-574f50f2fb19" valign="top" align="left"><tt>context</tt></td>
+<td id="_e9c8b314-80b3-06df-2e34-2d27d5d3a8bd" valign="top" align="left">string</td>
+<td id="_2c0a469c-7c49-6d70-45c0-f3f2178fac6b" valign="top" align="left">optional</td>
+<td id="_72fde0ee-db30-e2ac-f267-463499120a49" valign="top" align="left">Text snippet around the location.</td>
+</tr></tbody>
+</table>
+
+<p id="_0bdcad67-5bb4-d56c-b592-aad65fba0036">A position is <tt>{offset?, line?, column?}</tt> with at least one coordinate:</p>
+
+<table id="_0128e3e8-f35a-9d87-817f-05fd21aea545"><colgroup><col width="28.5714%"/><col width="14.2857%"/><col width="57.1429%"/></colgroup><thead><tr id="_f309de03-85d8-2d89-c86e-4abc070d74a8"><th id="_207269a0-13ad-21f3-d568-a7ff825ad76e" valign="top" align="left">Coordinate</th>
+<th id="_ef7f4d91-e5b5-d2f4-f798-5d29042fe9c7" valign="top" align="left">Type</th>
+<th id="_58777e77-d7ec-afbb-2450-3b048e435dda" valign="top" align="left">Meaning</th>
+</tr></thead>
+<tbody><tr id="_9642dd1f-2252-5084-9f53-fa72714d1887"><td id="_40ba049e-3f7a-246c-88cd-9a9699ab7dec" valign="top" align="left"><tt>offset</tt></td>
+<td id="_72b4ac4a-2c29-bb62-813f-ce6e25bc595c" valign="top" align="left">integer &gt;= 0</td>
+<td id="_20ba6fc2-15b4-5e19-70bd-703a1a6e1677" valign="top" align="left">0-based offset from the start of the artifact’s text, in Unicode scalar values (not UTF-16 code units, not UTF-8 bytes).</td>
+</tr><tr id="_ff8921b9-aa1b-daef-82ba-f3cd679799c9"><td id="_51892608-e934-3b37-824c-5c96cc3d5e96" valign="top" align="left"><tt>line</tt></td>
+<td id="_8a63f936-913b-4856-4838-84bc6ff1e873" valign="top" align="left">integer &gt;= 1</td>
+<td id="_1a229a9a-7ba2-d836-327c-4af99ea46344" valign="top" align="left">1-based line number; the newline is LF (CRLF and CR are normalised to LF).</td>
+</tr><tr id="_8987de91-ee8a-edca-5ee1-4ffc1305aada"><td id="_195adda3-a0d9-71e1-f3c9-cab8d6ef52ab" valign="top" align="left"><tt>column</tt></td>
+<td id="_2b3b36f0-502e-bd46-81d6-f9ce2ae8e9bf" valign="top" align="left">integer &gt;= 1</td>
+<td id="_b4ac810b-a714-b5ff-52f0-9dc04084fb3c" valign="top" align="left">1-based column number, counted in Unicode scalar values from the start of the line.</td>
+</tr></tbody>
+</table>
+
+<p id="_37803dce-1aaa-d250-f610-8f6abf2e3a36">Profile-declared extension attributes are namespaced (for example <tt>metanorma:element_id</tt>) and unknown fields are preserved (<tt>additionalProperties: true</tt>). The JSON-LD keywords <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> are accepted as first-class fields.</p>
+
+<clause id="_2ec6bca7-2839-83f0-b427-6b96c2ac7b51" obligation="normative">
+<title id="_c8d3563d-7d27-4c49-56cf-186b4f6a6711">Migration from 0.1</title>
+<table id="_2cd1adcb-1e39-4189-9e09-3e58a351edaf"><colgroup><col width="33.3333%"/><col width="66.6667%"/></colgroup><thead><tr id="_0afeadb4-b04f-dd2e-aa41-882691aff3a2"><th id="_387a67d3-5612-d9f2-2164-be0a4be73e05" valign="top" align="left">0.1 Location field</th>
+<th id="_9c62cb6e-549e-6c05-4533-8c3ff618d41a" valign="top" align="left">0.2 equivalent</th>
+</tr></thead>
+<tbody><tr id="_9003b9ab-578f-765d-84dd-2d3a29601938"><td id="_5f80f1c8-f023-4e7c-78b8-5ba07d43a230" valign="top" align="left"><tt>document</tt></td>
+<td id="_c8e1a37c-4ab5-0555-775f-4c7d8633a513" valign="top" align="left"><tt>artifact</tt> as an RFC 3986 URI reference (e.g. <tt><link target="file:///home/user/sources/a.adoc"/></tt>, <tt><link target="file:///C:/work/sources/a.adoc"/></tt>, or the relative reference <tt>sources/a.adoc</tt>).</td>
+</tr><tr id="_3eb761d9-72e4-5f81-c6f6-aca95982196c"><td id="_7c874bac-91f5-a72d-cdbb-7bafd1f8743f" valign="top" align="left"><tt>element_id</tt></td>
+<td id="_48e6e704-651e-28c0-dba9-a69f29de8278" valign="top" align="left"><tt>pointer</tt> with <tt>pointer_scheme: "element-id"</tt>, e.g. <tt>{"pointer": "clause-5", "pointer_scheme": "element-id"}</tt>; a profile may instead declare a namespaced extension such as <tt>metanorma:element_id</tt>.</td>
+</tr><tr id="_993d2fa3-cc38-b5f7-ca16-ce99c9f661fe"><td id="_2fd8d2d0-e847-a124-71c9-001df36ff0d0" valign="top" align="left"><tt>line</tt>, <tt>column</tt></td>
+<td id="_2ce0ce38-ee1e-53fc-abba-4107f070c64f" valign="top" align="left"><tt>range: {"start": {"line": 42, "column": 3}, "end": {"line": 42, "column": 3}}</tt> (use the same position for a point).</td>
+</tr><tr id="_9cd87ddb-c4c6-4f69-83fe-9ab87bb1bea1"><td id="_ef8a1135-a7fa-9568-af51-1d5bc919a2ec" valign="top" align="left"><tt>span</tt></td>
+<td id="_80414fc7-c255-3998-40aa-f7e7f1efbce2" valign="top" align="left"><tt>range: {"start": {"offset": 1200}, "end": {"offset": 1240}}</tt> (half-open, Unicode scalar values).</td>
 </tr></tbody>
 </table>
 </clause>
+</clause>
 
-<clause id="_26798eff-7513-a4a5-ff4b-0ce2789bdce2" obligation="normative">
+<clause id="_31fb1b66-6f71-5ff1-21a8-a4a41efbcc5c" obligation="normative">
 <title id="_5d64996e-cb51-d76e-c979-56020c4eb0a8">Channel</title>
 <p id="_e6873beb-5d57-9179-3063-6a8b71101120">A declared logging or telemetry channel.</p>
 
-<table id="_a88c594b-c47d-edb9-753c-50c0aadbb557"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_9f68a5c1-c6f0-3b76-9fc0-b230aa947e99"><th id="_fc82b022-2120-3e50-a199-eb72ec9067e9" valign="top" align="left">Field</th>
+<table id="_b48ff21a-010e-5917-1231-00e4c2474e45"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_9f68a5c1-c6f0-3b76-9fc0-b230aa947e99"><th id="_fc82b022-2120-3e50-a199-eb72ec9067e9" valign="top" align="left">Field</th>
 <th id="_8e033d04-0b04-3ddb-7318-256f7f5e2633" valign="top" align="left">Type</th>
 <th id="_f04d1dc9-6a82-2f6e-702e-fdf3941fd00f" valign="top" align="left">Requirement</th>
 <th id="_fb54991d-c21f-865d-75d5-504660c02b5a" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_b9781313-6c7f-2d9a-6f8b-8abca386d802"><td id="_7cd18ea2-c4f4-7378-f675-bd23100c79b7" valign="top" align="left"><tt>schema_version</tt></td>
+<tbody><tr id="_19e2107d-4dbc-b9f5-c65f-b8e33e0d390c"><td id="_7cd18ea2-c4f4-7378-f675-bd23100c79b7" valign="top" align="left"><tt>schema_version</tt></td>
 <td id="_db5038dd-fc9c-a120-40f3-c8619bd089c0" valign="top" align="left">string (SemVer)</td>
-<td id="_27c0d8d4-091e-045c-2071-45cd38ea1e73" valign="top" align="left">optional, default <tt>0.1.0</tt></td>
+<td id="_279adff1-0247-4da6-4275-239361bfe407" valign="top" align="left">optional, default <tt>0.2.0</tt></td>
 <td id="_0fa3fb7f-019c-6791-1a80-4fa2d18606c7" valign="top" align="left">Precono schema version.</td>
 </tr><tr id="_70cbc643-d964-9ebb-c5ca-7ee8d748d3a2"><td id="_1956bc55-b0b9-6f03-a7e6-e0220a613c0f" valign="top" align="left"><tt>name</tt></td>
 <td id="_0518615d-6de0-9158-9ec9-1ba527536b28" valign="top" align="left">string, dot-namespaced, e.g. <tt>globex.compile</tt></td>
@@ -294,20 +353,32 @@
 <td id="_d655e012-d0e2-977e-b5cd-f3be9da2fd8c" valign="top" align="left">string</td>
 <td id="_a014f700-b1c4-b79c-50ab-927e20ea7ac8" valign="top" align="left">optional</td>
 <td id="_4b50f443-afc6-7b59-7e89-855fe7818c4f" valign="top" align="left">Human-readable description.</td>
+</tr><tr id="_1dffc5d0-b06a-69fe-71f6-5365376d6ecd"><td id="_1902a5c5-ed5f-4f2e-2ad0-b7f8827490c7" valign="top" align="left"><tt>@context</tt></td>
+<td id="_786bbebe-7e51-61d1-d0b5-0407ae4a888f" valign="top" align="left">string, object or array</td>
+<td id="_cbd0d6aa-6d17-4295-e672-c4262b9de2a5" valign="top" align="left">optional</td>
+<td id="_27a17739-24e0-798f-c2e9-775763eb1ee6" valign="top" align="left">JSON-LD context (see <xref target="jsonld"/>).</td>
+</tr><tr id="_7ae28cd9-4b89-adca-4861-a45650d45238"><td id="_40cb36ee-c1b0-9c6c-10f6-27be4e099871" valign="top" align="left"><tt>@type</tt></td>
+<td id="_b1750da8-7594-8331-4be3-cf6093839c76" valign="top" align="left">string or array</td>
+<td id="_8ddecf00-05df-5b66-e732-55ca4ee82d78" valign="top" align="left">optional</td>
+<td id="_cef99479-8d7b-5e42-ff4e-1f9f82e5333d" valign="top" align="left">JSON-LD type, e.g. <tt>precono:Channel</tt>.</td>
+</tr><tr id="_63942623-dc27-2d61-004a-5a19bead89b7"><td id="_db49f718-2156-3c8b-225e-22f4ade16886" valign="top" align="left"><tt>@id</tt></td>
+<td id="_1e58e08a-3c8a-506e-55d9-134eea99eb56" valign="top" align="left">string</td>
+<td id="_6fd0fda0-ab9a-b7c1-f28c-fd193f085551" valign="top" align="left">optional</td>
+<td id="_a14ed00d-f5cc-afa2-9e0f-d0a0ca59d9af" valign="top" align="left">JSON-LD node identifier (an IRI).</td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_17949e4c-bfbd-e65b-9680-2320730612a7" obligation="normative">
+<clause id="_c3c28c67-5791-e099-edd2-3dc622637605" obligation="normative">
 <title id="_0563514f-6d96-8132-4646-7466a42a27d8">LogEvent</title>
-<table id="_6278ea38-430d-4a21-bdaf-97f420acf4c9"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_b2486590-0b39-b50b-bea0-0f7e54a36ec1"><th id="_c1031724-b81b-236e-c17c-8b8c625cb666" valign="top" align="left">Field</th>
+<table id="_d4527dd8-a1e6-9589-9572-4933a3dd0cea"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_b2486590-0b39-b50b-bea0-0f7e54a36ec1"><th id="_c1031724-b81b-236e-c17c-8b8c625cb666" valign="top" align="left">Field</th>
 <th id="_57f0e68a-b06d-60e7-ace6-8a5f51897b07" valign="top" align="left">Type</th>
 <th id="_a7d2aeb4-a137-7da0-2b85-8a610c80182e" valign="top" align="left">Requirement</th>
 <th id="_245eca63-9d65-a7f0-ca72-fd0c0c518192" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_8c8c8855-2f4e-95dd-dcd8-f7d92c57730e"><td id="_0824de3a-1db9-0d2e-7341-cbc0ee47228c" valign="top" align="left"><tt>schema_version</tt></td>
+<tbody><tr id="_53ba3789-2134-942d-03a3-b2bb72154138"><td id="_0824de3a-1db9-0d2e-7341-cbc0ee47228c" valign="top" align="left"><tt>schema_version</tt></td>
 <td id="_8a95f05b-8172-3b4f-c6a8-c776c889b305" valign="top" align="left">string (SemVer)</td>
-<td id="_79677492-1c7f-a22b-4da5-5efb4d036192" valign="top" align="left">optional, default <tt>0.1.0</tt></td>
+<td id="_ce559713-e4fe-041d-d8c0-a1f1d5f227ac" valign="top" align="left">optional, default <tt>0.2.0</tt></td>
 <td id="_bf194079-88b5-5248-0445-e6cfbd2587df" valign="top" align="left">Precono schema version.</td>
 </tr><tr id="_26a28d19-7708-abba-118e-73af0b0d4e2b"><td id="_b0d5a5ba-d30a-9604-c8f7-b0cb5891cb3d" valign="top" align="left"><tt>timestamp</tt></td>
 <td id="_6f7b4622-d358-1c92-eae3-317103d70522" valign="top" align="left">string, RFC 3339 <tt>date-time</tt></td>
@@ -337,20 +408,32 @@
 <td id="_bd42342b-8cdc-e231-e61b-7db70c18200d" valign="top" align="left">object</td>
 <td id="_0b72376b-538b-9e86-1f2b-3b446ea13981" valign="top" align="left">input-side bag</td>
 <td id="_78befb05-b0ce-211e-9083-15298053c56e" valign="top" align="left">Unknown fields preserved verbatim.</td>
+</tr><tr id="_449da804-5de3-bf68-03f1-1852acf048b7"><td id="_b91451a2-fe60-8855-58c3-f7601e789ec7" valign="top" align="left"><tt>@context</tt></td>
+<td id="_46624253-77eb-11c0-f263-5be4a97d2ca2" valign="top" align="left">string, object or array</td>
+<td id="_5ff8d474-0837-db46-0072-befb30e63e10" valign="top" align="left">optional</td>
+<td id="_65ceeebc-72d5-32b3-fca4-f458f3e1ab93" valign="top" align="left">JSON-LD context (see <xref target="jsonld"/>).</td>
+</tr><tr id="_013ec1ad-3722-78f0-9137-7f096671437c"><td id="_952600d5-c59a-a59f-5895-b50ac9fdb575" valign="top" align="left"><tt>@type</tt></td>
+<td id="_c46fa8ac-25b6-4888-9180-255321d3691c" valign="top" align="left">string or array</td>
+<td id="_839c9595-c4a0-e248-755d-0a6149648779" valign="top" align="left">optional</td>
+<td id="_cccc8a42-3b99-fc13-fe12-47c212bfa03c" valign="top" align="left">JSON-LD type, e.g. <tt>precono:LogEvent</tt>.</td>
+</tr><tr id="_707c4932-b7b9-f637-e9cb-65f1934e1ce8"><td id="_7f279e38-b1bf-474c-07a0-8ec300523b71" valign="top" align="left"><tt>@id</tt></td>
+<td id="_6ec73b0f-97f5-1242-b155-001491edd5f5" valign="top" align="left">string</td>
+<td id="_b59474ba-ecdc-c4bc-d156-555e29cd713d" valign="top" align="left">optional</td>
+<td id="_ca8c7626-e3df-715f-8ba3-51cbd0262fdd" valign="top" align="left">JSON-LD node identifier (an IRI).</td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_ab91c890-7675-0edb-074b-9f3adba8fcba" obligation="normative">
+<clause id="_b7047f92-acf8-7c1a-dcac-a15ad4f7ada6" obligation="normative">
 <title id="_fa183b54-5acf-3428-a148-aac8099468f4">Diagnostics</title>
-<table id="_a5ec8a3b-0ece-f129-04c8-8c8bb1e6b0dd"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_ba0e1fb6-2fa5-4731-9326-68a00bbd4e4e"><th id="_9e4cef4e-b8c6-27ab-43b0-3e98c82d493b" valign="top" align="left">Field</th>
+<table id="_0a74861b-d63b-a980-02fb-e07a57ce137b"><colgroup><col width="25%"/><col width="12.5%"/><col width="12.5%"/><col width="50%"/></colgroup><thead><tr id="_ba0e1fb6-2fa5-4731-9326-68a00bbd4e4e"><th id="_9e4cef4e-b8c6-27ab-43b0-3e98c82d493b" valign="top" align="left">Field</th>
 <th id="_9363a779-c6aa-b8ce-b0fe-f664896c9723" valign="top" align="left">Type</th>
 <th id="_dbbbae55-e0ea-2f8b-377f-0ec55c02e2d0" valign="top" align="left">Requirement</th>
 <th id="_156df3b3-ca9d-03b2-7e6f-d7c2f5b02b7f" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_fa9aa3ae-edb0-d1f3-83a4-b65b61249e6e"><td id="_4c37536d-03f0-c3f6-35c1-718feb8a188c" valign="top" align="left"><tt>schema_version</tt></td>
+<tbody><tr id="_05766330-2553-5bb8-89ff-90caa8ce97b1"><td id="_4c37536d-03f0-c3f6-35c1-718feb8a188c" valign="top" align="left"><tt>schema_version</tt></td>
 <td id="_da81ee00-82f6-6e8e-600c-0fd32ee345e9" valign="top" align="left">string (SemVer)</td>
-<td id="_5f9c3078-72e5-18b9-62b7-145becc4b12f" valign="top" align="left">optional, default <tt>0.1.0</tt></td>
+<td id="_997adec9-f7d4-f2c2-07e3-bffe75af6054" valign="top" align="left">optional, default <tt>0.2.0</tt></td>
 <td id="_4399d113-f7b7-2b48-8d40-41fcfa515b47" valign="top" align="left">Precono schema version.</td>
 </tr><tr id="_695b122f-e5c8-575a-aeb4-6dafab074fe6"><td id="_82e5c081-561e-3e42-7205-bffd44ba746c" valign="top" align="left"><tt>diagnostics</tt></td>
 <td id="_7cbaa746-70c4-8386-483e-a9a955bc30e1" valign="top" align="left">array of <tt>Diagnostic</tt></td>
@@ -360,15 +443,27 @@
 <td id="_ca5ebd1b-542c-319f-e8ef-c0f428c0beb7" valign="top" align="left">object</td>
 <td id="_ddb51ea1-f93e-e0cf-972d-15324bb137c6" valign="top" align="left">input-side bag</td>
 <td id="_336a211c-ad08-5147-ee47-b58c3c300751" valign="top" align="left">Unknown fields preserved verbatim.</td>
+</tr><tr id="_24ad8854-f6bf-7230-b559-da7d6ba9e786"><td id="_0879c1ff-dfa0-4298-cbe3-d8aa38ba479f" valign="top" align="left"><tt>@context</tt></td>
+<td id="_04b5afea-a6c6-1389-09aa-c886a3ff3112" valign="top" align="left">string, object or array</td>
+<td id="_bebf6883-da87-2a20-8964-be5377af5c83" valign="top" align="left">optional</td>
+<td id="_16d47e9f-b9c1-16d8-e4ef-adb0c7d27c4e" valign="top" align="left">JSON-LD context (see <xref target="jsonld"/>).</td>
+</tr><tr id="_220b7eca-1ad4-af79-6622-defefd510eee"><td id="_f41ce31d-bf4f-5b9b-e9d5-a7d60a8827a8" valign="top" align="left"><tt>@type</tt></td>
+<td id="_332b50d9-a11d-8eee-e76a-8dea98d0268e" valign="top" align="left">string or array</td>
+<td id="_260d8a74-c211-33c9-dac1-ebbc9d677003" valign="top" align="left">optional</td>
+<td id="_8c21edf3-8ce3-e725-4c25-80d89e97ecd9" valign="top" align="left">JSON-LD type, e.g. <tt>precono:Diagnostics</tt>.</td>
+</tr><tr id="_a02d2718-3186-177d-c095-0997e0e6ff31"><td id="_7122cee6-41a9-b924-b5a8-98939bbfe18b" valign="top" align="left"><tt>@id</tt></td>
+<td id="_f96d2cbb-8fff-4e12-bec3-663cf6e84935" valign="top" align="left">string</td>
+<td id="_d45f9ee1-3594-dba8-84dd-38d0b37cff6b" valign="top" align="left">optional</td>
+<td id="_4c97c5b3-e530-0339-047f-49361c0fcc31" valign="top" align="left">JSON-LD node identifier (an IRI).</td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_ee3c6185-159d-8148-fe8e-acf1f98ee271" obligation="normative">
+<clause id="_39b13199-4d6f-b3b9-8925-3ce4429303d6" obligation="normative">
 <title id="_a108aa94-dc96-5479-ffdb-e0d83010dce2">Parse and serialize semantics</title>
 <p id="_eacb4ec5-ea0b-60b9-e94c-9d5996cd4421">The following rules are enforced identically by every runtime and tested by the conformance testsuite:</p>
 
-<ul id="_35dd3fec-33d4-33a3-5605-7aa099e47fb2"><li><p id="_39cb455a-a13a-f8c7-0cbb-5c513d5c4e13"><strong>Defaults.</strong> <tt>schema_version</tt> is optional on input; parsing materialises <tt>0.1.0</tt> when absent and serialization always writes it.</p>
+<ul id="_b96f3ade-813a-6599-90e3-93fdee4a3620"><li><p id="_44598ee5-3ba2-2eed-5ddb-eba60867ae48"><strong>Defaults.</strong> <tt>schema_version</tt> is optional on input; parsing materialises <tt>0.2.0</tt> when absent and serialization always writes it.</p>
 </li>
 <li><p id="_279c7be3-fbba-fab3-f130-6f165c25c3b5"><strong>Optional attributes.</strong> Absent optional attributes stay absent; present empty arrays (for example  <tt>notes: []</tt>) stay present. Optionals are never serialized as  <tt>null</tt>.</p>
 </li>
@@ -376,10 +471,12 @@
 </li>
 <li><p id="_5e051875-4106-19c9-dba1-85d6a6620b0e"><strong>Recursion.</strong> <tt>Diagnostics</tt> parsing applies the same defaults and <tt>unmapped</tt> rules to each  <tt>Diagnostic</tt> item.</p>
 </li>
+<li><p id="_2fb626de-a23b-52b3-8d3e-7a9ab4aad204"><strong>JSON-LD keywords.</strong> <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> are first-class attributes (<tt>jsonld_context</tt>, <tt>jsonld_type</tt>, <tt>jsonld_id</tt> in the models); they never land in  <tt>unmapped</tt> and are written back unchanged on serialization.</p>
+</li>
 </ul>
 </clause>
 
-<clause id="_71dc0d81-ab1c-8582-5b34-d27e79dcf7eb" obligation="normative">
+<clause id="_9568ded2-02d0-3bf2-6676-9cc6e69b992b" obligation="normative">
 <title id="_1fd45c8c-6a11-219e-0e87-0439c0c41d30">Unknown fields and unmapped</title>
 <p id="_ffdb79b9-22b6-e69f-c473-446d97b7a005"><tt>unmapped</tt> preserves fields a newer emitter sent that the current schema does not know:</p>
 
@@ -391,6 +488,8 @@
 </li>
 </ol>
 
+<p id="_20e9f534-f8ba-a200-c70b-4306fd3561d0">A <tt>Location</tt> carries its own <tt>unmapped</tt> map the same way, so namespaced extension attributes (for example  <tt>metanorma:element_id</tt>) survive parse and serialize; unknown fields of nested locations are preserved.</p>
+
 <sourcecode id="_9ece1f27-b9bc-c13e-6c37-8a5a85ae82dc" lang="json"><body>{
   "code": "ACME_PARSE_ERROR",
   "severity": "error",
@@ -401,7 +500,7 @@
 }</body></sourcecode>
 
 
-<p id="_eef7818f-ee40-eb5f-9787-eb1003c2bea6">Parsing this yields <tt>unmapped</tt> containing <tt>future_field</tt> and <tt>future_flag</tt>; serializing writes both fields back at the top level.</p>
+<p id="_0fa9d730-d39f-4247-f253-b3755f93892f">Parsing this yields <tt>unmapped</tt> containing <tt>future_field</tt> and <tt>future_flag</tt>; serializing writes both fields back at the top level.</p>
 </clause>
 
 <clause id="_05783a5d-5c04-5aad-2c31-7912f9c84cb6" obligation="normative">
@@ -421,30 +520,41 @@
 <p id="_2747ba4c-bf96-03ee-14df-48ae8c0211ff">The validator subset covers <tt>type</tt>, <tt>required</tt>, <tt>properties</tt>, <tt>additionalProperties</tt>, <tt>items</tt>, <tt>enum</tt>, <tt>pattern</tt> (regex search), <tt>minLength</tt>, <tt>minimum</tt>, <tt>minProperties</tt>, <tt>format: date-time</tt> (enforced RFC 3339) and file <tt>$ref</tt>s.</p>
 </clause>
 
-<clause id="_00c2208a-8863-9a02-3e2d-53008bcca689" obligation="normative">
+<clause id="_e12a2ee8-608d-3a0c-5ac4-eb7f13a0fdce" obligation="normative">
 <title id="_eb4ee55d-a999-76b3-007f-7b41f5f236af">Examples</title>
-<clause id="_b765660b-7a3d-13ca-5e79-cb200052fc7c" obligation="normative">
+<clause id="_c3064be3-5aed-2c1c-1a2d-11514c236121" obligation="normative">
 <title id="_24d73fe7-fa7c-96bd-66d5-533fba576cdb">Diagnostic — full</title>
-<sourcecode id="_461df459-df58-3758-d74f-fa6bd70fe822" lang="json"><body>{
-  "schema_version": "0.1.0",
+<sourcecode id="_55a3a8b7-5a11-fa0e-2bfb-a45fb30b8c0b" lang="json"><body>{
+  "schema_version": "0.2.0",
   "code": "VALIDATE_XREF_UNRESOLVED",
   "severity": "warning",
   "message": "Unresolved cross-reference to '#clause-5'.",
   "source": "globex",
   "status": "open",
   "location": {
-    "document": "sources/doc-12345.adoc",
-    "element_id": "clause-5",
-    "line": 42,
-    "column": 3,
-    "span": { "start": 1200, "end": 1240 }
+    "artifact": "file:///home/user/sources/doc-12345.adoc",
+    "range": {
+      "start": { "line": 42, "column": 3 },
+      "end": { "line": 42, "column": 40 }
+    },
+    "pointer": "/sections/clause-5",
+    "pointer_scheme": "json-pointer",
+    "symbol": "validate.xref",
+    "context": "Unresolved cross-reference to '#clause-5'.",
+    "metanorma:element_id": "clause-5"
   },
   "notes": ["Check the anchor name."],
   "related": [
     {
       "code": "DOC_XREF_UNRESOLVED",
       "message": "Same target referenced here.",
-      "location": { "document": "sources/doc-12345.adoc", "line": 17, "column": 1 }
+      "location": {
+        "artifact": "file:///home/user/sources/doc-12345.adoc",
+        "range": {
+          "start": { "line": 17, "column": 1 },
+          "end": { "line": 17, "column": 20 }
+        }
+      }
     }
   ],
   "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
@@ -457,10 +567,10 @@
 
 </clause>
 
-<clause id="_56c46fd7-1ce9-ad86-802d-11089bc56e15" obligation="normative">
+<clause id="_415d2856-d040-6bc6-0ac8-fe09c5b2ff24" obligation="normative">
 <title id="_4d9541a2-1008-b418-73d1-c1cf0b274266">Channel</title>
-<sourcecode id="_3ec62630-6dbf-64af-a783-fe4c9b7fba56" lang="json"><body>{
-  "schema_version": "0.1.0",
+<sourcecode id="_667f4a6b-f007-1ce2-1942-08b39f11c621" lang="json"><body>{
+  "schema_version": "0.2.0",
   "name": "globex.compile",
   "level": "info",
   "source": "globex",
@@ -469,10 +579,10 @@
 
 </clause>
 
-<clause id="_e7fc3766-21f9-a805-e7bb-dc02da77f587" obligation="normative">
+<clause id="_51604618-d517-6bf6-70a1-80adad128f29" obligation="normative">
 <title id="_98824f0a-31f1-623b-d24e-38344377285a">LogEvent</title>
-<sourcecode id="_9f351324-491d-a874-d989-4a21c3b31141" lang="json"><body>{
-  "schema_version": "0.1.0",
+<sourcecode id="_08ce4d71-2ea8-14b8-c8a2-448e955859fa" lang="json"><body>{
+  "schema_version": "0.2.0",
   "timestamp": "2026-12-29T02:00:00Z",
   "channel": "globex.compile",
   "level": "info",
@@ -483,13 +593,13 @@
 
 </clause>
 
-<clause id="_1564a932-827e-56a5-e06a-1c21eb8bf796" obligation="normative">
+<clause id="_9792af35-ad29-d1ec-527a-4042b4bfd5f9" obligation="normative">
 <title id="_bf4c3cda-ec20-3a56-8aa2-1d0b7217b70a">Diagnostics collection</title>
-<sourcecode id="_aecb3824-1093-cad0-3985-526504191e9b" lang="json"><body>{
-  "schema_version": "0.1.0",
+<sourcecode id="_e464f398-6376-86c2-2d8b-43e8febabf21" lang="json"><body>{
+  "schema_version": "0.2.0",
   "diagnostics": [
     {
-      "schema_version": "0.1.0",
+      "schema_version": "0.2.0",
       "code": "ACME_PARSE_ERROR",
       "severity": "error",
       "message": "Unexpected token at line 1",
@@ -502,54 +612,106 @@
 </clause>
 </clause>
 
-<clause id="_6fd61bbd-63af-2d5b-6f4a-3c438fccc242" obligation="normative">
-<title id="_0691bb9b-dd66-af5c-edec-d4cd55c122dd">Vocabulary</title>
-<clause id="_64e55929-e6a8-8e95-126d-d71cdc44f327" obligation="normative">
-<title id="_051b1d6a-a3c0-4aea-64eb-902fd9c14804">Enums</title>
-<table id="_ae5b31a3-b349-b23a-2f21-6d7ae37848b5"><colgroup><col width="20%"/><col width="40%"/><col width="40%"/></colgroup><thead><tr id="_5cb90323-da1a-f7a4-2323-5f967e22b7e9"><th id="_84d7eeeb-4096-2074-3767-435aaba42cf0" valign="top" align="left">Enum</th>
-<th id="_c230eb53-3c5f-fa4c-378a-b2e6c16e1d04" valign="top" align="left">Values</th>
-<th id="_6bdc92a2-12c4-3f32-cd12-dec837f785ca" valign="top" align="left">Used by</th>
-</tr></thead>
-<tbody><tr id="_abcd1b2a-56b1-7745-07b3-a02b4a7eec6d"><td id="_01532c04-2afe-9c9f-379a-104606f5e2c8" valign="top" align="left"><tt>severity</tt></td>
-<td id="_b7fc372e-fa46-2769-23bf-219cd5d367f0" valign="top" align="left"><tt>error</tt>, <tt>warning</tt>, <tt>info</tt>, <tt>hint</tt></td>
-<td id="_93166a23-e809-c6dd-917b-641d8067771a" valign="top" align="left"><tt>Diagnostic.severity</tt>, dictionary <tt>default_severity</tt></td>
-</tr><tr id="_cad34b2c-094f-731e-8bb6-0c071252140e"><td id="_9b772cd5-01e7-c525-1f25-6fa3a0d6a459" valign="top" align="left"><tt>level</tt></td>
-<td id="_80569177-2603-d635-ebe5-f9c106f7d7b4" valign="top" align="left"><tt>trace</tt>, <tt>debug</tt>, <tt>info</tt>, <tt>warn</tt>, <tt>error</tt>, <tt>fatal</tt></td>
-<td id="_48d7cf94-a35e-db11-0072-f65bc0317c94" valign="top" align="left"><tt>Channel.level</tt>, <tt>LogEvent.level</tt></td>
-</tr><tr id="_322c9808-acad-fe68-0150-5e0a68dad62d"><td id="_39cccd1c-3d7a-ab17-d6e1-c82d6c17794a" valign="top" align="left"><tt>status</tt></td>
-<td id="_4513ffea-cc9f-7ecc-ef46-e2d788c17408" valign="top" align="left"><tt>open</tt>, <tt>resolved</tt>, <tt>suppressed</tt></td>
-<td id="_d42d80d2-8df2-a443-6812-43d5f30e002e" valign="top" align="left"><tt>Diagnostic.status</tt></td>
-</tr></tbody>
-</table>
+<clause id="_90a4f378-5063-9f60-bb33-0cf8a5d96e0a" anchor="jsonld" obligation="normative">
+<title id="_f1d16a49-552d-6106-317d-57ee9ac79723">JSON-LD vocabulary</title>
+<p id="_fb37f9fe-1afb-355e-eb4b-a71bc012f181">The core vocabulary uses <tt>@vocab</tt> = <tt><link target="https://precono.org/ns/0.2#"/></tt>.</p>
 
-<p id="_5a99f391-54c2-a86c-9832-6820097f6824">Runtimes expose the vocabularies as constants (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt> in Ruby; <tt>Severity::ALL</tt>, <tt>Level::ALL</tt>, <tt>Status::ALL</tt> in Rust; <tt>SEVERITIES</tt>, <tt>LEVELS</tt>, <tt>STATUSES</tt> in Python and TypeScript). The conformance testsuite asserts that the runtime vocabularies equal  <tt>enums.json</tt> and that every rejected test value fails validation with keyword  <tt>enum</tt>.</p>
+<ul id="_e0764164-bb7b-d503-251c-d99cbaf6e739"><li><p id="_0c9b7b6b-e199-f871-7340-e3734e4a2157"><strong>Context</strong>: <tt>vocabulary/context.jsonld</tt> defines the <tt>precono</tt> prefix and coerces  <tt>severity</tt>, <tt>level</tt> and <tt>status</tt> with <tt>@type: @vocab</tt>, so enum values expand to IRIs (<tt>"severity": "error"</tt> → <tt><link target="https://precono.org/ns/0.2#error"/></tt>).</p>
+</li>
+<li><p id="_5f0b609b-f140-7af3-3568-a1d1a3c392f7"><strong>Ontology</strong>: <tt>vocabulary/ontology.jsonld</tt> (and <tt>vocabulary/ontology.ttl</tt>) declares the classes  <tt>Diagnostic</tt>, <tt>Location</tt>, <tt>Channel</tt>, <tt>LogEvent</tt> and <tt>Diagnostics</tt> (plus <tt>Range</tt>, <tt>Position</tt>, <tt>RelatedDiagnostic</tt> and the enum classes  <tt>Severity</tt>, <tt>Level</tt>, <tt>Status</tt>), their properties and the enum individuals.</p>
+</li>
+<li><p id="_f22e823c-26c1-6cae-42ef-9fc5d4f62c38"><strong>Keywords</strong>: a message may carry top-level <tt>@context</tt>, <tt>@type</tt> (for example <tt>"@type": "precono:Diagnostic"</tt>) and <tt>@id</tt>. The schemas accept the keywords with the right JSON types, and runtimes keep them as first-class fields, never as  <tt>unmapped</tt>.</p>
+</li>
+<li><p id="_805afef6-fed8-e813-723f-f7f2a7ede32f"><strong>Profiles</strong>: a profile fragment may contribute a <tt>context</tt> map — a JSON-LD local context for its namespaced extension attributes. A message context merges the core context with the contributing profile fragments.</p>
+</li>
+</ul>
 
-<p id="_6c5ad8a3-2103-2981-65b9-b24f4d1fa82c"><tt>level</tt> is ordered from most to least verbose: <tt>trace &lt; debug &lt; info &lt; warn &lt; error &lt; fatal</tt>. <tt>warn</tt> is deliberately spelled  <tt>warn</tt> (not <tt>warning</tt>): it is the logging level vocabulary. Diagnostics use the separate  <tt>severity</tt> vocabulary, whose second value is <tt>warning</tt>.</p>
+<sourcecode id="_a5112324-e190-37d2-0337-2cf2cfc1ded7" lang="json"><body>{
+  "@context": [
+    "https://precono.org/ns/0.2/context.jsonld",
+    { "example.run_id": "https://precono.org/ns/example#run_id" }
+  ],
+  "@type": "precono:Diagnostic",
+  "code": "EXAMPLE_NOTICE",
+  "severity": "info",
+  "message": "Workflow step completed.",
+  "source": "example",
+  "metadata": { "example.run_id": "run-42" }
+}</body></sourcecode>
+
 </clause>
 
-<clause id="_8abe403c-76a7-9efc-4130-59b765b7fe1b" obligation="normative">
-<title id="_26a9c680-d18c-ec67-20cb-0961721413d0">Diagnostic-code dictionary</title>
-<p id="_ae284b66-cb84-3cce-f93f-ac924e025bce">Every diagnostic code is namespaced by the library that owns it. The schema ships a neutral example world:</p>
+<clause id="_c853f01f-d3d7-8530-68e1-698e1abcdf44" obligation="normative">
+<title id="_ddda9abc-04a0-65ed-62bd-12eded09c942">Cross-platform and runtime independence</title>
+<p id="_75dfc757-3f6a-9e0e-0d3b-66262b39a0fd">These rules are normative for every runtime:</p>
 
-<table id="_a3032e0b-5e71-8523-3faf-430135affbc2"><colgroup><col width="28.5714%"/><col width="28.5714%"/><col width="42.8572%"/></colgroup><thead><tr id="_89125e5e-5329-e56f-1507-684fa1688331"><th id="_9a4ef66b-7b64-5d1c-8c46-4040ae2b3ee6" valign="top" align="left">Namespace prefix</th>
-<th id="_364d1c30-5e03-76aa-8762-90d5728d2045" valign="top" align="left">Source</th>
-<th id="_1a7efd46-bfc9-bfcb-4240-54e8f01cd3ea" valign="top" align="left">Sample usage</th>
+<ul id="_d1b8d18c-072e-aa61-d85b-a6f319122de3"><li><p id="_2200dd9b-e72c-e8f7-22c1-1a3bd39a153e"><strong>One schema, plain JSON Schema.</strong> The schemas use JSON Schema draft 2020-12 only. Every runtime validates from the same schema files against the same shared conformance vectors, in a CI matrix over Linux, macOS and Windows.</p>
+</li>
+<li><p id="_c3cc2422-4356-f0ba-d18e-458606b5bc56"><strong>Unicode scalar values.</strong> Offsets, lines and columns are counted in Unicode scalar values — not UTF-16 code units and not UTF-8 bytes. The newline is LF; CRLF and CR are normalised to LF before counting.</p>
+</li>
+<li><p id="_790cdf8b-45dd-e1e2-1a7c-414018cd3a1c"><strong>URI references.</strong> <tt>Location.artifact</tt> is an RFC 3986 URI reference.</p>
+</li>
+<li><p id="_31c4132c-402f-2336-fe25-dc0f21500c37"><strong>Timestamps.</strong> <tt>timestamp</tt> is an RFC 3339 date-time with an offset.</p>
+</li>
+<li><p id="_fefd7b68-81d7-bc3b-95d9-edc881ea157c"><strong>Integers.</strong> Declared integers are JSON integers.</p>
+</li>
+<li><p id="_4aabdee8-a847-8dd8-3521-a90b7f40c7cc"><strong>Canonical JSON.</strong> Canonical JSON for hashing and signing is RFC 8785 (JCS): deterministic serialisation with object keys sorted by UTF-16 code units, ECMAScript number formatting, and minimal JSON string escaping. Every runtime exposes a canonical-JSON entry point (<tt>Precono.canonical_json</tt> in Ruby,  <tt>precono::canonical_json</tt> in Rust, <tt>precono.canonical_json</tt> in Python,  <tt>canonicalJson</tt> in TypeScript) and the <tt>canonical</tt> conformance vectors pin its output byte for byte.</p>
+</li>
+<li><p id="_f1516c1a-7357-d53b-83da-e515d85f583a"><strong>Deterministic serialisation.</strong> The same input serialises to the same output in every runtime; parsing and serializing are idempotent.</p>
+</li>
+<li><p id="_5adf23bc-d534-4a67-3e08-f2f56ef814cb"><strong>Forward compatibility.</strong> Unknown fields are preserved in <tt>unmapped</tt> and written back at the top level.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_5b633a47-b41c-075d-f5cc-74ccee6ec288" obligation="normative">
+<title id="_51e2c6e0-30e9-1dd1-02fd-e2ed40f5e39b">Vocabulary</title>
+<clause id="_6e543a16-4dc1-62dc-e4af-dfed01eb0e9e" obligation="normative">
+<title id="_fd5a48c1-54ac-8746-503a-854690e9782f">Enums</title>
+<table id="_86bb5dc1-9c5d-42ad-3497-298740edc28d"><colgroup><col width="20%"/><col width="40%"/><col width="40%"/></colgroup><thead><tr id="_6f047ffa-9cdd-73d2-596d-31bcc4d2b229"><th id="_3dea50e6-d0ec-481a-7f88-38554c25fe0a" valign="top" align="left">Enum</th>
+<th id="_678e8005-f8b0-e3f9-262f-78911a4a867b" valign="top" align="left">Values</th>
+<th id="_671273eb-db60-be3b-b562-ba1d9e3f7489" valign="top" align="left">Used by</th>
 </tr></thead>
-<tbody><tr id="_eb4e4efe-d67a-d55b-895f-7fc54f3ed516"><td id="_e8dd160e-93cf-6492-289a-fb138b844359" valign="top" align="left"><tt>ACME_</tt></td>
-<td id="_2c77bcf8-6aca-4b0d-4f2a-9b80d48227ca" valign="top" align="left"><tt>acme</tt></td>
-<td id="_8a088ec9-82eb-7e77-45c6-0214607fdac9" valign="top" align="left">Sample record-parsing library (<tt>ACME_PARSE_ERROR</tt>, …​)</td>
-</tr><tr id="_57835441-3a2f-72b8-b18c-38f28eb2d041"><td id="_81135ad4-b5b1-5c2e-6d3a-6f9a02b31a1e" valign="top" align="left"><tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt></td>
-<td id="_0b425e87-a820-3cb4-b3a3-501e2c909a29" valign="top" align="left"><tt>globex</tt></td>
-<td id="_d088707c-43b7-ac89-8ebc-60bbf8bab125" valign="top" align="left">Sample document pipeline (compile, structure validation, templates)</td>
-</tr><tr id="_78930b46-3728-0069-7fa1-d94ccbe5def7"><td id="_77a1cc62-8246-14ea-e993-5449a82702eb" valign="top" align="left"><tt>EXAMPLE_</tt></td>
-<td id="_82b6eb18-3431-d802-a8ab-a68ab0faa477" valign="top" align="left"><tt>example</tt></td>
-<td id="_c2a9045f-8a50-2421-7cf3-8039d66c3df3" valign="top" align="left">Illustrative profile showing every feature</td>
+<tbody><tr id="_8a1c6134-bdfb-3984-b392-0da9502cbea1"><td id="_3507a36b-e604-065c-ab82-96546435d854" valign="top" align="left"><tt>severity</tt></td>
+<td id="_880a10c4-1843-dc03-4b27-9f086b12815a" valign="top" align="left"><tt>error</tt>, <tt>warning</tt>, <tt>info</tt>, <tt>hint</tt></td>
+<td id="_d1f6c2c0-c6a8-e001-f666-9ccd75caa00b" valign="top" align="left"><tt>Diagnostic.severity</tt>, dictionary <tt>default_severity</tt></td>
+</tr><tr id="_77b74eb1-964a-d568-3cb0-ff4573f0ef93"><td id="_728f6abe-dce2-8fb8-661f-514bbe7eba26" valign="top" align="left"><tt>level</tt></td>
+<td id="_eed740cf-608d-eb13-a93d-fb69692bca32" valign="top" align="left"><tt>trace</tt>, <tt>debug</tt>, <tt>info</tt>, <tt>warn</tt>, <tt>error</tt>, <tt>fatal</tt></td>
+<td id="_7e8bfe2f-1406-61ba-73b9-d7cea51a30fd" valign="top" align="left"><tt>Channel.level</tt>, <tt>LogEvent.level</tt></td>
+</tr><tr id="_c1a9d2df-869d-c641-3f44-6d61089e712d"><td id="_6da5fc83-3bde-bb5b-ada6-a03956e9b269" valign="top" align="left"><tt>status</tt></td>
+<td id="_421e5a3f-45f3-4a88-cbb8-a7987cd257b3" valign="top" align="left"><tt>open</tt>, <tt>resolved</tt>, <tt>suppressed</tt></td>
+<td id="_48020838-25d0-12b0-c2e6-9982086eff7e" valign="top" align="left"><tt>Diagnostic.status</tt></td>
 </tr></tbody>
 </table>
 
-<p id="_3c0ee387-e87a-7f98-869d-27fd9a696a97">Each entry has the shape:</p>
+<p id="_a2e5f456-e4ff-761a-5b8f-ca1ed4426ee5">Runtimes expose the vocabularies as constants (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt> in Ruby; <tt>Severity::ALL</tt>, <tt>Level::ALL</tt>, <tt>Status::ALL</tt> in Rust; <tt>SEVERITIES</tt>, <tt>LEVELS</tt>, <tt>STATUSES</tt> in Python and TypeScript). The conformance testsuite asserts that the runtime vocabularies equal  <tt>enums.json</tt> and that every rejected test value fails validation with keyword  <tt>enum</tt>.</p>
 
-<sourcecode id="_17fe43de-c8dc-8091-431c-a6fada544818" lang="json"><body>{
+<p id="_17cbdeba-f2d9-9763-f334-15282ae300e5"><tt>level</tt> is ordered from most to least verbose: <tt>trace &lt; debug &lt; info &lt; warn &lt; error &lt; fatal</tt>. <tt>warn</tt> is deliberately spelled  <tt>warn</tt> (not <tt>warning</tt>): it is the logging level vocabulary. Diagnostics use the separate  <tt>severity</tt> vocabulary, whose second value is <tt>warning</tt>.</p>
+</clause>
+
+<clause id="_ebd67191-4fc6-0bcf-6b5b-10764acb9002" obligation="normative">
+<title id="_4f89410a-a4c2-834a-fe5a-ad710da85fa2">Diagnostic-code dictionary</title>
+<p id="_7b3d15f8-1b90-ed16-70fe-e013fbbbbe5c">Every diagnostic code is namespaced by the library that owns it. The schema ships a neutral example world:</p>
+
+<table id="_4da2a7f4-4ccb-0666-02b1-2adf13510afe"><colgroup><col width="28.5714%"/><col width="28.5714%"/><col width="42.8572%"/></colgroup><thead><tr id="_0c0bc948-2b24-eb32-a9a5-fd1a8f9146af"><th id="_4f990804-2f30-d72a-6e15-4f1bd748eabd" valign="top" align="left">Namespace prefix</th>
+<th id="_2c702741-14d6-b3ca-af91-313c0af4e78c" valign="top" align="left">Source</th>
+<th id="_a8f8ab94-9b63-a7e7-2c6a-a4218241cb0b" valign="top" align="left">Sample usage</th>
+</tr></thead>
+<tbody><tr id="_3f5f3c09-e7d0-cadc-894d-eb075176cb09"><td id="_30037efe-cab8-eca4-f7e8-06a8e7dfc7ac" valign="top" align="left"><tt>ACME_</tt></td>
+<td id="_e846aa72-f421-b40b-7e06-a32b8244c518" valign="top" align="left"><tt>acme</tt></td>
+<td id="_4529e90e-e9b8-7de8-8960-4492ee929a43" valign="top" align="left">Sample record-parsing library (<tt>ACME_PARSE_ERROR</tt>, …​)</td>
+</tr><tr id="_a6b9e114-e855-d8d1-137e-c4f6835a3a1e"><td id="_203f28ac-75fb-b62a-778d-5a869b13c361" valign="top" align="left"><tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt></td>
+<td id="_54573381-06f5-d856-c937-61c3d648c9fb" valign="top" align="left"><tt>globex</tt></td>
+<td id="_3e38f76a-dcfb-0583-bf70-fdf8d83815b8" valign="top" align="left">Sample document pipeline (compile, structure validation, templates)</td>
+</tr><tr id="_d19efc0f-e2b8-4087-74c1-b22ddd9ded50"><td id="_c8382728-ab34-82a5-eeea-5a47316928ec" valign="top" align="left"><tt>EXAMPLE_</tt></td>
+<td id="_92eeb26e-4c00-9433-2875-cb3808d0544e" valign="top" align="left"><tt>example</tt></td>
+<td id="_fd86caa1-4154-58e8-dc45-65395e71a01f" valign="top" align="left">Illustrative profile showing every feature</td>
+</tr></tbody>
+</table>
+
+<p id="_eefa2424-e00f-5fc9-8f7c-08ae7219694c">Each entry has the shape:</p>
+
+<sourcecode id="_ec71a804-26f4-86d2-877e-fcb2bedb02c8" lang="json"><body>{
   "ACME_PARSE_ERROR": {
     "source": "acme",
     "default_severity": "error",
@@ -559,121 +721,124 @@
 }</body></sourcecode>
 
 
-<table id="_b93803f3-ca28-14cb-e135-6def40e512ac"><colgroup><col width="20%"/><col width="20%"/><col width="60%"/></colgroup><thead><tr id="_71fe82ec-3154-5973-eae0-aa95c4e6e277"><th id="_9e575e80-18df-8343-5232-c2acf7d499db" valign="top" align="left">Field</th>
-<th id="_65c74808-bbc3-9ca2-dd6e-b51ee5ff1fd6" valign="top" align="left">Requirement</th>
-<th id="_a096ad0d-ef3b-9fda-cb27-27ab26c37dcf" valign="top" align="left">Description</th>
+<table id="_b137cb3f-dfd9-a7df-6c18-9b6d6c80a830"><colgroup><col width="20%"/><col width="20%"/><col width="60%"/></colgroup><thead><tr id="_51e11570-10b3-11e3-0578-0bbf8b293882"><th id="_8c882dca-6224-b3a7-7880-47f71a4a8edd" valign="top" align="left">Field</th>
+<th id="_252230bc-4853-fa52-7fac-343591b24401" valign="top" align="left">Requirement</th>
+<th id="_0b799cea-464e-4da7-52f2-710b0b594d75" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_3a6247ed-663a-6f1d-1de9-cc7f2acb586c"><td id="_d3796938-46a5-b54e-9317-dd5cd18d89b8" valign="top" align="left"><tt>source</tt></td>
-<td id="_e1070873-4564-076f-f33f-330f9d5a55d3" valign="top" align="left">required</td>
-<td id="_9075eb91-d3b6-aac0-7fbb-3575452fd7f6" valign="top" align="left">Library that owns the code (matches a profile <tt>source</tt>).</td>
-</tr><tr id="_9f996af0-144d-aefe-678e-c7434de2f20a"><td id="_bd4ba78d-3f0c-560d-717d-2d96904428e0" valign="top" align="left"><tt>summary</tt></td>
-<td id="_4e4c2111-8e02-5634-1b9d-42841d325f02" valign="top" align="left">required</td>
-<td id="_62275d9c-59b7-6dda-de23-6831fbf22550" valign="top" align="left">One-line description.</td>
-</tr><tr id="_5162c282-5118-70bc-6a88-27ba382e3c99"><td id="_dbc1398c-4d44-4d05-8e6d-81cf9be3383f" valign="top" align="left"><tt>default_severity</tt></td>
-<td id="_3bc04104-a09f-a218-93be-1df80bb8156f" valign="top" align="left">optional</td>
-<td id="_8e6cbc3e-d92b-c0cd-51bd-d1d7ff012b39" valign="top" align="left">Advisory default severity for the code.</td>
-</tr><tr id="_ae43eee4-3a13-ab98-04b5-6224636f8aaa"><td id="_335b7052-d386-c4f9-131b-39c76c67110c" valign="top" align="left"><tt>doc_url</tt></td>
-<td id="_6b1cba37-b506-c0c4-d2bb-6c5757a4a4c9" valign="top" align="left">optional</td>
-<td id="_d1e6a517-87d1-3a2c-83f6-029382fa2246" valign="top" align="left">Link to the library’s documentation for the code.</td>
+<tbody><tr id="_f885b0b9-6faf-812d-b126-0332b581e78a"><td id="_3f98f7d5-8984-9b67-1386-091e884bde3a" valign="top" align="left"><tt>source</tt></td>
+<td id="_b3e56cb8-95ca-a1ab-8ab6-c91d8611c31c" valign="top" align="left">required</td>
+<td id="_d3495bf6-fdd2-2b8e-7ddc-bab977088c4a" valign="top" align="left">Library that owns the code (matches a profile <tt>source</tt>).</td>
+</tr><tr id="_71ceb583-631a-7eff-0d65-7ed64bb045f6"><td id="_87aa09b4-0582-23f9-22e6-abadb78cbec3" valign="top" align="left"><tt>summary</tt></td>
+<td id="_86cf651e-d370-5c61-0410-2e3f5285ce79" valign="top" align="left">required</td>
+<td id="_7302174f-fd63-2815-8970-17476046f336" valign="top" align="left">One-line description.</td>
+</tr><tr id="_f98e08c1-e136-5de1-4e7a-23c796e761f7"><td id="_fd1f4d80-1df3-c9bc-5521-ae64d3523ab8" valign="top" align="left"><tt>default_severity</tt></td>
+<td id="_305bd4e3-70ce-bc44-ba42-2d05a0a27516" valign="top" align="left">optional</td>
+<td id="_32c3d414-7106-fb51-3dae-8553ec256e41" valign="top" align="left">Advisory default severity for the code.</td>
+</tr><tr id="_a249d247-3176-c19b-5861-855280ef1026"><td id="_02c79398-b9be-27e8-226b-caa96939ec78" valign="top" align="left"><tt>doc_url</tt></td>
+<td id="_e1d0dea7-8c10-7e8f-c2f1-bec9acd2d11b" valign="top" align="left">optional</td>
+<td id="_6fcb71f6-1450-2a54-66e4-38216ced764c" valign="top" align="left">Link to the library’s documentation for the code.</td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_ea6aa75a-b64a-5ed1-b794-c15e78e48490" obligation="normative">
-<title id="_950aca76-ab96-69dc-77d9-92d8f7cdbd87">Ownership</title>
-<ul id="_e95b0b41-ca68-0663-9e2b-e25d73bbd0d4"><li><p id="_4981349d-3087-ebc7-5224-e6140abd6d35">A code’s namespace is the source’s uppercased name plus <tt>_</tt> (<tt>ACME_</tt>), extended by a profile’s  <tt>code_prefixes</tt> (<tt>globex</tt> owns <tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt>).</p>
+<clause id="_8d45944e-e0fc-a067-671a-4cb699cf490e" obligation="normative">
+<title id="_ded268c9-3b75-55aa-a6c8-e3f0b8d5f2ba">Ownership</title>
+<ul id="_4eaf7e2e-a27f-879b-db39-920eb5bb716b"><li><p id="_74bb0ea5-6380-35a9-c53c-0518e17eec22">A code’s namespace is the source’s uppercased name plus <tt>_</tt> (<tt>ACME_</tt>), extended by a profile’s  <tt>code_prefixes</tt> (<tt>globex</tt> owns <tt>GLOBEX_</tt>, <tt>DOC_</tt>, <tt>VALIDATE_</tt>, <tt>TEMPLATE_</tt>).</p>
 </li>
-<li><p id="_2b52353e-81ec-6562-c012-a2ce825a632c">A library must not emit code <tt>OTHER_LIB_X</tt> under its own source; the profile-registry validator rejects it with  <tt>/code [namespace]</tt>.</p>
+<li><p id="_7e2eb983-01db-540c-d673-4b4e0818d012">A library must not emit code <tt>OTHER_LIB_X</tt> under its own source; the profile-registry validator rejects it with  <tt>/code [namespace]</tt>.</p>
 </li>
-<li><p id="_b1c17a45-3468-d4c4-3c9d-003e91ae8d0f">Profiles are views of the dictionary: every code in a profile’s <tt>codes</tt> must match its shared dictionary entry exactly (checked by <tt>ruby scripts/validate_schema.rb</tt> in precono-schema).</p>
+<li><p id="_e1948c83-8cdb-6d33-bad2-3d494f98ad07">Profiles are views of the dictionary: every code in a profile’s <tt>codes</tt> must match its shared dictionary entry exactly (checked by <tt>ruby scripts/validate_schema.rb</tt> in precono-schema).</p>
 </li>
 </ul>
 </clause>
 
-<clause id="_d4dd9cb6-cc98-c61a-081c-32f2ddfd5dee" obligation="normative">
-<title id="_f557b977-bcbc-b148-c7a2-fcc3bc5d9b12">Adding a code</title>
-<ol id="_76560efc-4181-1bb9-2a1d-f148fe5d4018" type="arabic"><li><p id="_223ff504-c4aa-b5e0-530e-1bbf14fad10e">Add the entry to <tt>schema/dictionary.json</tt>.</p>
+<clause id="_09625829-48aa-8c72-f2d3-c3d5c5c7ad84" obligation="normative">
+<title id="_fe76e593-f8a9-6713-1c99-c3f0974af209">Adding a code</title>
+<ol id="_57ed3e41-233d-62f1-eb11-bbcb655ee302" type="arabic"><li><p id="_18c3afab-f830-5535-d708-8be3f4a50dfe">Add the entry to <tt>schema/dictionary.json</tt>.</p>
 </li>
-<li><p id="_b554122e-5ae5-a53d-9a1d-433d8fec7c72">Add the same entry to the owning library’s <tt>profiles/&lt;library&gt;.json</tt> (and the profile path to  <tt>manifest.json</tt> if it is a new profile).</p>
+<li><p id="_d89bc170-c8ad-e0ca-0e39-ebe7491cfdf2">Add the same entry to the owning library’s <tt>profiles/&lt;library&gt;.json</tt> (and the profile path to  <tt>manifest.json</tt> if it is a new profile).</p>
 </li>
-<li><p id="_4db0377d-d9e4-8d4c-d1af-ed951320f270">Run <tt>ruby scripts/validate_schema.rb</tt> in precono-schema.</p>
+<li><p id="_88622235-aeea-716e-8d42-4d8f1569dba3">Run <tt>ruby scripts/validate_schema.rb</tt> in precono-schema.</p>
 </li>
-<li><p id="_8cc7a907-1de7-b824-fcca-5a3f3615d3b9">Add conformance vectors if the code introduces a new behaviour.</p>
+<li><p id="_c270bf72-4a80-70ac-1280-5c352135ab79">Add conformance vectors if the code introduces a new behaviour.</p>
 </li>
-<li><p id="_5eb776b2-4f13-55b1-2fa9-3393cf3bf7b5">Bump the schema’s minor version (additive change).</p>
+<li><p id="_e3066e65-a5d8-8db5-a445-0a616179a776">Bump the schema’s minor version (additive change).</p>
 </li>
 </ol>
 </clause>
 </clause>
 
-<clause id="_5608c0b8-4247-8265-216d-1a103ca9a5bb" obligation="normative">
-<title id="_5f5c863c-a77c-efa4-b8b9-ff7f9ccce8ba">Profiles and registry</title>
-<p id="_d3ac30aa-53c9-9ff4-c82f-380509cc915b">A profile is a library’s contribution to the Precono registry. A deep toolchain has many libraries with different lifecycles; codes, attributes and channel names are owned by different libraries, so no single file owns them all. Profile fragments live in  <tt>precono-schema/profiles/&lt;library&gt;.json</tt> and are validated against  <tt>schema/profile.schema.json</tt>.</p>
+<clause id="_a2d4dc14-0ff5-53e6-0854-90dfb9bbfe5c" obligation="normative">
+<title id="_86501f01-5624-01df-beca-4b89b2786785">Profiles and registry</title>
+<p id="_09010aca-e0ac-1e48-de48-0e221cd1657d">A profile is a library’s contribution to the Precono registry. A deep toolchain has many libraries with different lifecycles; codes, attributes and channel names are owned by different libraries, so no single file owns them all. Profile fragments live in  <tt>precono-schema/profiles/&lt;library&gt;.json</tt> and are validated against  <tt>schema/profile.schema.json</tt>.</p>
 
-<clause id="_c871ea14-fe39-6389-fcc8-01c6e20b8400" obligation="normative">
-<title id="_39728d18-d0e2-d7ba-92c3-a72ac2233910">Profile fields</title>
-<table id="_414830cd-f176-0649-0348-bc0769e2b9be"><colgroup><col width="28.5714%"/><col width="14.2857%"/><col width="57.1429%"/></colgroup><thead><tr id="_73ca4a62-0d7a-50d2-a43f-28eee971f08f"><th id="_c1b4b11d-46cd-e551-bce5-6a2cfc55839d" valign="top" align="left">Field</th>
-<th id="_e276f0c9-0b71-ec85-49b2-2ca0866ede73" valign="top" align="left">Requirement</th>
-<th id="_93b65370-8a88-2821-d015-cfe060856133" valign="top" align="left">Description</th>
+<clause id="_f0b04fc2-a300-a915-c3bf-400751602451" obligation="normative">
+<title id="_18fc1ff3-a8d3-d726-60c4-917146f3d62c">Profile fields</title>
+<table id="_cb20e262-5ddf-8adf-4328-2cb6a25b808e"><colgroup><col width="28.5714%"/><col width="14.2857%"/><col width="57.1429%"/></colgroup><thead><tr id="_5796fa72-d976-0919-4a10-9e412b805065"><th id="_308cd70e-b89a-87f6-96b2-76c7c01de447" valign="top" align="left">Field</th>
+<th id="_61cfd4ef-f007-82d2-fefb-781a180c2d86" valign="top" align="left">Requirement</th>
+<th id="_72ea14d6-0878-cea5-dd01-8387540ebc0e" valign="top" align="left">Description</th>
 </tr></thead>
-<tbody><tr id="_5556d81f-d32b-396d-dfb6-e4695b466042"><td id="_acd7fa78-d8fb-af91-700d-dda94f15583e" valign="top" align="left"><tt>profile</tt></td>
-<td id="_2157ceb2-e1a2-10d7-f00d-7fcf5c3081ef" valign="top" align="left">required</td>
-<td id="_b5f4ae20-b74d-9b3b-451a-878ef6fee25f" valign="top" align="left">Profile name, <tt>^[a-z][a-z0-9_]*$</tt> (same namespace as <tt>source</tt>).</td>
-</tr><tr id="_418a526b-473e-41b5-5b69-bb3607004b78"><td id="_6bad5f8e-6d53-f227-f22d-20040e331196" valign="top" align="left"><tt>source</tt></td>
-<td id="_3ef61c5d-2150-5c83-6ad1-5b8ed0ddff87" valign="top" align="left">required</td>
-<td id="_a7ed9a90-d903-572d-f101-b6a594f189d3" valign="top" align="left">Value used in <tt>Diagnostic.source</tt> and <tt>Channel.source</tt> for this library.</td>
-</tr><tr id="_6a886b40-3dc5-3c7d-8240-170ea05407b3"><td id="_46860484-d7fd-d251-6c1b-db80fe73e5b1" valign="top" align="left"><tt>schema_version</tt></td>
-<td id="_f36b2997-e738-cc2b-cf1e-0a3bed53ca1b" valign="top" align="left">required</td>
-<td id="_9d9332b2-bf95-737e-4fcd-c76c86e69a55" valign="top" align="left">Precono schema SemVer the profile targets.</td>
-</tr><tr id="_39d3c2d8-dc44-9d1d-eb56-c58764deb7d1"><td id="_c197de86-11e7-ce2a-a1ab-78af4cd656dd" valign="top" align="left"><tt>profile_version</tt></td>
-<td id="_742b203b-6263-f5fc-1a1f-de42fc174638" valign="top" align="left">optional, default <tt>0.1.0</tt></td>
-<td id="_41b1c9ff-86df-efff-d76e-49dfb5ac0f48" valign="top" align="left">SemVer of the profile itself.</td>
-</tr><tr id="_cfebc01c-a3d3-d4f2-9515-326227c1f092"><td id="_14bcc083-6ad0-489c-46c3-4b886c36c50d" valign="top" align="left"><tt>description</tt></td>
-<td id="_30c02cec-1151-275c-dbcb-54e66143c016" valign="top" align="left">optional</td>
-<td id="_c990209d-d6ab-e0fd-4a74-4c3733b19db2" valign="top" align="left">Human-readable description.</td>
-</tr><tr id="_57d4487f-051a-5061-1a70-7c7de7970a9e"><td id="_a841b6d4-c984-ee77-130e-5bf4754eb76f" valign="top" align="left"><tt>code_prefixes</tt></td>
-<td id="_35327407-94fa-77ad-65c2-b48146b2c04a" valign="top" align="left">optional</td>
-<td id="_bda8f8d0-3fe2-64fc-16c8-0014e51b9c35" valign="top" align="left">Diagnostic-code prefixes owned by the profile (<tt>^[A-Z][A-Z0-9_]*_$</tt>). Extends the implicit <tt>SOURCE_</tt>.</td>
-</tr><tr id="_b7f35cc0-0404-7877-5589-b2a63b4c3858"><td id="_13eed340-ed9f-f9a1-88f8-7bd9c69625d7" valign="top" align="left"><tt>codes</tt></td>
-<td id="_53258386-b429-9562-977d-ca22b72b12ba" valign="top" align="left">optional</td>
-<td id="_03d77b11-63e4-f2ad-5f1d-b436fd964fe0" valign="top" align="left">Diagnostic-code dictionary entries owned by the profile.</td>
-</tr><tr id="_5e651fa0-7df1-96f6-4901-87db62b9d609"><td id="_968bf85a-5944-1e6a-bd00-694457fcf528" valign="top" align="left"><tt>extensions</tt></td>
-<td id="_2ff19526-e2e9-0b27-d809-011b67c4a4ef" valign="top" align="left">optional</td>
-<td id="_171dc356-edf3-fc61-2032-5bcdddd9d0b1" valign="top" align="left">Extension attributes the profile owns: key to <tt>type</tt>, <tt>description</tt>, <tt>applies_to</tt>.</td>
-</tr><tr id="_e198172d-b277-dad1-bb94-801934c9dc38"><td id="_49eb2fb6-f19f-ebce-9131-0a2ed011caac" valign="top" align="left"><tt>channels</tt></td>
-<td id="_4a69bd25-c636-9b75-88cf-6e1152085d16" valign="top" align="left">optional</td>
-<td id="_fb9b439c-f0ae-fc2d-d746-56e0a7a19197" valign="top" align="left">Channels the profile declares: <tt>name</tt>, <tt>level</tt>, <tt>source</tt>, <tt>description</tt>.</td>
+<tbody><tr id="_30d7c010-9b58-d171-b371-a2c8a891171d"><td id="_0a37801f-3466-9f29-01aa-8dd36a75dcb5" valign="top" align="left"><tt>profile</tt></td>
+<td id="_3271556d-3d9d-786c-b196-b100486c4464" valign="top" align="left">required</td>
+<td id="_9d798a37-9e2f-0a53-1374-25f39e5ec969" valign="top" align="left">Profile name, <tt>^[a-z][a-z0-9_]*$</tt> (same namespace as <tt>source</tt>).</td>
+</tr><tr id="_d8cb372c-9a14-26c0-2def-87881bc3c3c0"><td id="_8fdfdc6b-fcf5-8664-062f-689daf641669" valign="top" align="left"><tt>source</tt></td>
+<td id="_d8a34fd0-9e18-09ce-e1cc-a6abd90cdd81" valign="top" align="left">required</td>
+<td id="_ea3c7932-4184-c3bc-57b5-13bd7094b272" valign="top" align="left">Value used in <tt>Diagnostic.source</tt> and <tt>Channel.source</tt> for this library.</td>
+</tr><tr id="_2c1d9285-0b2c-97fa-8ad9-22880a992929"><td id="_a12c9c6e-1268-b9db-b36b-a41cdadc2aff" valign="top" align="left"><tt>schema_version</tt></td>
+<td id="_7140b4fc-e5c0-e71e-4431-2f748c645bae" valign="top" align="left">required</td>
+<td id="_cdaa1038-4798-36e3-38af-ebd076eda897" valign="top" align="left">Precono schema SemVer the profile targets.</td>
+</tr><tr id="_612bc9dc-5437-a325-a883-95ab3a8f9f4c"><td id="_994d411f-d56a-dbef-5a0c-a4f7e79aa1c5" valign="top" align="left"><tt>profile_version</tt></td>
+<td id="_e1a97b3e-00fe-a2ab-b679-727399092495" valign="top" align="left">optional, default <tt>0.2.0</tt></td>
+<td id="_c046689e-86fe-b9c5-41af-7299904c69db" valign="top" align="left">SemVer of the profile itself.</td>
+</tr><tr id="_36c7fabe-8ef1-c589-33d8-9d917b2310ed"><td id="_04eee367-4395-9b3d-06a9-ab6e10342ff9" valign="top" align="left"><tt>description</tt></td>
+<td id="_010c9001-2d9c-8f6d-e288-a798c337dfc8" valign="top" align="left">optional</td>
+<td id="_5961c820-5cfd-748a-4162-66382d094eae" valign="top" align="left">Human-readable description.</td>
+</tr><tr id="_db986a95-2ac5-22ec-aa5c-f1c30fbada34"><td id="_2fa73250-170b-8091-bd73-c05cee2661d4" valign="top" align="left"><tt>code_prefixes</tt></td>
+<td id="_2ad052da-790e-a3ba-46d1-9904be5c4c64" valign="top" align="left">optional</td>
+<td id="_342c87bb-3c5e-e1c8-8507-a53001e7d46a" valign="top" align="left">Diagnostic-code prefixes owned by the profile (<tt>^[A-Z][A-Z0-9_]*_$</tt>). Extends the implicit <tt>SOURCE_</tt>.</td>
+</tr><tr id="_99fc8311-a349-7490-7835-a323ee766ecf"><td id="_a9e2c28c-4cd2-9b7d-1c4c-70836b5a079d" valign="top" align="left"><tt>codes</tt></td>
+<td id="_b1a0dfde-57ad-e42d-6ee1-64c7159ab50d" valign="top" align="left">optional</td>
+<td id="_1095b454-b6df-f69b-6bff-064f321c988e" valign="top" align="left">Diagnostic-code dictionary entries owned by the profile.</td>
+</tr><tr id="_825adc8b-0f97-a189-e080-56b80091807d"><td id="_e9890d2a-c7c2-c3dd-f173-be586a3d84ec" valign="top" align="left"><tt>extensions</tt></td>
+<td id="_4ed6cef2-b79d-21a5-8eef-5f7dce26ce59" valign="top" align="left">optional</td>
+<td id="_9009fc63-405d-8942-3573-336777beaffa" valign="top" align="left">Extension attributes the profile owns: key to <tt>type</tt>, <tt>description</tt>, <tt>applies_to</tt>.</td>
+</tr><tr id="_7db654fb-6a79-ae99-bd4e-9130e30e979a"><td id="_afd9d4d5-ac21-6abc-8e66-4ceab9a2cfb4" valign="top" align="left"><tt>channels</tt></td>
+<td id="_762d2413-af2b-577b-9c92-34b82aa2d586" valign="top" align="left">optional</td>
+<td id="_b98c7ad4-63be-e03c-cb01-65f68b2e398f" valign="top" align="left">Channels the profile declares: <tt>name</tt>, <tt>level</tt>, <tt>source</tt>, <tt>description</tt>.</td>
+</tr><tr id="_67799e00-8acf-3edb-01ee-9317898488ed"><td id="_ef0864d1-b134-f813-c8f2-8d3eb429bb3c" valign="top" align="left"><tt>context</tt></td>
+<td id="_f9389556-8f1e-390b-01fa-eb92d996f3f2" valign="top" align="left">optional</td>
+<td id="_80a84ee7-4ba9-ae2d-a8b3-a98aa8ce011e" valign="top" align="left">JSON-LD context fragment for the profile’s namespaced extension attributes (a JSON-LD local context map, merged into a message <tt>@context</tt> alongside the core context).</td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_dec0117d-a8b9-086c-265b-3244428e3ba9" obligation="normative">
-<title id="_d225dd14-facb-79ba-b4de-5ef4f583b47d">Namespace ownership lint</title>
-<table id="_43dc296a-22e6-e766-92a1-1c1d88a1b64b"><colgroup><col width="57.1428%"/><col width="14.2857%"/><col width="28.5715%"/></colgroup><thead><tr id="_8b50dce4-d9cd-dfb6-210d-3faf1bf4c95a"><th id="_0834fa29-e984-937f-66a9-4ea9a4ea1cf8" valign="top" align="left">Rule</th>
-<th id="_26900764-7508-32dd-30c7-df9e7d422d91" valign="top" align="left">Violation keyword</th>
-<th id="_bc59eaef-81cb-d5aa-f5d7-38103a474087" valign="top" align="left">Pointer</th>
+<clause id="_e2c67713-28a9-b93c-1d32-8b8ce246bf6c" obligation="normative">
+<title id="_f21678a1-1dd9-c4b0-82c9-e5c6fc84a35e">Namespace ownership lint</title>
+<table id="_a1effbd0-69e6-166a-d42f-a0a13d204d11"><colgroup><col width="57.1428%"/><col width="14.2857%"/><col width="28.5715%"/></colgroup><thead><tr id="_0ada7bcc-820b-13e5-a185-e4d7628f4410"><th id="_da0889fa-9294-7d68-e2f9-d2a919bf1443" valign="top" align="left">Rule</th>
+<th id="_c4570ac4-2706-7bfe-7961-b732f17b51d1" valign="top" align="left">Violation keyword</th>
+<th id="_4e62a3c5-3074-5e3e-fc73-c0fa53544e51" valign="top" align="left">Pointer</th>
 </tr></thead>
-<tbody><tr id="_d588a777-4a65-88de-4aa1-b10bde01e96c"><td id="_9bea87f9-4540-059c-da1f-1d34fed40e20" valign="top" align="left">Every code starts with <tt>source</tt> uppercased plus <tt>_</tt>, or one of <tt>code_prefixes</tt></td>
-<td id="_55473219-4971-0c56-55b0-b9e84a74f21a" valign="top" align="left"><tt>namespace</tt></td>
-<td id="_cfd23600-8c35-c5df-7144-5923f21bda4b" valign="top" align="left"><tt>/codes/&lt;CODE&gt;</tt></td>
-</tr><tr id="_623e324f-4cf7-5ca2-74b5-c343db314050"><td id="_dc988115-b32d-c52a-771f-6efb2aeadc14" valign="top" align="left">Every extension key is <tt>&lt;profile&gt;.&lt;attribute&gt;</tt></td>
-<td id="_1480908d-f903-0627-7333-08ec2b52d4dd" valign="top" align="left"><tt>namespace</tt></td>
-<td id="_f1677ca7-b063-66cd-96f6-caae12ed60d1" valign="top" align="left"><tt>/extensions/&lt;key&gt;</tt></td>
-</tr><tr id="_4de3050b-981b-91f4-2bc4-1fd5217000a2"><td id="_ed774cf3-376b-a147-ee0e-ce26561822e0" valign="top" align="left">Every channel’s first name segment equals <tt>source</tt> or <tt>profile</tt></td>
-<td id="_d1d98a8c-3e4f-a39f-bbda-a62379768dda" valign="top" align="left"><tt>namespace</tt></td>
-<td id="_08792923-feab-92d8-8be9-a5926fef9d61" valign="top" align="left"><tt>/channels/&lt;index&gt;/name</tt></td>
-</tr><tr id="_7d00fb8c-69e8-12b1-d2de-caf48c9747f7"><td id="_5049c2be-70e5-6761-c76b-676851766363" valign="top" align="left">Every channel’s <tt>source</tt> equals the profile’s <tt>source</tt></td>
-<td id="_9a05b1fd-635b-d21b-691b-94aa0e47d1d7" valign="top" align="left"><tt>const</tt></td>
-<td id="_ad45e2e5-da96-0b76-1125-a9b564ff3fea" valign="top" align="left"><tt>/channels/&lt;index&gt;/source</tt></td>
+<tbody><tr id="_a8b43f48-98cf-8731-ed6b-9be4da328406"><td id="_f7e1181d-f480-286e-65e1-4b539426c96c" valign="top" align="left">Every code starts with <tt>source</tt> uppercased plus <tt>_</tt>, or one of <tt>code_prefixes</tt></td>
+<td id="_819d9c51-9d56-708a-60be-01d893c10382" valign="top" align="left"><tt>namespace</tt></td>
+<td id="_89b7d37b-9044-c18f-9310-c2f2dac9e03a" valign="top" align="left"><tt>/codes/&lt;CODE&gt;</tt></td>
+</tr><tr id="_c4fd61f9-78de-c77d-4cae-194172614fbc"><td id="_66e06269-19ce-1c60-e938-bb6e0a652e90" valign="top" align="left">Every extension key is <tt>&lt;profile&gt;.&lt;attribute&gt;</tt></td>
+<td id="_8da39bf9-d924-b205-82c0-98913f65fce6" valign="top" align="left"><tt>namespace</tt></td>
+<td id="_1fc9069b-5fbb-4d4c-8bda-98cef0b72723" valign="top" align="left"><tt>/extensions/&lt;key&gt;</tt></td>
+</tr><tr id="_1523ffca-5ceb-194e-f9ef-5d3d7e5e9b81"><td id="_26f1054f-3920-3215-7344-ed8623db3ad6" valign="top" align="left">Every channel’s first name segment equals <tt>source</tt> or <tt>profile</tt></td>
+<td id="_4be8ddc4-5342-a649-fe8d-1f5fde2b57e7" valign="top" align="left"><tt>namespace</tt></td>
+<td id="_a4c90813-38b1-16dc-9446-661103ede9ad" valign="top" align="left"><tt>/channels/&lt;index&gt;/name</tt></td>
+</tr><tr id="_5d6f3092-7248-e0db-4980-3c8d0e66dc66"><td id="_a11e4beb-ce6e-e5fc-6fec-a4f1131c96cb" valign="top" align="left">Every channel’s <tt>source</tt> equals the profile’s <tt>source</tt></td>
+<td id="_77623d3b-dca9-c289-d2c5-95672ce124b6" valign="top" align="left"><tt>const</tt></td>
+<td id="_697a8830-3c43-f979-d84f-e112f5782e95" valign="top" align="left"><tt>/channels/&lt;index&gt;/source</tt></td>
 </tr></tbody>
 </table>
 </clause>
 
-<clause id="_a4d83790-21ba-5270-7fdb-bb813920fc9c" obligation="normative">
-<title id="_d62accbf-2034-8e90-158a-46822f786ac2">Extension mechanism</title>
-<p id="_e5e2395d-c72c-ed9e-5d8f-ee087a75fdd9">Extension attributes are carried in the <tt>metadata</tt> map of a <tt>Diagnostic</tt> and in  <tt>attributes</tt> of a <tt>LogEvent</tt>, keyed as <tt>&lt;profile&gt;.&lt;attribute&gt;</tt>:</p>
+<clause id="_577aefc8-21b2-ef9c-3fe6-2b60a9d24d81" obligation="normative">
+<title id="_a616b25d-6795-f8c2-8297-1c5eabddbeec">Extension mechanism</title>
+<p id="_0ffe5f3d-b762-75c7-35b2-f37997ca66fe">Extension attributes are carried in the <tt>metadata</tt> map of a <tt>Diagnostic</tt> and in  <tt>attributes</tt> of a <tt>LogEvent</tt>, keyed as <tt>&lt;profile&gt;.&lt;attribute&gt;</tt>:</p>
 
-<sourcecode id="_9a305c3a-7835-89cf-88eb-924e2b42c7c8" lang="json"><body>{
+<sourcecode id="_6d71fcb7-6624-0659-0002-b00807913fe4" lang="json"><body>{
   "metadata": {
     "acme.record_id": "REC-12345",
     "globex.document_type": "article"
@@ -681,47 +846,47 @@
 }</body></sourcecode>
 
 
-<p id="_1153c941-34f1-e356-d0d2-de3840643996">An <tt>extensions</tt> declaration gives each attribute a JSON type (<tt>string</tt>, <tt>integer</tt>, <tt>number</tt>, <tt>boolean</tt>, <tt>object</tt>, <tt>array</tt>), an optional description, and the objects it  <tt>applies_to</tt> (<tt>Diagnostic</tt>, <tt>LogEvent</tt>, <tt>Channel</tt>).</p>
+<p id="_52219fc7-f17b-ec08-d080-bad1b388ca49">An <tt>extensions</tt> declaration gives each attribute a JSON type (<tt>string</tt>, <tt>integer</tt>, <tt>number</tt>, <tt>boolean</tt>, <tt>object</tt>, <tt>array</tt>), an optional description, and the objects it  <tt>applies_to</tt> (<tt>Diagnostic</tt>, <tt>LogEvent</tt>, <tt>Channel</tt>). A profile may also carry a  <tt>context</tt> fragment so its extension attributes have IRIs; see  <xref target="jsonld"/>.</p>
 
-<p id="_5d9afa4d-0b7a-6e51-330f-d2279272d2f8">Registry validation (<tt>validate_with_registry</tt>) runs schema validation, then the registry checks for a diagnostic:</p>
+<p id="_ea38d809-3343-6b06-b43c-83fc1653c961">Registry validation (<tt>validate_with_registry</tt>) runs schema validation, then the registry checks for a diagnostic:</p>
 
-<table id="_f8c35078-03eb-7983-489b-3cc5b35931c6"><colgroup><col width="50%"/><col width="20%"/><col width="30%"/></colgroup><thead><tr id="_b3e48741-90bb-e5d0-11ff-2f3b30485bbf"><th id="_0080373a-e2c1-9e88-9252-9da12939527f" valign="top" align="left">Rule</th>
-<th id="_a21bde73-6384-07f6-1a5f-123aa2825ae7" valign="top" align="left">Violation keyword</th>
-<th id="_0ef0b3ba-b563-4354-c3bb-63527aa451ec" valign="top" align="left">Pointer</th>
+<table id="_3efce54a-34f2-c3c1-3b7b-e552951ead0e"><colgroup><col width="50%"/><col width="20%"/><col width="30%"/></colgroup><thead><tr id="_cba5f366-76a2-20e5-9ea6-886906bccb58"><th id="_6afa6b68-8cdb-ba3e-0142-39c400eb7742" valign="top" align="left">Rule</th>
+<th id="_5b791ed9-0291-f93c-9e56-781aa95bf8a3" valign="top" align="left">Violation keyword</th>
+<th id="_db8fa712-f3d0-e5ba-b85e-8f5e4cc34b50" valign="top" align="left">Pointer</th>
 </tr></thead>
-<tbody><tr id="_4014087c-82f0-7c8e-bc2a-b7034949df11"><td id="_fe8e16ce-18bc-c02d-a837-2f434b73861f" valign="top" align="left"><tt>source</tt> must name a registered profile source; skip the code check when it does not</td>
-<td id="_535480c9-08bf-6f20-9f66-4dbd458af803" valign="top" align="left"><tt>unregistered_source</tt></td>
-<td id="_a5a26616-6ac0-e8aa-f6c1-4a8196f2a660" valign="top" align="left"><tt>/source</tt></td>
-</tr><tr id="_8a356a3f-c075-8841-d41f-f9caf29686ff"><td id="_3cc2243a-582b-dd09-e861-b219697f10e0" valign="top" align="left"><tt>code</tt> must start with an allowed prefix of that source</td>
-<td id="_56a0e321-06f5-4515-f6f3-5e3e4a797274" valign="top" align="left"><tt>namespace</tt></td>
-<td id="_6aacae84-6f80-3b17-88dc-df86b64aebd1" valign="top" align="left"><tt>/code</tt></td>
-</tr><tr id="_d46b10e4-b36a-11cc-4d8c-6e9c1e4e477f"><td id="_c88435dd-fce1-eeaa-efc4-02001e51e672" valign="top" align="left">A namespaced <tt>metadata</tt> key (<tt>&lt;prefix&gt;.&lt;attribute&gt;</tt>) must be declared by some registered profile</td>
-<td id="_a210fa8d-7598-fc8b-54e2-fdbc4b99a15f" valign="top" align="left"><tt>undeclared_extension</tt></td>
-<td id="_6ff1b3b5-fdbb-1a72-4527-37d8dfef05ba" valign="top" align="left"><tt>/metadata/&lt;key&gt;</tt></td>
-</tr><tr id="_27029cb3-3723-6ad6-16eb-6df03cd5d9a4"><td id="_4f7fb1a0-c489-8df9-74ec-c8a227dc7614" valign="top" align="left">Its JSON value type must match the declared <tt>type</tt></td>
-<td id="_6f5a8c7d-c0ae-2d62-f6ee-35d4db8e9ce2" valign="top" align="left"><tt>type</tt></td>
-<td id="_c95cfab7-bab9-0a82-03dd-0694f304ea75" valign="top" align="left"><tt>/metadata/&lt;key&gt;</tt></td>
+<tbody><tr id="_487792ea-9fec-70d9-e83f-0e9ff948095e"><td id="_07ab1552-8f97-d420-b338-268331d06771" valign="top" align="left"><tt>source</tt> must name a registered profile source; skip the code check when it does not</td>
+<td id="_a04f5833-2b0e-51be-6025-9378810fe20e" valign="top" align="left"><tt>unregistered_source</tt></td>
+<td id="_7ee90426-cecb-dadf-64a0-21c8f1490a6e" valign="top" align="left"><tt>/source</tt></td>
+</tr><tr id="_6909cecc-af44-2037-59dd-5e54378e940f"><td id="_67b10794-de7e-c4b6-f647-da51297af24f" valign="top" align="left"><tt>code</tt> must start with an allowed prefix of that source</td>
+<td id="_086db06e-d78b-7087-2aa3-4601c11181ea" valign="top" align="left"><tt>namespace</tt></td>
+<td id="_9ac1b0b9-e0a8-cbce-cbf7-bc04beb28e61" valign="top" align="left"><tt>/code</tt></td>
+</tr><tr id="_98e8dbb6-747e-fb2f-d4db-987e836bdaf4"><td id="_f631db47-95d9-6160-6e35-bb63e5d5402f" valign="top" align="left">A namespaced <tt>metadata</tt> key (<tt>&lt;prefix&gt;.&lt;attribute&gt;</tt>) must be declared by some registered profile</td>
+<td id="_1b8e5ef0-5287-df4f-931b-4e960e4ddae6" valign="top" align="left"><tt>undeclared_extension</tt></td>
+<td id="_888ef830-ceb5-8c91-c561-5117f57412bc" valign="top" align="left"><tt>/metadata/&lt;key&gt;</tt></td>
+</tr><tr id="_833268d5-9b7d-2635-463c-3dd912e1c54e"><td id="_a3edbae5-5082-35ac-e514-e04ad550b2d8" valign="top" align="left">Its JSON value type must match the declared <tt>type</tt></td>
+<td id="_de62accc-2c21-5e8a-0298-9080e4fdd9c7" valign="top" align="left"><tt>type</tt></td>
+<td id="_a232c082-ab34-1471-a8a6-57e4d1be3773" valign="top" align="left"><tt>/metadata/&lt;key&gt;</tt></td>
 </tr></tbody>
 </table>
 
-<p id="_5ec8bb60-753a-2271-0481-8f5143a6dbea">Extension lookup is across the merged registry; plain (unnamespaced) <tt>metadata</tt> keys are free-form and never rejected.</p>
+<p id="_245da7c2-7c76-738a-832c-9cbecfbad5c3">Extension lookup is across the merged registry; plain (unnamespaced) <tt>metadata</tt> keys are free-form and never rejected.</p>
 </clause>
 
-<clause id="_921ea0a9-2803-2137-3d1e-54650dfe6679" obligation="normative">
-<title id="_11565841-0877-88d3-c381-64671cad6b3b">Declaring a profile</title>
-<ol id="_6833f57d-5dd9-40c8-2ae3-8bf613ac831e" type="arabic"><li><p id="_2afbdfdb-d543-58fb-1daa-6868539f77b9">Copy <tt>profiles/example.json</tt> to <tt>profiles/&lt;library&gt;.json</tt> in precono-schema and remove the illustrative entries.</p>
+<clause id="_2239701d-72f8-d783-1548-cba1cc91e046" obligation="normative">
+<title id="_d45ff549-5682-2d1b-d9a5-c8e717f304c8">Declaring a profile</title>
+<ol id="_b232180c-ddb9-5b86-a8c9-e22981d95b06" type="arabic"><li><p id="_c43b8569-e5a2-f7e5-244d-7a0671e498c0">Copy <tt>profiles/example.json</tt> to <tt>profiles/&lt;library&gt;.json</tt> in precono-schema and remove the illustrative entries.</p>
 </li>
-<li><p id="_a0103ed4-d191-8264-fa39-ccc1f1a86ae1">Fill in <tt>source</tt>, <tt>code_prefixes</tt>, <tt>codes</tt> (identical entries in <tt>schema/dictionary.json</tt>), <tt>extensions</tt> and <tt>channels</tt>.</p>
+<li><p id="_20d81a96-e4cb-814d-0e4e-99e9f8cc9dbc">Fill in <tt>source</tt>, <tt>code_prefixes</tt>, <tt>codes</tt> (identical entries in <tt>schema/dictionary.json</tt>), <tt>extensions</tt> and <tt>channels</tt>.</p>
 </li>
-<li><p id="_89558ff5-5994-09b2-0d9a-5f4d252e5405">Add the path to <tt>profiles</tt> in <tt>manifest.json</tt>.</p>
+<li><p id="_3e44cc3b-a059-f5f0-128b-2e96770746b3">Add the path to <tt>profiles</tt> in <tt>manifest.json</tt>.</p>
 </li>
-<li><p id="_3b9df997-7312-8b56-51a5-393bd65775e9">Run <tt>ruby scripts/validate_schema.rb</tt>.</p>
+<li><p id="_d3e9eff6-78a1-8f82-e003-fb50ec78afb8">Run <tt>ruby scripts/validate_schema.rb</tt>.</p>
 </li>
 </ol>
 
-<p id="_85ad94cd-111a-814e-79a1-340f8988466f">At runtime, the library exposes a read-only provider API: a small function or constant returning its profile fragment and declared channels. For example, in Ruby:</p>
+<p id="_70aef8bc-1ff9-5ba9-9da3-c71ddae46531">At runtime, the library exposes a read-only provider API: a small function or constant returning its profile fragment and declared channels. For example, in Ruby:</p>
 
-<sourcecode id="_32ea5a46-844b-0a20-b28e-655b939fe83d" lang="ruby"><body>module Acme
+<sourcecode id="_7bcabf10-08e2-1ee6-3193-c1151952e34a" lang="ruby"><body>module Acme
   def self.precono_profile
     PRECONO_PROFILE
   end
@@ -732,14 +897,14 @@
 end</body></sourcecode>
 
 
-<p id="_b33ccc20-8c09-cec3-e486-22da69ef9a29">A library depends only on Precono (to construct validated <tt>Diagnostic</tt>, <tt>Channel</tt> and <tt>LogEvent</tt> value objects). It never depends on the host, and never on another library’s profile. Emit-time validation enforces the essential part of ownership: the constructor rejects a diagnostic whose code does not match an allowed prefix, or whose severity is not in the shared enum.</p>
+<p id="_ec3a972a-9360-c487-3728-65a8559259d1">A library depends only on Precono (to construct validated <tt>Diagnostic</tt>, <tt>Channel</tt> and <tt>LogEvent</tt> value objects). It never depends on the host, and never on another library’s profile. Emit-time validation enforces the essential part of ownership: the constructor rejects a diagnostic whose code does not match an allowed prefix, or whose severity is not in the shared enum.</p>
 </clause>
 
-<clause id="_f7816796-6b32-b8b4-6d5d-bf1f6ee9b90c" obligation="normative">
-<title id="_bcb6f161-89d6-022c-2cfd-1dd1895e7c22">Host aggregation</title>
-<p id="_20ca65ba-baaa-8ada-de16-993600cf0fcd">The host is the only component that sees many libraries. It queries provider APIs to collect the profile fragments of the providers it has loaded or was configured with, and builds a  <tt>Registry</tt>:</p>
+<clause id="_1bc4b7f4-954b-e82c-c927-410a083ef9ff" obligation="normative">
+<title id="_46d64388-b18a-7bbc-74fd-5228a0ccc051">Host aggregation</title>
+<p id="_fed5b7b6-65ba-6a6b-1114-c40b25bd8fc0">The host is the only component that sees many libraries. It queries provider APIs to collect the profile fragments of the providers it has loaded or was configured with, and builds a  <tt>Registry</tt>:</p>
 
-<sourcecode id="_93889966-ed9d-02a9-c70d-b021ab94528b" lang="ruby"><body>providers = [Acme.precono_profile, Globex.precono_profile]
+<sourcecode id="_f897eb96-cb27-4842-be2f-01df300b4c84" lang="ruby"><body>providers = [Acme.precono_profile, Globex.precono_profile]
 registry = Precono::Registry.new(providers)
 
 registry.sources     #=&gt; ["acme", "globex"]
@@ -749,183 +914,191 @@ registry.channels    # every declared channel
 registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 
 
-<p id="_6e39aa26-37ac-38fa-ce1c-9e14b5f923b9">The aggregate is generated, not hand-maintained: the code dictionary is the union of the profiles’  <tt>codes</tt> (one view of <tt>schema/dictionary.json</tt>); the configurable channel list is the union of the profiles’ declared channels; the extension declarations are the union of the profiles’  <tt>extensions</tt>; and documentation can be generated from the same merged dictionary.</p>
+<p id="_96ad0fbb-320c-5f1a-8dd8-c31516e85d1b">The aggregate is generated, not hand-maintained: the code dictionary is the union of the profiles’  <tt>codes</tt> (one view of <tt>schema/dictionary.json</tt>); the configurable channel list is the union of the profiles’ declared channels; the extension declarations are the union of the profiles’  <tt>extensions</tt>; and documentation can be generated from the same merged dictionary.</p>
 
-<p id="_53f7f8f8-9d4f-76da-a25a-d0b8dc0255b2">Dependency direction is one-way: every library depends only on Precono, and the host depends on Precono and on the provider APIs. No library depends on the host.</p>
+<p id="_2e1bb893-628c-b22d-9629-f5a055557126">Dependency direction is one-way: every library depends only on Precono, and the host depends on Precono and on the provider APIs. No library depends on the host.</p>
 </clause>
 
-<clause id="_e05a0191-4bfc-61ee-6352-c3cf635aea7c" obligation="normative">
-<title id="_05af1210-85ef-aadf-c71c-e6d2578f19a4">Per-Ractor loggers from frozen config</title>
-<p id="_d7052a99-0eda-3007-f2d6-b5d63c681ec9">The merged registry, profile fragments and channel declarations are immutable data. A host can build the registry once, deep-freeze it (<tt>Precono::Registry</tt> is frozen after construction) and pass it to worker Ractors. Each Ractor materialises its own logger from that frozen configuration instead of sharing a mutable logger object. See <xref target="ractor-safety"/>.</p>
+<clause id="_84bc47b5-2020-9add-4d02-e1cb1331109f" obligation="normative">
+<title id="_4b56ee95-d7f5-3632-8aa4-6f35ec1c50e9">Per-Ractor loggers from frozen config</title>
+<p id="_ea0df45f-ff9e-570a-e1ef-7218036338d2">The merged registry, profile fragments and channel declarations are immutable data. A host can build the registry once, deep-freeze it (<tt>Precono::Registry</tt> is frozen after construction) and pass it to worker Ractors. Each Ractor materialises its own logger from that frozen configuration instead of sharing a mutable logger object. See <xref target="ractor-safety"/>.</p>
 </clause>
 </clause>
 
-<clause id="_53927d91-1d52-31ac-e9e2-860cf05fa733" obligation="normative">
-<title id="_9070770d-db41-49a1-5f55-7b0e885f219f">Versioning</title>
-<clause id="_6044d2fe-7f51-fe05-7504-4fe7f88d5003" obligation="normative">
-<title id="_8e483f63-2806-c571-54a5-f7e4f2e0d871">SemVer schema_version</title>
-<p id="_78733e39-730b-d15b-9425-17d3dbc4943c">The Precono schema version is SemVer (<tt>MAJOR.MINOR.PATCH</tt>), currently <strong>0.1.0</strong>. It is carried in the models as the <tt>schema_version</tt> attribute, is optional on input, is materialised to the default by runtimes and is always serialized. Schema file identifiers are versioned (<tt><link target="https://precono.org/schema/0.1/&lt;file&amp;gt"/>;</tt>). Profiles declare the schema version they target in  <tt>schema_version</tt>. The conformance testsuite declares <tt>suite_version</tt> and <tt>schema_version</tt>.</p>
+<clause id="_788ae7a5-5137-8d00-90e9-1e985e528b82" obligation="normative">
+<title id="_2d55b33f-21a9-e36a-87e3-ff4b576481c9">Versioning</title>
+<clause id="_060584a6-8bf0-f2a5-3dc8-ff48c30835ce" obligation="normative">
+<title id="_ab691664-9a29-073c-711b-adfb4366dbe1">SemVer schema_version</title>
+<p id="_81077220-9c72-c55c-a02a-8c61d483ac74">The Precono schema version is SemVer (<tt>MAJOR.MINOR.PATCH</tt>), currently <strong>0.2.0</strong>. It is carried in the models as the <tt>schema_version</tt> attribute, is optional on input, is materialised to the default by runtimes and is always serialized. Schema file identifiers are versioned (<tt><link target="https://precono.org/schema/0.2/&lt;file&amp;gt"/>;</tt>), and the JSON-LD vocabulary namespace is  <tt><link target="https://precono.org/ns/0.2#"/></tt>. Profiles declare the schema version they target in  <tt>schema_version</tt>. The conformance testsuite declares <tt>suite_version</tt> and <tt>schema_version</tt>.</p>
+
+<p id="_594b0915-d5dc-44f9-19c5-8383c1dc55e8">0.2.0 is a breaking change for <tt>Location</tt>: the document-shaped 0.1 <tt>{document, element_id, line, column, span}</tt> became the abstract locator of <xref target="location"/>. Unknown fields from newer emitters are preserved in <tt>unmapped</tt>, so older consumers never break on additive changes.</p>
 </clause>
 
-<clause id="_8c7f6ba7-8663-56f9-3b3c-542f95c383a8" obligation="normative">
-<title id="_a68e08ae-a265-f533-17ac-5d2beb787d36">Change policy: additive</title>
-<table id="_db8acf6d-135a-9fce-9f0d-b8b569cac4aa"><colgroup><col width="80%"/><col width="20%"/></colgroup><thead><tr id="_6ffea26c-37ee-6995-3465-de9699e908de"><th id="_8facf2e6-0c40-df78-0429-8c2e12cf3368" valign="top" align="left">Change</th>
-<th id="_f186c361-7073-e9d2-b0d0-f98a5e61bdd1" valign="top" align="left">Bump</th>
+<clause id="_3aa7cc20-feba-179f-c522-74ed8981445d" obligation="normative">
+<title id="_330182e3-c9ea-8757-95f8-1362d8f0cd40">Change policy: additive</title>
+<table id="_44ba4f4a-0fd1-572a-d617-44ecd24d9075"><colgroup><col width="80%"/><col width="20%"/></colgroup><thead><tr id="_21d76e8f-274e-6d05-7765-7bfc446cb493"><th id="_12c401f9-7d24-d51b-55d5-d79567afc168" valign="top" align="left">Change</th>
+<th id="_1f135237-b10b-6103-bd4b-0bfbfb5c00d5" valign="top" align="left">Bump</th>
 </tr></thead>
-<tbody><tr id="_9dfb7a54-0da3-3641-ecd9-ad98ac1b6290"><td id="_cf735c1d-7654-d52d-0065-5b36c33d8325" valign="top" align="left">New optional attribute on an existing object</td>
-<td id="_dc459946-8256-a4f9-cbcf-6ee84c42fe68" valign="top" align="left">minor</td>
-</tr><tr id="_0bc50cd3-8faf-4f8c-c929-d709dd8e5abf"><td id="_b132d1a3-5304-c3e4-d2d2-62f738d31493" valign="top" align="left">New diagnostic code in the dictionary or a profile</td>
-<td id="_1796fca9-e246-e3b1-a9de-545c06721ff0" valign="top" align="left">minor</td>
-</tr><tr id="_3722c86f-8771-b688-7f86-40fd60709c94"><td id="_f04c6aa1-0ebf-080a-b7fb-96c6c2548b76" valign="top" align="left">New profile fragment</td>
-<td id="_ec0d293f-3bd0-dc59-c5c1-c065825f88fa" valign="top" align="left">minor</td>
-</tr><tr id="_a3c26ece-8115-e162-7168-42e2adf63d93"><td id="_a7af5856-3815-04e5-792a-051b157ef4c2" valign="top" align="left">New channel declared by a profile</td>
-<td id="_cec7b7e3-0ebc-7c2f-037b-a1072a28f680" valign="top" align="left">minor</td>
-</tr><tr id="_3f45d496-4d46-cd09-1bd3-1b44d07c2b5f"><td id="_93203ef9-c97a-613c-fc08-90335d40d6ed" valign="top" align="left">New enum value</td>
-<td id="_72cfcfa9-eb3d-8730-bdf8-3f1a6f791c2f" valign="top" align="left">minor</td>
-</tr><tr id="_f0d1b2e6-0fd3-ff17-bbcd-dd873e3d7eb4"><td id="_11bfce27-48ec-ad95-fc8f-56bc4da7f528" valign="top" align="left">New extension declaration</td>
-<td id="_3b06c837-410c-8ac0-c444-805f1341cb85" valign="top" align="left">minor</td>
-</tr><tr id="_7957ff06-39e2-d5e5-4555-b2fa47104c5b"><td id="_28f924a5-1044-d50d-38f2-3a71d3a77ea8" valign="top" align="left">New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning</td>
-<td id="_605ac46d-2430-1dce-ef24-21602dd0c29b" valign="top" align="left">major</td>
+<tbody><tr id="_0782eb97-b137-a50e-1c0b-a4363e69ab87"><td id="_213a2692-d653-e6dd-27fe-593898820e7f" valign="top" align="left">New optional attribute on an existing object</td>
+<td id="_0a1a1646-100a-ce48-b5a2-39bfe8276a67" valign="top" align="left">minor</td>
+</tr><tr id="_d90b793d-2663-18c3-4634-6361641d9d03"><td id="_4f26c385-f583-f170-6966-da116112b001" valign="top" align="left">New diagnostic code in the dictionary or a profile</td>
+<td id="_da3ca660-8d30-b9d3-f362-511a59b13402" valign="top" align="left">minor</td>
+</tr><tr id="_d751a226-c794-e4c9-3f8c-0b66ab82627d"><td id="_d20897bc-a015-25e8-8c22-0f3a3114a199" valign="top" align="left">New profile fragment</td>
+<td id="_17a14776-1029-331b-00e8-ba7a3350418d" valign="top" align="left">minor</td>
+</tr><tr id="_5adbf7b5-834f-b47a-3dda-9df049ecbcde"><td id="_1f8a082b-19ba-30df-673d-d4a147a4a6a9" valign="top" align="left">New channel declared by a profile</td>
+<td id="_dc634a48-02da-66bb-9637-b4bb3d8b021e" valign="top" align="left">minor</td>
+</tr><tr id="_60fee69a-0f15-df7b-2ffd-bdf8e5f86c85"><td id="_d8c08806-dc53-4ac3-174b-9c4860741138" valign="top" align="left">New enum value</td>
+<td id="_101df6fd-2c17-6eef-f7ae-2fec1067e544" valign="top" align="left">minor</td>
+</tr><tr id="_bb30081a-7136-e016-8265-d126fe1e92e7"><td id="_cb5ae799-9ffe-2a34-c86a-b26773b05b40" valign="top" align="left">New extension declaration</td>
+<td id="_85d111f6-1c7d-0ab4-386a-a17f2d83024d" valign="top" align="left">minor</td>
+</tr><tr id="_88ee2e0c-1530-597e-502f-047553c3d9fd"><td id="_4fde9e21-5252-b18c-00a5-e551f3ba9f36" valign="top" align="left">New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning</td>
+<td id="_24232b25-afcb-ac10-cbe5-654910fcb887" valign="top" align="left">major</td>
 </tr></tbody>
 </table>
 
-<p id="_b834810b-a096-2133-6b2a-f888c7fdac7a">Minor releases are additive and backwards compatible: existing messages remain valid; consumers built for an older minor version tolerate messages from a newer emitter because unknown fields are preserved in  <tt>unmapped</tt> (and written back on serialization); new codes from a newer library do not require the consumer to know them, because the schema only constrains the code’s shape.</p>
+<p id="_1c7ed07f-b42b-6f78-62bd-62aebd4cbcd0">Minor releases are additive and backwards compatible: existing messages remain valid; consumers built for an older minor version tolerate messages from a newer emitter because unknown fields are preserved in  <tt>unmapped</tt> (and written back on serialization); new codes from a newer library do not require the consumer to know them, because the schema only constrains the code’s shape.</p>
 
-<p id="_3bdfe054-931a-bef4-8a8c-756e70334428">Major releases (breaking changes) require explicit migration: consumers pin the  <tt>schema_version</tt> major.minor they validate against and reject unknown majors rather than guessing.</p>
+<p id="_9201def9-c01d-6898-0335-9ae0f164b6cc">Major releases (breaking changes) require explicit migration: consumers pin the  <tt>schema_version</tt> major.minor they validate against and reject unknown majors rather than guessing.</p>
 </clause>
 
-<clause id="_815480f1-2047-0d36-dde7-d97563b5c5b7" obligation="normative">
-<title id="_5fc305d7-35c8-b744-cf29-ad9fd3855c1b">Pinning and compatibility checks</title>
-<ul id="_451ded2e-6238-9090-08b0-10d001b6d479"><li><p id="_d448aefa-36b8-6730-2a50-bd08f3fbc26a">Runtimes pin the schema version they implement (<tt>SCHEMA_VERSION</tt>) and embed or load the matching schema files.</p>
+<clause id="_923345f2-4ec8-288d-8bc4-e3d5ec84f47f" obligation="normative">
+<title id="_7cf06761-9fd6-a82c-2a73-aa396a4a7ee5">Pinning and compatibility checks</title>
+<ul id="_04668310-408c-a0a3-87ca-1fa6eb32855e"><li><p id="_f6f07bbb-075b-3d5a-7ec2-5fce96e548d6">Runtimes pin the schema version they implement (<tt>SCHEMA_VERSION</tt>) and embed or load the matching schema files.</p>
 </li>
-<li><p id="_b81f64f9-8784-54d1-f626-04ce08bc86f7">The conformance testsuite manifest pins <tt>schema_version</tt>; each runtime’s conformance test asserts its  <tt>SCHEMA_VERSION</tt> equals the manifest’s.</p>
+<li><p id="_2f8179be-57ed-1e1a-58df-e1f61a8ff13a">The conformance testsuite manifest pins <tt>schema_version</tt>; each runtime’s conformance test asserts its  <tt>SCHEMA_VERSION</tt> equals the manifest’s.</p>
 </li>
-<li><p id="_cbf0dcf5-e796-d014-5340-aeeb5de7595d">Profile fragments state <tt>schema_version</tt> (target) and optionally <tt>profile_version</tt>.</p>
+<li><p id="_c21a09fc-3059-87bc-4ee4-f69f6f5ea383">Profile fragments state <tt>schema_version</tt> (target) and optionally <tt>profile_version</tt>.</p>
 </li>
-<li><p id="_3cd304e4-78ac-d3b2-7070-1e42230302f8"><tt>ruby scripts/validate_schema.rb</tt> in precono-schema enforces that every schema enum, every profile’s  <tt>schema_version</tt> and the dictionary <tt>schema_version</tt> match the manifest’s version.</p>
+<li><p id="_90e0b047-312e-def8-a656-bc9270fcb4a9"><tt>ruby scripts/validate_schema.rb</tt> in precono-schema enforces that every schema enum, every profile’s  <tt>schema_version</tt> and the dictionary <tt>schema_version</tt> match the manifest’s version.</p>
 </li>
 </ul>
 </clause>
 
-<clause id="_5a78bc1d-ac41-1a3f-7476-6a8d4c82d80e" obligation="normative">
-<title id="_36a224d0-9221-61f4-63c1-c8b38745645a">Deprecation</title>
-<p id="_8351ded5-3379-a8b4-0374-b6d144f127b2">Before a code or attribute is ever removed (a major change):</p>
+<clause id="_ace4a04a-c15f-46f7-6cb3-1d860a656ed1" obligation="normative">
+<title id="_50030a56-2d40-d891-5e51-7810e4f5b308">Deprecation</title>
+<p id="_b7d3bf62-cfff-ac4c-a0e6-572b72874289">Before a code or attribute is ever removed (a major change):</p>
 
-<ol id="_317433dc-3274-17e0-e4b9-b26b084bfdca" type="arabic"><li><p id="_c4991c86-0561-29a2-9279-4c40566102db">Mark the dictionary entry <tt>"deprecated": true</tt> with a summary naming the replacement (additive, minor version).</p>
+<ol id="_8fa0ceb2-c028-540c-2be9-84326053e94e" type="arabic"><li><p id="_3a291283-dd87-c512-739d-f6d9bb936b8a">Mark the dictionary entry <tt>"deprecated": true</tt> with a summary naming the replacement (additive, minor version).</p>
 </li>
-<li><p id="_600f9b40-9a89-6b23-cde7-0a956895ecf1">Keep emitting and accepting it for at least one minor cycle.</p>
+<li><p id="_97ab3d95-af81-0573-72ae-9f3a28389391">Keep emitting and accepting it for at least one minor cycle.</p>
 </li>
-<li><p id="_00f2c3b5-9d4e-e2c5-d232-7ca89949727a">Remove it only in a major version.</p>
+<li><p id="_e9a355ee-55de-0009-6d5f-cf505b665622">Remove it only in a major version.</p>
 </li>
 </ol>
 </clause>
 
-<clause id="_bf00b1a5-7237-6b1c-482f-d68f3c84a06e" obligation="normative">
-<title id="_6cc8458e-fb87-1161-c9d1-e4995ab1e343">Testsuite versioning</title>
-<p id="_49dd00f9-c85a-59fc-bcb3-9dc44229de74">The shared vectors evolve with the schema: <tt>suite_version</tt> tracks the testsuite itself and  <tt>schema_version</tt> pins the schema the vectors target. New vectors are additive. Every runtime must pass every vector for the pinned schema version.</p>
+<clause id="_63a5969e-1820-f88e-d6ac-84cc6d32b310" obligation="normative">
+<title id="_442675bb-6617-d0e9-05ad-6e9fc76b7abd">Testsuite versioning</title>
+<p id="_3e7b5201-8038-2b7c-e4be-35a82f773cbd">The shared vectors evolve with the schema: <tt>suite_version</tt> tracks the testsuite itself and  <tt>schema_version</tt> pins the schema the vectors target. New vectors are additive. Every runtime must pass every vector for the pinned schema version.</p>
 </clause>
 </clause>
 
-<clause id="_d6d87526-7bad-f7f3-9a73-4f0b59a93e18" anchor="ractor-safety" obligation="normative">
-<title id="_a872e832-06fc-7fac-8415-e8a83b1f6578">Ractor safety</title>
-<p id="_7de1f5f5-154b-61b9-70da-60546192cdba">Precono’s Ruby runtime is designed for the Ractor stack: models are immutable, shareable value objects, and no mutable global state sits between Ractors.</p>
+<clause id="_2f9ca3cb-a740-e1da-b6b6-b603f56d25f1" anchor="ractor-safety" obligation="normative">
+<title id="_5901d6c6-1f6d-70af-8295-f2cf703c2e86">Ractor safety</title>
+<p id="_b8c6314c-1f78-bb5a-8a24-ea5f1b1c73fa">Precono’s Ruby runtime is designed for the Ractor stack: models are immutable, shareable value objects, and no mutable global state sits between Ractors.</p>
 
-<clause id="_d8b8b421-59f2-987a-e489-35d5187604e4" obligation="normative">
-<title id="_1a6591d8-a6a0-ae00-710c-161210b9fcf7">Frozen, shareable value objects</title>
-<ul id="_07700444-2a12-2c81-df63-46fc2f25c0a1"><li><p id="_9b4de170-fa8b-8c12-02d4-b04d88207b05">Models are <tt>Data</tt>-based value objects: <tt>Precono::Diagnostic</tt>, <tt>Precono::Location</tt>, <tt>Precono::Span</tt>, <tt>Precono::RelatedDiagnostic</tt>, <tt>Precono::Channel</tt>, <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostics</tt>. <tt>Data</tt> instances are frozen at construction.</p>
+<clause id="_5a73204d-fca8-2042-fbe6-38c8c2712600" obligation="normative">
+<title id="_f29c89c3-cd0b-7780-1933-e1cb9bd5accc">Frozen, shareable value objects</title>
+<ul id="_f0a02a53-6d46-22af-654c-6deea30efef3"><li><p id="_fe6fb9d6-8400-6d19-a6e6-72524fd414b9">Models are <tt>Data</tt>-based value objects: <tt>Precono::Diagnostic</tt>, <tt>Precono::Location</tt>, <tt>Precono::Position</tt>, <tt>Precono::Range</tt>, <tt>Precono::RelatedDiagnostic</tt>, <tt>Precono::Channel</tt>, <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostics</tt>. <tt>Data</tt> instances are frozen at construction.</p>
 </li>
-<li><p id="_86c15540-5da4-f1bc-8ca6-ca3b82c3f1b2">Constructors deep-freeze every nested value — strings are frozen; arrays and hashes are rebuilt and frozen recursively (<tt>Precono::DeepFreeze</tt>). A parsed  <tt>Diagnostic</tt> is therefore <tt>Ractor.shareable?</tt> even when it carries <tt>location</tt>, <tt>related</tt>, <tt>notes</tt>, <tt>metadata</tt> and <tt>unmapped</tt>.</p>
+<li><p id="_9affbdea-f8f8-b5bb-567b-1748bc4299ae">Constructors deep-freeze every nested value — strings are frozen; arrays and hashes are rebuilt and frozen recursively (<tt>Precono::DeepFreeze</tt>). A parsed  <tt>Diagnostic</tt> is therefore <tt>Ractor.shareable?</tt> even when it carries <tt>location</tt>, <tt>related</tt>, <tt>notes</tt>, <tt>metadata</tt> and <tt>unmapped</tt>.</p>
 </li>
-<li><p id="_fefa3bd3-e755-1be4-10e1-8a8d65650be3"><tt>Ractor.shareable?</tt> holds for the enum vocabularies (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt>) and for <tt>Precono::Registry</tt> instances (frozen after construction, profiles deep-frozen).  <tt>Violation</tt> value objects returned by validation are frozen.</p>
+<li><p id="_3ceefd08-98e5-d91b-cc8a-a46db9d72ab0"><tt>Ractor.shareable?</tt> holds for the enum vocabularies (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt>) and for <tt>Precono::Registry</tt> instances (frozen after construction, profiles deep-frozen).  <tt>Violation</tt> value objects returned by validation are frozen.</p>
 </li>
-<li><p id="_f00e89d3-73c6-acdd-4f0a-cb00e2fcde7e"><tt>Data.define</tt> requires Ruby &gt;= 3.2; the gem is stdlib-only (<tt>json</tt>).</p>
+<li><p id="_94c42858-e708-3d70-a1e8-361f74b9a2ee">The gem is stdlib-only (<tt>json</tt>) and supports Ruby &gt;= 3.1. Ruby &lt; 3.2 has no  <tt>Data.define</tt>: the runtime carries a small <tt>Data</tt> shim in <tt>lib/precono.rb</tt>, built with class-eval strings so its methods stay Ractor-shareable.</p>
 </li>
 </ul>
 </clause>
 
-<clause id="_8163a3b1-8468-9a16-cac2-ab69399f8533" obligation="normative">
-<title id="_1d685fd2-7099-b8f0-6976-778fe29fbde2">Stateless validation and immutable schema data</title>
-<p id="_5c0c343d-c2a5-fed7-2af3-27f19554a3e8">Schema documents, enums and the profile metaschema are loaded once at require time into deeply frozen constants. There is no mutable cache, no memoized class variable and no global registry. Validation is stateless: <tt>Precono.validate</tt> builds nothing shared; it reads the frozen constants and returns fresh frozen violations. Calling validation and parsing inside a Ractor works.</p>
+<clause id="_db186df6-3cfb-d9d6-a5ff-9ebf56a8925d" obligation="normative">
+<title id="_04d4b5ce-fc23-01cb-7eac-99eb35fb020a">Stateless validation and immutable schema data</title>
+<p id="_607537cc-05d1-7167-cfbd-0c122e80b431">Schema documents, enums and the profile metaschema are loaded once at require time into deeply frozen constants. There is no mutable cache, no memoized class variable and no global registry. Validation is stateless: <tt>Precono.validate</tt> builds nothing shared; it reads the frozen constants and returns fresh frozen violations. Calling validation and parsing inside a Ractor works.</p>
 </clause>
 
-<clause id="_07ed8f5c-4ac6-b018-a212-e0274fa25476" obligation="normative">
-<title id="_8dfcc063-badb-1195-37ab-e1cad3047d90">Per-Ractor loggers</title>
-<p id="_a2640de7-db0f-ad67-5773-161ed08ff7ee">A logger is stateful (buffers, IO, level thresholds) and must not cross Ractors. Precono separates configuration from logger state:</p>
+<clause id="_0825a8d6-e3f6-d9e1-8bc6-1ce8e25a3b41" obligation="normative">
+<title id="_4a698d6a-dae6-1aed-b1dd-e2251244eb84">Per-Ractor loggers</title>
+<p id="_63f3c0e9-7dba-ac52-4d62-0bc13f2912b8">A logger is stateful (buffers, IO, level thresholds) and must not cross Ractors. Precono separates configuration from logger state:</p>
 
-<ol id="_b60f521a-4715-4b3e-355f-684f904a5aea" type="arabic"><li><p id="_95d7b465-1f3f-009b-b07f-f55de220d7d4">The host builds the frozen, shareable configuration once — the <tt>Precono::Registry</tt> (merged channels, code dictionary, extension declarations) and the host’s frozen log configuration (selected channel names, thresholds, correlation ids).</p>
+<ol id="_91f22838-698c-5211-952d-7cd036c5ac46" type="arabic"><li><p id="_14bd3092-7ead-cc7f-fa1c-706560edd657">The host builds the frozen, shareable configuration once — the <tt>Precono::Registry</tt> (merged channels, code dictionary, extension declarations) and the host’s frozen log configuration (selected channel names, thresholds, correlation ids).</p>
 </li>
-<li><p id="_3b253fe6-d99d-f17c-add4-d5b5b064e938">Each Ractor receives the frozen configuration and materialises its own logger from it: a per-Ractor emitter that filters declared channels by level and constructs  <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostic</tt> values.</p>
+<li><p id="_95a2ba37-291a-b1dd-b729-73e2fb0e849f">Each Ractor receives the frozen configuration and materialises its own logger from it: a per-Ractor emitter that filters declared channels by level and constructs  <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostic</tt> values.</p>
 </li>
-<li><p id="_7dca37ac-641f-612b-fd09-2881c6e92a6f">Emitted messages are shareable value objects and can be moved out of the Ractor or serialized to JSON there.</p>
+<li><p id="_a797d712-448a-e5a4-b90c-2e86dadf7248">Emitted messages are shareable value objects and can be moved out of the Ractor or serialized to JSON there.</p>
 </li>
 </ol>
 
-<p id="_0a68fd7d-63d2-a926-2d97-5624820e1c95">The Ruby conformance suite (<tt>spec/ractor_spec.rb</tt>) asserts that parsed diagnostics are frozen and  <tt>Ractor.shareable?</tt> including nested values, that channels, log events and collections are shareable, that a diagnostic can be moved to another Ractor and serialized there, and that validation and parsing run inside a Ractor.</p>
+<p id="_76e12ccb-16a3-ac4e-d71d-f52208a56599">The Ruby conformance suite (<tt>spec/ractor_spec.rb</tt>) asserts that parsed diagnostics are frozen and  <tt>Ractor.shareable?</tt> including nested values, that channels, log events and collections are shareable, that a diagnostic can be moved to another Ractor and serialized there, and that validation and parsing run inside a Ractor.</p>
 
-<p id="_82fc4039-81cc-3d7c-69e4-f388ceb14d9a">Ractor APIs remain experimental in Ruby 4.0; the runtime prints an experimental warning when a Ractor is spawned.</p>
+<p id="_ba965a93-0e83-c7fb-7871-a8808ec31ff3">Ractor APIs remain experimental in Ruby 4.0; the runtime prints an experimental warning when a Ractor is spawned.</p>
 </clause>
 </clause>
 
-<clause id="_23777c73-53ae-faaf-1616-8ca79e926ddf" obligation="normative">
-<title id="_c4704692-a742-ac32-a869-4f08ff21c938">Export adapters</title>
-<p id="_0aa42700-2b2a-f163-1afc-f808e6eb926c">Export adapters live outside the core. The core emits neutral <tt>Diagnostic</tt>, <tt>Channel</tt>, <tt>LogEvent</tt> and <tt>Diagnostics</tt> models; presenters and projections consume those models.</p>
+<clause id="_91a6c23d-1700-38b8-1977-ec4184da7d43" obligation="normative">
+<title id="_43b4882c-5605-1702-12de-1b6022e417fe">Export adapters</title>
+<p id="_f3848e1d-c0aa-5161-1f5d-7d6682499d8d">Export adapters live outside the core. The core emits neutral <tt>Diagnostic</tt>, <tt>Channel</tt>, <tt>LogEvent</tt> and <tt>Diagnostics</tt> models; presenters and projections consume those models.</p>
 
-<clause id="_c0cae20d-b8fe-e83d-2421-cdb0bc3c8738" obligation="normative">
-<title id="_84b56f63-e0d5-6ba6-9080-d857e969e196">JSON adapter</title>
-<p id="_736510b9-df32-673b-c35e-b86065df8731">Every model serializes to a JSON object. Serialization rules: <tt>schema_version</tt> is always present; optional attributes are omitted when absent, never <tt>null</tt>; unknown fields captured in <tt>unmapped</tt> are written back as top-level fields. Dispatch on the presence of  <tt>diagnostics</tt> (a <tt>Diagnostics</tt> payload), <tt>channel</tt> plus <tt>timestamp</tt> (a <tt>LogEvent</tt>), <tt>severity</tt> plus <tt>code</tt> (a <tt>Diagnostic</tt>), or <tt>name</tt> plus <tt>level</tt> plus <tt>source</tt> (a <tt>Channel</tt>). For structured logs, one JSON object per line (NDJSON) is the natural stream format.</p>
+<clause id="_97654662-92fa-b104-c96a-55672d63e4ee" obligation="normative">
+<title id="_22bc5a6f-072b-dbfa-1dce-6e1f1ac1c9b5">JSON adapter</title>
+<p id="_249dfc50-6ded-281a-85dd-f71eb7f0061d">Every model serializes to a JSON object. Serialization rules: <tt>schema_version</tt> is always present; optional attributes are omitted when absent, never <tt>null</tt>; unknown fields captured in <tt>unmapped</tt> are written back as top-level fields. Dispatch on the presence of  <tt>diagnostics</tt> (a <tt>Diagnostics</tt> payload), <tt>channel</tt> plus <tt>timestamp</tt> (a <tt>LogEvent</tt>), <tt>severity</tt> plus <tt>code</tt> (a <tt>Diagnostic</tt>), or <tt>name</tt> plus <tt>level</tt> plus <tt>source</tt> (a <tt>Channel</tt>). For structured logs, one JSON object per line (NDJSON) is the natural stream format.</p>
 </clause>
 
-<clause id="_4dd4a4e6-acde-6c76-b3c5-6b112ac09049" obligation="normative">
-<title id="_97e463e9-ffbd-ab40-e193-7ce1dd361527">Text presenter</title>
-<sourcecode id="_39d0d428-f0c0-1dcf-202c-d89c3ddecb60" lang="text"><body>sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
+<clause id="_387dd3a8-7ede-5597-b707-18235fba6ffe" obligation="normative">
+<title id="_a4344dd4-09a5-0711-e712-d6c899242c38">Text presenter</title>
+<sourcecode id="_76b50eec-a6ba-f3cb-e0c0-e2b545376641" lang="text"><body>file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]: Unresolved cross-reference to '#clause-5'.
   note: Check the anchor name.
-  related: DOC_XREF_UNRESOLVED (sources/doc-12345.adoc:17:1)</body></sourcecode>
+  related: DOC_XREF_UNRESOLVED (file:///home/user/sources/doc-12345.adoc:17:1)</body></sourcecode>
 
 
-<ul id="_073bdc3a-8d2d-8469-3e56-39da6eed259f"><li><p id="_acb658d7-6dce-d742-726c-5d88f6a5b71d"><tt>&lt;document&gt;:&lt;line&gt;:&lt;column&gt;: &lt;severity&gt;[&lt;code&gt;]: &lt;message&gt;</tt></p>
+<ul id="_8223d8fb-0adc-b78c-6ecf-8af6e1d4911b"><li><p id="_9fa6a42d-12bc-f61b-72c2-2436129e906b"><tt>&lt;artifact&gt;:&lt;line&gt;:&lt;column&gt;: &lt;severity&gt;[&lt;code&gt;]: &lt;message&gt;</tt>, from <tt>location.artifact</tt> and <tt>location.range.start</tt>; when no <tt>range</tt> is present, fall back to  <tt>location.pointer</tt> or <tt>location.symbol</tt>, then to the artifact alone</p>
 </li>
-<li><p id="_401c4cd6-80a5-d16f-fd00-fdd714e439e5">one indented line per <tt>notes</tt> entry</p>
+<li><p id="_b63c648b-d92e-153d-e1af-22bde3afeb3d">one indented line per <tt>notes</tt> entry</p>
 </li>
-<li><p id="_f7aa4975-d9e6-b81e-b076-3237791cbb97">one indented line per <tt>related</tt> entry</p>
+<li><p id="_df395487-8c66-2e8e-2534-fc04754c5dd6">one indented line per <tt>related</tt> entry</p>
 </li>
-<li><p id="_3e81046c-33cf-4ca2-9af4-8a09daef6cc9"><tt>status</tt> and <tt>metadata</tt> shown only in verbose mode</p>
+<li><p id="_b456fa9b-ae1f-c26c-f726-39f257a79af8"><tt>status</tt> and <tt>metadata</tt> shown only in verbose mode</p>
 </li>
-<li><p id="_bf414427-63ce-ab7f-6b89-0aa8384f13d1">a <tt>LogEvent</tt> renders as <tt>&lt;timestamp&gt; &lt;LEVEL&gt; &lt;channel&gt; &lt;message&gt; &lt;attributes as key=value&gt;</tt></p>
+<li><p id="_90e47734-6185-dfc8-e935-87a968baa6c4">a <tt>LogEvent</tt> renders as <tt>&lt;timestamp&gt; &lt;LEVEL&gt; &lt;channel&gt; &lt;message&gt; &lt;attributes as key=value&gt;</tt></p>
 </li>
 </ul>
 </clause>
 
-<clause id="_9a28f712-008f-79b5-d94b-16f5d3f0cd3c" obligation="normative">
-<title id="_7123f9ec-4c91-7a62-edf1-20595f237c95">SARIF projection</title>
-<table id="_76669d6b-8933-3d5e-3df0-fd80b00d55ee"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_d7f126d1-e2e6-5738-7476-2f5c3c6e7688"><th id="_b2437f59-b148-ecee-70e7-c1396496c217" valign="top" align="left">Precono</th>
-<th id="_3b50095f-d170-afdf-cace-6970d8237a94" valign="top" align="left">SARIF 2.1.0</th>
+<clause id="_528774c8-f604-caee-c5ca-1e2b409a2970" obligation="normative">
+<title id="_016c9a26-3cd6-381f-3610-f5066e6a2242">SARIF projection</title>
+<table id="_f583c90f-975b-618b-863e-712b45fa07ca"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_8c77763e-1f1b-2049-54aa-0965333fd3a9"><th id="_b67a7f48-1a5a-0870-1bf2-20db3ae49639" valign="top" align="left">Precono</th>
+<th id="_843f955c-1c7c-a649-8980-9ffba18070f4" valign="top" align="left">SARIF 2.1.0</th>
 </tr></thead>
-<tbody><tr id="_84700670-b0f9-dd9d-5f1c-96927be20827"><td id="_8f17fa01-4792-73db-6719-0b32bc5964ea" valign="top" align="left"><tt>code</tt></td>
-<td id="_255022cc-dc2d-3d85-1c9a-33411937594e" valign="top" align="left"><tt>ruleId</tt> (and a <tt>rules</tt> entry with <tt>id: code</tt> and <tt>shortDescription.text</tt> from the dictionary)</td>
-</tr><tr id="_6e244884-04b0-d102-56d4-60f861d62a5c"><td id="_0d40c7de-be45-6cc9-a001-0d4e321466bb" valign="top" align="left"><tt>message</tt></td>
-<td id="_173535f5-6d09-7daa-d53d-657306314a3f" valign="top" align="left"><tt>message.text</tt></td>
-</tr><tr id="_044329b8-5916-4680-6d5f-d304a08d05c4"><td id="_fe7c5585-1bdc-fe4b-ec60-050117a0c0e6" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
-<td id="_8998d652-156c-c464-8a08-875660de749f" valign="top" align="left"><tt>level: "error"</tt></td>
-</tr><tr id="_4df11daa-70ca-da47-16f5-f7f6a2bc43f0"><td id="_9b54c915-72c9-25fa-a5f6-7f96de780907" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
-<td id="_6ff7955e-09e0-bdbe-14ec-897ffca81b27" valign="top" align="left"><tt>level: "warning"</tt></td>
-</tr><tr id="_54c6c6c0-3817-3ccf-8644-832a9aedcafb"><td id="_4dd4950f-7d2f-1383-4360-a2fa7a8b84bd" valign="top" align="left"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td>
-<td id="_c9a17b94-3b68-87a6-eebe-a7eb1b3d989b" valign="top" align="left"><tt>level: "note"</tt></td>
-</tr><tr id="_1a0f5f97-2056-8aeb-ba0d-940319ae39ea"><td id="_e825ca11-e668-5664-224f-ffbbe656de75" valign="top" align="left"><tt>location.document</tt></td>
-<td id="_b5c977b3-cd25-0c74-f3aa-778f16641317" valign="top" align="left"><tt>artifactLocation.uri</tt></td>
-</tr><tr id="_4ef31021-d76b-5d01-ac74-1494a0ff08c4"><td id="_2fc332fe-b6ea-7bf0-65e3-66e13c7f253d" valign="top" align="left"><tt>location.line</tt>, <tt>location.column</tt></td>
-<td id="_dc1aad68-1f23-0465-abec-c980261a84cc" valign="top" align="left"><tt>region.startLine</tt>, <tt>region.startColumn</tt></td>
-</tr><tr id="_d807f064-78c6-ac76-942c-6b973f8cc3ff"><td id="_e25419eb-dd75-1341-79bd-66d9586b1f99" valign="top" align="left"><tt>location.span</tt></td>
-<td id="_f6c0ae6c-d9ae-b4c3-b848-7668d057652f" valign="top" align="left"><tt>region.charOffset</tt>, <tt>region.charLength</tt></td>
-</tr><tr id="_ff6f253e-956e-daec-c07e-9c5f27272c34"><td id="_607d83fc-f53d-a88f-c894-d5e81948e7a1" valign="top" align="left"><tt>notes</tt></td>
-<td id="_a4f70900-c55f-e2f6-d5c2-5e245c3c5985" valign="top" align="left">appended lines of <tt>message.text</tt></td>
-</tr><tr id="_48ce44b1-6965-fa05-ce50-9518ef2e28dd"><td id="_325f25df-c650-e525-aa9d-4ce6a80591b7" valign="top" align="left"><tt>related</tt></td>
-<td id="_c975d51c-87ce-4795-d86e-1730fd5a9bcd" valign="top" align="left"><tt>relatedLocations</tt> or additional <tt>locations</tt></td>
-</tr><tr id="_33557a86-8985-a0a0-ad37-236d332f43a9"><td id="_92846ef2-8e4e-3e8d-6287-4bf0789a540b" valign="top" align="left"><tt>correlation_id</tt>, <tt>metadata</tt>, <tt>source</tt></td>
-<td id="_7896e91a-b95e-4f20-c6fd-4290c994692c" valign="top" align="left"><tt>properties.&lt;key&gt;</tt></td>
+<tbody><tr id="_df8bbbb4-7669-3d1f-e410-19562cd421f4"><td id="_b04c0d17-1637-eb11-385d-403f036789a4" valign="top" align="left"><tt>code</tt></td>
+<td id="_7b47d0d1-b867-8491-4436-2e6a79c65ae1" valign="top" align="left"><tt>ruleId</tt> (and a <tt>rules</tt> entry with <tt>id: code</tt> and <tt>shortDescription.text</tt> from the dictionary)</td>
+</tr><tr id="_892f23a1-e7ff-74d7-3630-1c4ce7b54dc4"><td id="_9f0b8cdd-9b84-7674-b9f1-e5a1163542be" valign="top" align="left"><tt>message</tt></td>
+<td id="_a9174d02-ac1a-7414-249a-eae14f63caed" valign="top" align="left"><tt>message.text</tt></td>
+</tr><tr id="_83248323-b74e-268c-64c0-f6c06ae0bf8e"><td id="_0cdea736-eebc-7aae-5807-11bfbb84dae7" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
+<td id="_6cc5290e-6380-0e3a-ba64-8c50b0d00c2d" valign="top" align="left"><tt>level: "error"</tt></td>
+</tr><tr id="_f5d96a73-945d-dbe4-01e5-f615049a50ef"><td id="_8ce82b31-1fb0-5c7d-563f-acc05cf7c6ba" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
+<td id="_7633b6e2-f21f-3769-b043-8387c08df20e" valign="top" align="left"><tt>level: "warning"</tt></td>
+</tr><tr id="_ffb09536-78a3-5f67-d39a-e5bd6a601e35"><td id="_0d605221-ffe1-214c-0bf1-155a726b2780" valign="top" align="left"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td>
+<td id="_3aa4af32-ab28-3cd4-19d3-1d00c2577331" valign="top" align="left"><tt>level: "note"</tt></td>
+</tr><tr id="_70afb182-3aa3-6025-9b1a-2774d38d0406"><td id="_91771e5c-ef5e-584d-28ec-d0c29afa0698" valign="top" align="left"><tt>location.artifact</tt></td>
+<td id="_f7f464f9-8b71-a701-7579-d72483766a96" valign="top" align="left"><tt>artifactLocation.uri</tt></td>
+</tr><tr id="_956643d5-641a-04fc-184e-f0ed4c73172c"><td id="_b504d819-6e2d-9162-71ad-7f083cf5322b" valign="top" align="left"><tt>location.range.start.line</tt>, <tt>location.range.start.column</tt></td>
+<td id="_d0429637-177b-d31b-1d60-434b6a80ec75" valign="top" align="left"><tt>region.startLine</tt>, <tt>region.startColumn</tt></td>
+</tr><tr id="_26bc2e49-7719-b6ed-c007-aadee6dcc5ae"><td id="_ed588c5f-dbe1-19e6-9fd4-a42c48ae73dd" valign="top" align="left"><tt>location.range.end.line</tt>, <tt>location.range.end.column</tt></td>
+<td id="_d0190717-763f-48cb-c7eb-46981c664fe0" valign="top" align="left"><tt>region.endLine</tt>, <tt>region.endColumn</tt></td>
+</tr><tr id="_13c0faef-a98b-0de9-6455-794855d62386"><td id="_503e7478-1b2b-0578-8a3c-8be678bb9de5" valign="top" align="left"><tt>location.range.start.offset</tt>, <tt>location.range.end.offset</tt></td>
+<td id="_f5836dc9-6155-8c2f-a621-20226b8e0bc9" valign="top" align="left"><tt>region.charOffset</tt>, <tt>region.charLength</tt> (end − start)</td>
+</tr><tr id="_de118b9c-34c6-1684-8bce-382ff9094a75"><td id="_12ffc8b2-09e3-7411-bb8a-8175804ee389" valign="top" align="left"><tt>location.pointer</tt></td>
+<td id="_4af33776-1343-903c-3846-9be65ffa1713" valign="top" align="left"><tt>logicalLocations[].fullyQualifiedName</tt> (or <tt>properties.pointer</tt>)</td>
+</tr><tr id="_200a6e74-d6b1-7e21-b5fc-eeb06c2a37b4"><td id="_46f75b4f-5de9-a6d7-c7cf-68c485d89c07" valign="top" align="left"><tt>location.symbol</tt></td>
+<td id="_efce8da6-0b58-1d88-78ff-3a7719336d64" valign="top" align="left"><tt>logicalLocations[].name</tt> (or <tt>properties.symbol</tt>)</td>
+</tr><tr id="_fb2bcb9b-005d-911a-3bf0-3fb0995df5b6"><td id="_266ad760-ce8b-7997-2a91-d539be3ad733" valign="top" align="left"><tt>notes</tt></td>
+<td id="_7bbbd965-d560-606e-fdca-e786295c4d17" valign="top" align="left">appended lines of <tt>message.text</tt></td>
+</tr><tr id="_07fdaaf9-968a-44f2-47df-81130faa9d55"><td id="_f2774778-e836-1eb4-11df-44b2d7f4b77f" valign="top" align="left"><tt>related</tt></td>
+<td id="_4f47d7a8-3f05-e3de-5141-6300dadbb0fb" valign="top" align="left"><tt>relatedLocations</tt> or additional <tt>locations</tt></td>
+</tr><tr id="_13a77f5a-bcc7-912f-eb54-bf737e0d7994"><td id="_074b5032-2273-cf00-5753-b99cbfcdcda9" valign="top" align="left"><tt>correlation_id</tt>, <tt>metadata</tt>, <tt>source</tt></td>
+<td id="_faaaff1f-f72a-310a-8e2b-75016a62e7cf" valign="top" align="left"><tt>properties.&lt;key&gt;</tt></td>
 </tr></tbody>
 </table>
 
-<sourcecode id="_667eb0e6-7738-db35-b418-14130789af98" lang="json"><body>{
+<sourcecode id="_0f29530d-8fb8-a286-1b52-b2ea90d449ed" lang="json"><body>{
   "version": "2.1.0",
   "runs": [
     {
@@ -943,8 +1116,8 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "sources/doc-12345.adoc" },
-                "region": { "startLine": 42, "startColumn": 3 }
+                "artifactLocation": { "uri": "file:///home/user/sources/doc-12345.adoc" },
+                "region": { "startLine": 42, "startColumn": 3, "endLine": 42, "endColumn": 40 }
               }
             }
           ],
@@ -957,40 +1130,42 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 
 </clause>
 
-<clause id="_bf293ad7-15f9-a846-f644-929d3e188012" obligation="normative">
-<title id="_cbb6d28c-8424-22aa-1e4c-0cc66bb513ac">LSP projection</title>
-<table id="_754f267e-dcdd-d2f5-ba38-da6b02cb7edc"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_ab305ff7-063e-a7a6-5e35-a5e222b066c4"><th id="_46460d22-5a83-e364-eed7-eb271398a129" valign="top" align="left">Precono</th>
-<th id="_26ff1685-bb3d-074e-7410-de1549d3e01b" valign="top" align="left">LSP 3.17 Diagnostic</th>
+<clause id="_03f32f4c-8109-4cd7-ff5c-29ec1460f62f" obligation="normative">
+<title id="_f888eee8-9930-b1e3-fa45-21a556b1ffb4">LSP projection</title>
+<table id="_68e9f934-bbb0-023c-e331-f7136ef5a6f4"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_321d85c2-476d-4cb1-a27a-9639e343c18c"><th id="_44e12589-131f-00fe-9bea-f09962e5cb79" valign="top" align="left">Precono</th>
+<th id="_817826b2-969b-6d19-baf0-382e925f771f" valign="top" align="left">LSP 3.17 Diagnostic</th>
 </tr></thead>
-<tbody><tr id="_1bc0aa9e-69eb-b498-b0fa-1fecc70db4cc"><td id="_048626ba-ce53-2139-0726-a0e4e0a0b502" valign="top" align="left"><tt>message</tt></td>
-<td id="_b75841c3-01e2-fbe3-e86b-7898ad28f4df" valign="top" align="left"><tt>message</tt></td>
-</tr><tr id="_4c46102b-9483-8a11-4abc-c7cce6537db9"><td id="_67fbd946-9082-57ab-df6d-fb4e485708af" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
-<td id="_4be82dbb-43f7-8041-0aa6-379b0ac2b6bf" valign="top" align="left"><tt>severity: 1</tt></td>
-</tr><tr id="_d9288381-5517-72d3-c351-10fe41b4c66a"><td id="_ef83c88f-48d3-6b34-3f95-cc71b4dec4d8" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
-<td id="_1afef729-31a1-c9aa-123a-478775093d60" valign="top" align="left"><tt>severity: 2</tt></td>
-</tr><tr id="_6bb087a3-e303-bd6d-af6c-33966d649efc"><td id="_bc753f44-66a8-cdc5-9d10-3c241fd855e1" valign="top" align="left"><tt>severity</tt> <tt>info</tt></td>
-<td id="_173dd9de-d6d5-67e4-40e4-833ad7094389" valign="top" align="left"><tt>severity: 3</tt></td>
-</tr><tr id="_ac36f61f-b6c3-cc27-4a81-82a82b091142"><td id="_ee0f3ade-93ce-86d5-4252-e74f46f13085" valign="top" align="left"><tt>severity</tt> <tt>hint</tt></td>
-<td id="_6cabeea8-6253-fe57-0d5b-5df4f582e77a" valign="top" align="left"><tt>severity: 4</tt></td>
-</tr><tr id="_110c4668-99cf-147c-16d9-c80c09168748"><td id="_f851fa1c-b6ed-71c8-7bed-397b86d25f64" valign="top" align="left"><tt>code</tt></td>
-<td id="_852ebb33-f021-6000-919c-5fb949d77165" valign="top" align="left"><tt>code</tt></td>
-</tr><tr id="_8d388dd1-fa2a-a5c5-bce1-a1c3ddf4b66b"><td id="_407422b7-93ef-f5c3-e505-21cb251ac52d" valign="top" align="left"><tt>source</tt></td>
-<td id="_034b2f96-bab3-39b1-d5ea-d57fc4df57da" valign="top" align="left"><tt>source</tt></td>
-</tr><tr id="_0fb5dc19-8719-8d67-d675-91b9591feba1"><td id="_7d1db839-4746-494d-e116-04745b14f776" valign="top" align="left"><tt>location.line</tt>, <tt>column</tt> (1-based)</td>
-<td id="_d662b425-f425-ed42-d705-b2d48696be2a" valign="top" align="left"><tt>range.start.line = line - 1</tt>, <tt>range.start.character = column - 1</tt> (0-based, UTF-16 code units)</td>
-</tr><tr id="_2c31fe10-7b8b-5baf-78ff-22d529220f98"><td id="_db3b1ce2-7587-8b9c-0012-bcb40f2b6622" valign="top" align="left"><tt>location.span</tt></td>
-<td id="_cc640360-8dab-8193-600c-822707e89358" valign="top" align="left">convert offsets to <tt>range.end</tt> using the document text</td>
-</tr><tr id="_20c13ea0-4acc-f8d3-a336-2adbd5a4e6b3"><td id="_4df279a4-8fd6-4640-2533-ea150dcdc369" valign="top" align="left"><tt>related</tt></td>
-<td id="_3bca809e-f16d-4725-8329-79ade217f7ee" valign="top" align="left"><tt>relatedInformation</tt></td>
-</tr><tr id="_1b0e4a7a-28c8-8fad-17fa-dd1de1653bd3"><td id="_c93795f9-1f41-47f7-69ef-05547580b2b1" valign="top" align="left"><tt>metadata</tt>, <tt>correlation_id</tt>, <tt>status</tt></td>
-<td id="_17d2e3fe-6feb-4229-4d6e-9c6509fe05fa" valign="top" align="left"><tt>data</tt> (opaque to the client)</td>
+<tbody><tr id="_bcc2bfc8-5c2e-1799-6150-b2af26ee7941"><td id="_441648db-8bf6-861c-000c-4b11beec1301" valign="top" align="left"><tt>message</tt></td>
+<td id="_e656decc-32e0-193a-2a5c-102469d02664" valign="top" align="left"><tt>message</tt></td>
+</tr><tr id="_e851f51d-2d01-d81b-275a-9bf23e7d0c80"><td id="_42b7f71d-b409-b628-13c4-dfd119cee599" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
+<td id="_fff7662e-3978-8c6a-e1dc-14bfd8afbe0b" valign="top" align="left"><tt>severity: 1</tt></td>
+</tr><tr id="_02d70cab-457c-4f8a-cd7c-135bfd512b99"><td id="_c9c188ef-083e-f6ee-36e6-d982a8307fbd" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
+<td id="_e21f078b-039e-8885-379f-b1dc018f4654" valign="top" align="left"><tt>severity: 2</tt></td>
+</tr><tr id="_faf4c274-ca1e-860f-e7ee-b0cde565ca76"><td id="_ebdd7c4d-a7e4-1d08-30fa-6457fd9ac47e" valign="top" align="left"><tt>severity</tt> <tt>info</tt></td>
+<td id="_f5349d54-ccc2-8976-a023-e3828729c890" valign="top" align="left"><tt>severity: 3</tt></td>
+</tr><tr id="_cba8c2ef-baae-5469-fe64-4bb7a8a6f243"><td id="_8aa70b4e-5821-9e7f-24d4-907ce00f1139" valign="top" align="left"><tt>severity</tt> <tt>hint</tt></td>
+<td id="_3fdacc57-9456-d599-0ff9-bc6f2df7ae9d" valign="top" align="left"><tt>severity: 4</tt></td>
+</tr><tr id="_3fd72248-c085-3d25-8797-42153ae37326"><td id="_b64b0eac-189b-870f-99d0-0065d6c7179d" valign="top" align="left"><tt>code</tt></td>
+<td id="_8d00d19c-e65d-dcca-ab4f-90e7ac0db61d" valign="top" align="left"><tt>code</tt></td>
+</tr><tr id="_6949568f-9937-77d4-5f0c-65c91b42b278"><td id="_20059849-0af9-4abf-90bb-7b22b65b370e" valign="top" align="left"><tt>source</tt></td>
+<td id="_ca6b7f18-f12f-e978-7875-dc102e2ace56" valign="top" align="left"><tt>source</tt></td>
+</tr><tr id="_ac11c22d-6921-ff58-cd74-8b6ccf0920e2"><td id="_a3ae2b43-00f9-280f-2e24-bd9f5ce971c2" valign="top" align="left"><tt>location.range.start.line</tt>, <tt>location.range.start.column</tt> (1-based)</td>
+<td id="_fda54244-98bb-31f7-371d-a2ae14152429" valign="top" align="left"><tt>range.start.line = line - 1</tt>; <tt>range.start.character</tt> = the 0-based UTF-16 code-unit column</td>
+</tr><tr id="_e639256d-7450-6dc0-afdf-f590467e8907"><td id="_7244d2db-9699-b75d-f978-969c30bde4c4" valign="top" align="left"><tt>location.range.end</tt></td>
+<td id="_6cf237a4-499c-604f-c66b-cafbbba2078a" valign="top" align="left"><tt>range.end</tt> the same way</td>
+</tr><tr id="_166e648d-f95b-6951-7720-ec4802eb72b8"><td id="_6c46df49-cd12-6b30-402d-c116744a32db" valign="top" align="left"><tt>location.pointer</tt></td>
+<td id="_d443e127-3ebb-bad0-9cda-fbde33e7e2da" valign="top" align="left"><tt>code</tt> (when <tt>code</tt> is absent) or <tt>data.pointer</tt></td>
+</tr><tr id="_00531c88-9f6b-0bab-0118-65be5b769c3d"><td id="_37e58ef2-95e7-4b83-d9c4-84060d57310c" valign="top" align="left"><tt>related</tt></td>
+<td id="_79939939-6a21-70c5-e96b-4bf1ec659379" valign="top" align="left"><tt>relatedInformation</tt></td>
+</tr><tr id="_478d1107-9b0e-3a6e-422b-123df4c94b8a"><td id="_a4ef9eb3-285a-ad07-1ee7-533799a927b0" valign="top" align="left"><tt>metadata</tt>, <tt>correlation_id</tt>, <tt>status</tt></td>
+<td id="_b79a8df5-12a5-271c-77ac-52c8145020ea" valign="top" align="left"><tt>data</tt> (opaque to the client)</td>
 </tr></tbody>
 </table>
 
-<sourcecode id="_aeafe6a0-7eb5-82d1-7571-73d39e283f2a" lang="json"><body>{
+<sourcecode id="_45cb670d-4f6f-c66f-3665-fbf843021d63" lang="json"><body>{
   "range": {
     "start": { "line": 41, "character": 2 },
-    "end": { "line": 41, "character": 2 }
+    "end": { "line": 41, "character": 39 }
   },
   "severity": 2,
   "code": "VALIDATE_XREF_UNRESOLVED",
@@ -999,99 +1174,105 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 }</body></sourcecode>
 
 
-<p id="_48f486e9-a837-bf24-4802-4c6352db6c42">A <tt>Location</tt> without a line has no LSP range; such diagnostics go to a file-level diagnostic (from line 0 to the document end) or the host’s output panel.</p>
+<p id="_1dc107de-d482-ef71-4e86-79ba071e290f">A <tt>Location</tt> without a <tt>range</tt> has no LSP range; such diagnostics go to a file-level diagnostic (from line 0 to the document end) or the host’s output panel.</p>
+
+<p id="_23771470-0893-be64-b19a-e843e261bb2a">Precono counts offsets, lines and columns in Unicode scalar values; LSP counts  <tt>character</tt> in UTF-16 code units. A host converting between the two reads the artifact text.</p>
 </clause>
 
-<clause id="_7b534006-0526-738e-c49a-6aa7856b5f9a" obligation="normative">
-<title id="_c1f6a525-6996-a055-5b5e-f2a91f8e603d">OCSF-style mapping notes</title>
-<p id="_2ea9c42a-279f-3b3d-8fcc-a73b6985d87b">OCSF (Open Cybersecurity Schema Framework) is a security-telemetry schema. Precono adopted OCSF’s meta-model structure, not its vocabulary. An optional OCSF event adapter lets Precono messages flow into OCSF or SIEM pipelines; it is a host-side adapter, never part of the core model.</p>
+<clause id="_8a6f3c23-df6a-4832-0529-12cd4156763a" obligation="normative">
+<title id="_b309f981-2abf-4896-55c0-b70e4d199e72">OCSF-style mapping notes</title>
+<p id="_ffc8f55f-482b-8d24-92b9-7ca90af24dca">OCSF (Open Cybersecurity Schema Framework) is a security-telemetry schema. Precono adopted OCSF’s meta-model structure, not its vocabulary. An optional OCSF event adapter lets Precono messages flow into OCSF or SIEM pipelines; it is a host-side adapter, never part of the core model.</p>
 
-<table id="_d4ff044c-f006-1c0c-5a97-311a676f6a8f"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_1e48d583-ea13-2a43-e432-35531718d8da"><th id="_4197946a-619a-d0e8-5a79-86ba72e57018" valign="top" align="left">Precono</th>
-<th id="_4854d93e-b8a7-ac43-e5ca-9c47617461fe" valign="top" align="left">OCSF-style field</th>
+<table id="_dff835d6-bef2-e1d3-c957-b343f1292a05"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_ebdbd7f0-5fe7-a0fe-794b-bb36f0d48a1f"><th id="_a1123384-02c6-852f-03ba-79f32ee8db9f" valign="top" align="left">Precono</th>
+<th id="_4b08f5bc-cc74-0803-d8eb-24ebac82108f" valign="top" align="left">OCSF-style field</th>
 </tr></thead>
-<tbody><tr id="_280a82e1-00b0-96c9-ce97-770bd4289c8d"><td id="_3a816d53-48f8-bba9-943e-36e678648bd1" valign="top" align="left"><tt>message</tt></td>
-<td id="_36723bc8-4fa9-c064-a53c-6b5b47886353" valign="top" align="left"><tt>message</tt></td>
-</tr><tr id="_52efa896-6c03-d32c-32cf-968412761d2c"><td id="_b1294540-7076-6443-fc8a-2fc77f7d799d" valign="top" align="left"><tt>correlation_id</tt></td>
-<td id="_3828dcc6-ec85-577c-1097-37110e600ff5" valign="top" align="left"><tt>correlation_uid</tt></td>
-</tr><tr id="_a9f3c98c-9570-cdc1-0d93-ee084c292ecd"><td id="_464bdf7e-a789-1fe6-c7a5-cb51c0642e9e" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
-<td id="_8c39c7bd-e8e2-5194-f3ea-250a4832318e" valign="top" align="left"><tt>severity_id: 4</tt> (High)</td>
-</tr><tr id="_5c25df62-f22f-b7ba-6d00-73a598cec88b"><td id="_b434575d-6a0e-d309-8564-e12373e509e8" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
-<td id="_1c471db2-b75a-20b2-138c-2b088464f657" valign="top" align="left"><tt>severity_id: 3</tt> (Medium)</td>
-</tr><tr id="_dc416dfd-e8c9-aef2-5ddc-6907b0706533"><td id="_145250c6-eebf-5109-2e36-2c62a022751f" valign="top" align="left"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td>
-<td id="_b9e337d4-bf70-3691-de5d-11c414940800" valign="top" align="left"><tt>severity_id: 1</tt> (Informational)</td>
-</tr><tr id="_17239607-a6e2-61de-38d5-a7557a3bcb42"><td id="_f2fc0419-b208-5e97-d138-e7b6770c0581" valign="top" align="left"><tt>level</tt> <tt>fatal</tt></td>
-<td id="_627bc7e4-52fb-f9a5-a150-e1824384ddf8" valign="top" align="left"><tt>severity_id: 6</tt> (Fatal)</td>
-</tr><tr id="_1c8b2648-331c-916d-0e98-d99e9d46c322"><td id="_19be1f7c-521a-d974-930a-7570d313c39e" valign="top" align="left"><tt>level</tt> <tt>error</tt></td>
-<td id="_3c0a4f01-2a13-5b0e-6c96-a38db47bd702" valign="top" align="left"><tt>severity_id: 4</tt> (High)</td>
-</tr><tr id="_8d31acee-4a9d-d7b1-a7cd-cfd6d33a130f"><td id="_c17353c2-d6b8-dbec-4788-d0517b6fe2d6" valign="top" align="left"><tt>level</tt> <tt>warn</tt></td>
-<td id="_b9db64a8-e635-90a5-8cca-bf3bc4ef8d71" valign="top" align="left"><tt>severity_id: 3</tt> (Medium)</td>
-</tr><tr id="_2e46b330-7022-ca44-2438-d8d62aca730b"><td id="_ef3dd250-0d87-1d11-54cc-579f2644998e" valign="top" align="left"><tt>level</tt> <tt>info</tt>, <tt>debug</tt>, <tt>trace</tt></td>
-<td id="_e4393fd1-6034-c4af-7655-ed378d575427" valign="top" align="left"><tt>severity_id: 1</tt> (Informational)</td>
-</tr><tr id="_3d015fa5-38c6-55f1-1e06-69fe2ecb616b"><td id="_46bb9468-c118-934e-0c97-8946c7b27cf8" valign="top" align="left"><tt>status</tt> <tt>open</tt></td>
-<td id="_2a67bf43-ee6b-47ca-fa5f-0a75289845ed" valign="top" align="left"><tt>status_id: 1</tt> (New)</td>
-</tr><tr id="_6a56843e-b82c-3a29-06ca-8decdd320f18"><td id="_fb3bfa64-9f36-97f6-a776-d733743ca858" valign="top" align="left"><tt>status</tt> <tt>resolved</tt></td>
-<td id="_8506f4e3-0bf3-d2c5-6724-4f0b75f6f187" valign="top" align="left"><tt>status_id: 2</tt> (Closed)</td>
-</tr><tr id="_c982d7bd-3901-adf1-dbb0-b1da6c421e1c"><td id="_2e6ba686-b5e4-1242-1cde-187b2688c4a4" valign="top" align="left"><tt>status</tt> <tt>suppressed</tt></td>
-<td id="_0c2284ac-76f0-18c5-6133-7a548921daef" valign="top" align="left"><tt>status_id: 3</tt> (Suppressed)</td>
-</tr><tr id="_28d1b8a5-64de-4ccc-3cf0-6e3da44f1aaf"><td id="_587bdcbc-8539-0e1a-f333-43c6f0b7a475" valign="top" align="left"><tt>timestamp</tt></td>
-<td id="_602eeec8-ad47-b4f8-f1d6-0f75974c95ab" valign="top" align="left"><tt>time</tt> (Unix epoch milliseconds)</td>
-</tr><tr id="_1d5e0f95-c488-f256-c226-cf65fd7ab0b8"><td id="_8a251c28-daf0-fa03-0ae5-ea623e56f81f" valign="top" align="left"><tt>channel</tt></td>
-<td id="_8d9593f2-2099-9dc6-0487-f1e5449cb724" valign="top" align="left">event class or activity, or <tt>metadata.log_name</tt></td>
-</tr><tr id="_e9c5a9bc-1b63-2e9d-540f-7d545762358a"><td id="_e057062f-e01b-7659-639b-4b2fc5cf480a" valign="top" align="left"><tt>attributes</tt>, <tt>metadata</tt></td>
-<td id="_73c8d5df-d43a-341d-5d92-a798a9beb464" valign="top" align="left">top-level OCSF attributes or <tt>unmapped</tt></td>
-</tr><tr id="_ff1e35aa-da43-723c-9729-a0804b4b4412"><td id="_889fae22-8b62-e65d-77cc-d22b1b198941" valign="top" align="left">unknown Precono fields</td>
-<td id="_93de40cc-42c2-fd1e-1b59-c3c9cd2aed3c" valign="top" align="left">OCSF <tt>unmapped</tt> map</td>
+<tbody><tr id="_102aaf6b-ba52-b74a-e868-fd637c258564"><td id="_3da23ada-51bf-bc0e-73e6-0560802c8252" valign="top" align="left"><tt>message</tt></td>
+<td id="_b19a221b-3b7f-fbec-833d-42e92c1299fe" valign="top" align="left"><tt>message</tt></td>
+</tr><tr id="_dd083568-cbc1-ce91-45ba-4f288cf90b99"><td id="_3e2d75e1-828b-6b3a-d872-566aa0009d9f" valign="top" align="left"><tt>correlation_id</tt></td>
+<td id="_4245be9f-ea42-5bcd-4d69-715f4f318be9" valign="top" align="left"><tt>correlation_uid</tt></td>
+</tr><tr id="_22a767c9-19e9-df4d-e641-77c829ff0a6e"><td id="_f54ec57f-f4be-a413-39e3-037a64f81132" valign="top" align="left"><tt>severity</tt> <tt>error</tt></td>
+<td id="_6d833f48-7c57-631a-dbb4-01bac4b8efc3" valign="top" align="left"><tt>severity_id: 4</tt> (High)</td>
+</tr><tr id="_a1649285-f5ba-79f8-68f7-8495eb2ed343"><td id="_d526aab4-b7d5-8aee-ee44-d1bb77d5730f" valign="top" align="left"><tt>severity</tt> <tt>warning</tt></td>
+<td id="_609faf11-677b-2ac1-bd1d-3f84344c9eb9" valign="top" align="left"><tt>severity_id: 3</tt> (Medium)</td>
+</tr><tr id="_05a2c80b-784b-aa20-52a2-2af550cfa48f"><td id="_9cb36349-0aa8-6dcc-a7fc-c3b3ca194988" valign="top" align="left"><tt>severity</tt> <tt>info</tt>, <tt>hint</tt></td>
+<td id="_893b7241-d9ac-a953-11ad-919f98d3bc44" valign="top" align="left"><tt>severity_id: 1</tt> (Informational)</td>
+</tr><tr id="_98c84974-60c6-e7f5-18ea-5c4c1343b878"><td id="_bb7217d9-6cea-5c77-94f7-802f90b6550b" valign="top" align="left"><tt>level</tt> <tt>fatal</tt></td>
+<td id="_f542fa06-a088-e2a2-9e69-b36ecc8de86f" valign="top" align="left"><tt>severity_id: 6</tt> (Fatal)</td>
+</tr><tr id="_9a134585-c3cb-cf34-28b2-a3b9ee4010df"><td id="_972f4458-c678-ae6b-04cd-07c01e8af8f8" valign="top" align="left"><tt>level</tt> <tt>error</tt></td>
+<td id="_b725fd02-afbf-dd6c-c9fa-5419c6f9c03a" valign="top" align="left"><tt>severity_id: 4</tt> (High)</td>
+</tr><tr id="_75f7528f-cb4b-2333-0e63-a370dcf47272"><td id="_27942c45-caac-7ade-5235-de0ff858a4aa" valign="top" align="left"><tt>level</tt> <tt>warn</tt></td>
+<td id="_6d14689c-2866-24ae-23a0-762e8f11b269" valign="top" align="left"><tt>severity_id: 3</tt> (Medium)</td>
+</tr><tr id="_373d969c-e709-e062-68f4-b43715df60a2"><td id="_e41abd04-faef-0f7e-1e46-15193e80cac8" valign="top" align="left"><tt>level</tt> <tt>info</tt>, <tt>debug</tt>, <tt>trace</tt></td>
+<td id="_249609f3-3df2-9f1e-0273-53a48888ae69" valign="top" align="left"><tt>severity_id: 1</tt> (Informational)</td>
+</tr><tr id="_c73a62b0-d823-5a76-db39-3fb7588235ac"><td id="_a584fe2e-2079-8906-bf21-b6efd4e492e4" valign="top" align="left"><tt>status</tt> <tt>open</tt></td>
+<td id="_4db766b6-7325-c83b-3139-1d900cdb585c" valign="top" align="left"><tt>status_id: 1</tt> (New)</td>
+</tr><tr id="_d15428a7-bcf0-823b-9a8b-29c7b5e16d64"><td id="_5b893fa7-8711-c320-d517-4202f6259ca4" valign="top" align="left"><tt>status</tt> <tt>resolved</tt></td>
+<td id="_471b2b79-5edd-c8b6-9fa9-31ea0b4f9210" valign="top" align="left"><tt>status_id: 2</tt> (Closed)</td>
+</tr><tr id="_cd528e68-84ee-949f-2dd5-2e42d3e05ff1"><td id="_3fd7fe71-db7e-58c9-ebbb-6042f0d8e721" valign="top" align="left"><tt>status</tt> <tt>suppressed</tt></td>
+<td id="_67ffd1fc-b32e-a4b1-b561-15619ed3fd66" valign="top" align="left"><tt>status_id: 3</tt> (Suppressed)</td>
+</tr><tr id="_eb26cd16-d585-2465-8300-2c5c6351c096"><td id="_d83070e1-6fc1-82c7-9d65-b0648169fb6c" valign="top" align="left"><tt>timestamp</tt></td>
+<td id="_30520d82-c348-5681-01d8-f9ed08e7da7c" valign="top" align="left"><tt>time</tt> (Unix epoch milliseconds)</td>
+</tr><tr id="_7b3f6d72-3048-0e87-2144-25d2c298a6ed"><td id="_07652400-ed60-31e2-3520-2929c934fcca" valign="top" align="left"><tt>channel</tt></td>
+<td id="_ac7c6fae-4c8b-8ab6-0a04-15fea23916ea" valign="top" align="left">event class or activity, or <tt>metadata.log_name</tt></td>
+</tr><tr id="_e9272826-d80f-021f-54d7-3abc83db41c8"><td id="_a210a59e-a678-2982-b1ef-6ca621a37ba6" valign="top" align="left"><tt>attributes</tt>, <tt>metadata</tt></td>
+<td id="_177e4847-b5a4-0e35-736f-d3430bc72f48" valign="top" align="left">top-level OCSF attributes or <tt>unmapped</tt></td>
+</tr><tr id="_7b9d4f5c-29ac-6118-0c72-01beb10651ed"><td id="_d6cd5925-8f11-1cd9-9a0c-4c8672d05f5e" valign="top" align="left">unknown Precono fields</td>
+<td id="_b7a3ec40-ed3b-8b01-fb68-6eacb2d26863" valign="top" align="left">OCSF <tt>unmapped</tt> map</td>
 </tr></tbody>
 </table>
 
-<p id="_f41b9534-0289-37af-dede-f9de62a5de3d">Notes: <tt>class_uid</tt>, <tt>type_uid</tt>, <tt>activity_id</tt> and <tt>metadata.version</tt> are OCSF-required and event-class specific — the host supplies them. OpenTelemetry log pipelines can consume the same fields without OCSF (<tt>severity</tt> to <tt>SeverityText</tt> and <tt>SeverityNumber</tt>, <tt>channel</tt> to instrumentation scope or  <tt>event.name</tt>, <tt>correlation_id</tt> to a trace or span correlation attribute,  <tt>attributes</tt> to log record attributes). Keep the adapter lossless: any Precono field with no OCSF counterpart goes into the OCSF  <tt>unmapped</tt> map or <tt>additional_fields</tt> rather than being dropped.</p>
+<p id="_1cc4620b-f68a-012e-d752-58efd7c96b71">Notes: <tt>class_uid</tt>, <tt>type_uid</tt>, <tt>activity_id</tt> and <tt>metadata.version</tt> are OCSF-required and event-class specific — the host supplies them. OpenTelemetry log pipelines can consume the same fields without OCSF (<tt>severity</tt> to <tt>SeverityText</tt> and <tt>SeverityNumber</tt>, <tt>channel</tt> to instrumentation scope or  <tt>event.name</tt>, <tt>correlation_id</tt> to a trace or span correlation attribute,  <tt>attributes</tt> to log record attributes). Keep the adapter lossless: any Precono field with no OCSF counterpart goes into the OCSF  <tt>unmapped</tt> map or <tt>additional_fields</tt> rather than being dropped.</p>
 </clause>
 </clause>
 
-<clause id="_ea74c8fd-05d7-0d83-f1e2-a02fc7d30a2c" obligation="normative">
-<title id="_e499f69a-c963-37a4-031c-6b4334a863d4">Conformance</title>
-<clause id="_400e14c4-5c04-e662-95d7-9f0ffe3b0340" obligation="normative">
-<title id="_66a5b2b9-9f1f-5e86-54e7-e21fc638f938">Tests</title>
-<p id="_23bbe7c4-57c4-f3a2-badf-48ae7ced3c1d">The conformance testsuite (precono-testsuite) holds shared JSON vectors: <tt>valid.json</tt>, <tt>invalid.json</tt>, <tt>roundtrip.json</tt>, <tt>unmapped.json</tt>, <tt>enums.json</tt> and  <tt>profiles.json</tt>. Every runtime runs every vector:</p>
+<clause id="_b790fbce-c77c-e1c4-8ffc-9493418ef21a" obligation="normative">
+<title id="_f2801bd6-942a-fe2c-f432-adc173f999cf">Conformance</title>
+<clause id="_4f452f46-4e63-b5d6-be5d-0015fe8f34a0" obligation="normative">
+<title id="_ade46cca-1ab3-a395-859f-626dcb28cd48">Tests</title>
+<p id="_74b316a0-7a54-02af-91ec-9a22deff5b2b">The conformance testsuite (precono-testsuite) holds shared JSON vectors: <tt>valid.json</tt>, <tt>invalid.json</tt>, <tt>roundtrip.json</tt>, <tt>unmapped.json</tt>, <tt>enums.json</tt>, <tt>profiles.json</tt>, <tt>jsonld.json</tt> and <tt>canonical.json</tt>. Every runtime runs every vector:</p>
 
-<ul id="_51096a46-5e60-441b-f2c2-e71f1d3548e3"><li><p id="_636f5030-e783-3c8d-e77a-d5120a148b56"><strong>valid</strong>: input validates and parses;</p>
+<ul id="_7ce8b4b7-9297-b4a4-29f7-d20fdd453632"><li><p id="_95968b56-537b-de1d-c673-dabd0e217c9e"><strong>valid</strong>: input validates and parses;</p>
 </li>
-<li><p id="_5e4282be-9bba-7bbd-2ce1-9edcfa691e81"><strong>invalid</strong>: input fails validation with the listed (pointer, keyword) pairs and parse fails;</p>
+<li><p id="_9a24adf1-dc14-eec8-3c5d-f37db71b663c"><strong>invalid</strong>: input fails validation with the listed (pointer, keyword) pairs and parse fails;</p>
 </li>
-<li><p id="_6d53cc30-8484-f73f-dd0d-5bee0a44e9e6"><strong>roundtrip</strong>: parse then serialize deep-equals the canonical output and is idempotent;</p>
+<li><p id="_9ecbb9c6-c593-8243-dba9-5ca3daa220d1"><strong>roundtrip</strong>: parse then serialize deep-equals the canonical output and is idempotent;</p>
 </li>
-<li><p id="_407f234f-abb3-e117-9f65-37bd8e226ec5"><strong>unmapped</strong>: unknown fields captured in the model map and written back at the top level;</p>
+<li><p id="_4d78f484-382b-57b4-9638-7dcfd81b00fe"><strong>unmapped</strong>: unknown fields captured in the model map and written back at the top level;</p>
 </li>
-<li><p id="_b9c8ef46-e516-3289-9a9a-619b3fe607be"><strong>enums</strong>: runtime vocabularies equal the schema enums and rejected values fail with keyword  <tt>enum</tt>;</p>
+<li><p id="_86c77006-854b-be2e-2595-7dbb611923db"><strong>enums</strong>: runtime vocabularies equal the schema enums and rejected values fail with keyword  <tt>enum</tt>;</p>
 </li>
-<li><p id="_d28fe595-22f2-e801-9f2a-0d05a9052608"><strong>profiles</strong>: profile-fragment metaschema and namespace lint, plus registry validation.</p>
+<li><p id="_e635000d-2654-a869-c265-b9fa765d328a"><strong>profiles</strong>: profile-fragment metaschema and namespace lint, plus registry validation;</p>
+</li>
+<li><p id="_3b7dd51c-4b8c-83b6-c619-0a09ef24007e"><strong>jsonld</strong>: messages carrying <tt>@context</tt>, <tt>@type</tt> and <tt>@id</tt> validate, parse and serialize with the keywords as first-class fields;</p>
+</li>
+<li><p id="_517c093d-988e-c56e-1428-cca23b055809"><strong>canonical</strong>: <tt>canonical_json(input)</tt> equals the RFC 8785 golden output byte for byte.</p>
 </li>
 </ul>
 </clause>
 
-<clause id="_61f3acdc-e63b-7e7b-19d3-6e73655ea8c4" obligation="normative">
-<title id="_260b4829-87eb-3f0e-19e9-8dada685711c">Runtimes</title>
-<table id="_586d6a6c-89e1-8c7a-a179-0b68497953ac"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_aa65dc4b-4f94-f2ab-c8da-8865c759976b"><th id="_c5774b37-5d86-d825-bba1-88a475bc0e86" valign="top" align="left">Repository</th>
-<th id="_614423e5-4d15-7824-07d0-17114954cc81" valign="top" align="left">Role</th>
+<clause id="_dc5c2df5-b64c-04c8-279d-d3dc84417a39" obligation="normative">
+<title id="_99978e3b-e8ba-dd7a-93db-f322e943b028">Runtimes</title>
+<table id="_4e745622-a577-552d-119c-c6634e4b165e"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_176c7740-9e41-3afc-49b4-0ac32771ec3a"><th id="_9bef6f37-46b8-0693-fb90-77748154a78c" valign="top" align="left">Repository</th>
+<th id="_d54ff133-12bc-73e2-3559-ca799f28dbaf" valign="top" align="left">Role</th>
 </tr></thead>
-<tbody><tr id="_8cb84e64-7bf7-fd9a-3e30-8bdfa1643e8e"><td id="_da8cfd5e-7a48-133d-34e3-a5dcad06728e" valign="top" align="left"><tt>precono-schema</tt></td>
-<td id="_e344df4c-807b-02c8-c4ae-8bebf849f4f2" valign="top" align="left">Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.</td>
-</tr><tr id="_91afab31-3a84-1c9e-152e-adc481cad249"><td id="_16c7c65d-923a-893c-10ba-ebc88436819b" valign="top" align="left"><tt>precono-testsuite</tt></td>
-<td id="_17b49133-5b8e-9085-f8d5-d75885cc97cf" valign="top" align="left">Cross-runtime JSON conformance vectors.</td>
-</tr><tr id="_cbe7e53c-9dea-f3fe-39da-9abc8819f4c0"><td id="_741c065c-2c83-3022-f153-f35e9c03f1ad" valign="top" align="left"><tt>precono-rs</tt></td>
-<td id="_1f409af4-c237-afca-a26c-6fc5838f9547" valign="top" align="left">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry.</td>
-</tr><tr id="_bb7db1d2-0105-a478-3547-22d60aad3e95"><td id="_65387b07-cf71-1206-bd7b-b99d28623c58" valign="top" align="left"><tt>precono-ruby</tt></td>
-<td id="_2a575cd0-adbb-f7de-600a-5b411bbbfd15" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, generator specs.</td>
-</tr><tr id="_e165b822-4e40-ecd2-0482-7695c9a112bf"><td id="_05c6388f-31f4-4f9f-5628-b6b90dd9a219" valign="top" align="left"><tt>precono-python</tt></td>
-<td id="_d0cb19bc-5a76-c0dc-12b8-96976dd44cf7" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, stdlib validation, pytest suite.</td>
-</tr><tr id="_6dc555cb-97e7-af53-9e49-d8e96327e0ec"><td id="_876cf513-4ada-dc94-c67b-27015d720100" valign="top" align="left"><tt>precono-ts</tt></td>
-<td id="_d2fb3f40-791d-eb2f-5720-f94874694a3a" valign="top" align="left">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, <tt>node --test</tt> suite.</td>
-</tr><tr id="_5e3a1f84-812c-560a-1434-4ec8d9f1fa5a"><td id="_4aefd6e2-1254-278d-fade-4c870e76dc49" valign="top" align="left"><tt>precono.github.io</tt></td>
-<td id="_28eaf6e6-4591-f007-e145-2d83976a9792" valign="top" align="left">Website.</td>
+<tbody><tr id="_dacce80b-2790-13b6-4325-a1be2cbe3943"><td id="_308c67ca-eafd-acf7-aa78-43dc6fc7a472" valign="top" align="left"><tt>precono-schema</tt></td>
+<td id="_2be0efca-eb5a-51b6-4a45-34aebcf6deef" valign="top" align="left">Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.</td>
+</tr><tr id="_593455d5-1192-b6ae-c617-57933b6c2a4b"><td id="_934d861f-2b10-c113-723f-126f321f6ca4" valign="top" align="left"><tt>precono-testsuite</tt></td>
+<td id="_4d339aba-f1ca-ddfe-2659-2748177a29ce" valign="top" align="left">Cross-runtime JSON conformance vectors.</td>
+</tr><tr id="_2371cb7b-f026-5a6a-c8d4-cd2f728fe175"><td id="_59eabfac-8376-5dd2-5f55-b31ad421c8db" valign="top" align="left"><tt>precono-rs</tt></td>
+<td id="_169d64ef-dcd2-a897-4207-8b170a6048df" valign="top" align="left">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry.</td>
+</tr><tr id="_bb244dbb-6d99-c474-a5c9-0856fa52370e"><td id="_93a94059-d1e1-58bc-2048-fe9b44969714" valign="top" align="left"><tt>precono-ruby</tt></td>
+<td id="_c64b9446-56ad-bd9a-9003-c2de6355eab4" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, generator specs.</td>
+</tr><tr id="_198558ad-e999-b682-c7a8-89e46163b1e5"><td id="_2fa45b5a-ba2a-5475-8fb0-2d2b813f7447" valign="top" align="left"><tt>precono-python</tt></td>
+<td id="_85432a70-80f4-ccf0-7b58-616f589a910a" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, stdlib validation, pytest suite.</td>
+</tr><tr id="_61689941-fbb3-a59c-05db-c74c0424115d"><td id="_3dfc5456-2159-99f6-5793-caab843736fb" valign="top" align="left"><tt>precono-ts</tt></td>
+<td id="_e025753b-607d-61a1-53cb-1b723dd0d9cd" valign="top" align="left">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, <tt>node --test</tt> suite.</td>
+</tr><tr id="_87204c7b-c161-09f1-680c-f5c11ebfa46f"><td id="_fb571b1d-b9ab-2d89-de69-6d35e9d847b7" valign="top" align="left"><tt>precono.github.io</tt></td>
+<td id="_8b0564c9-c0a1-954e-44db-d86b2faaed22" valign="top" align="left">Website.</td>
 </tr></tbody>
 </table>
 
-<p id="_8466409c-82a8-31e5-dd4f-912fa13d9f7c">All repositories are licensed under the MIT License.</p>
+<p id="_5b72379b-acdd-c93a-964b-4368569867d4">All repositories are licensed under the MIT License.</p>
 </clause>
 </clause>
 </sections>

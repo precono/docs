@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma xmlns="https://www.metanorma.org/ns/standoc" type="semantic" version="2.9.4" schema-version="v2.3.0" flavor="ribose">
+<bibdata type="standard">
+<title language="en" type="main">Precono — 2028 design agenda</title>
+<docidentifier primary="true" type="Ribose Inc.">PS 0002</docidentifier><docnumber>PS 0002</docnumber><date type="published"><on>2026-12-29</on></date><contributor><role type="author"/><organization>
+<name>Ribose Inc.</name>
+<address><formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress></address></organization></contributor><contributor><role type="author"/><person>
+<name><completename>Ronald Tse</completename></name>
+<affiliation><organization>
+<name>Ribose</name>
+</organization></affiliation></person></contributor><contributor><role type="author"><description>committee</description></role><organization>
+<name>Ribose Inc.</name>
+<subdivision type="Committee" subtype="technical">
+<name>Precono</name>
+</subdivision></organization></contributor><contributor><role type="publisher"/><organization>
+<name>Ribose Inc.</name>
+<address><formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress></address></organization></contributor><edition>1.0</edition><language>en</language><script>Latn</script><status><stage>published</stage></status><copyright><from>2026</from><owner><organization>
+<name>Ribose Inc.</name>
+<address><formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress></address></organization></owner></copyright><ext><doctype>standard</doctype><flavor>ribose</flavor><security>unrestricted</security></ext></bibdata><metanorma-extension><semantic-metadata><stage-published>true</stage-published></semantic-metadata>
+<presentation-metadata><output-extensions>xml,html,pdf,rxl</output-extensions><toc-heading-levels>2</toc-heading-levels><html-toc-heading-levels>2</html-toc-heading-levels><doc-toc-heading-levels>2</doc-toc-heading-levels><pdf-toc-heading-levels>2</pdf-toc-heading-levels></presentation-metadata></metanorma-extension>
+<boilerplate><copyright-statement>
+
+<clause id="_81bb91f1-8ca7-1476-7150-6c55a0e1276d" obligation="normative"><p id="_2f99fb1a-6c8b-c002-e8cc-ea45a873756c">© Ribose Inc. 2026</p>
+</clause>
+</copyright-statement>
+
+<legal-statement>
+
+<clause id="_7e0f3c63-3fc9-65cf-37f7-b94afa0dbc5d" obligation="normative"><p id="_50bbfa02-61c3-8332-bad8-61e7389d1808">All rights reserved. Unless otherwise specified, no part of this publication may be reproduced or utilized otherwise in any form or by any means, electronic or mechanical, including photocopying, or posting on the internet or an intranet, without prior written permission. Permission can be requested from the address below.</p>
+</clause>
+</legal-statement>
+
+<feedback-statement>
+
+<clause id="_310a94ed-9b3b-55ae-882d-7b9734a5474e" obligation="normative"><p id="_e252883d-879c-4220-abfd-4f8ea82738e9" anchor="boilerplate-name" align="left">Ribose Inc.</p>
+
+<p id="_ace8af1b-8faf-1380-6497-ea3b3ea492a9" anchor="boilerplate-address" align="left">167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom<br/> <br/> <link target="mailto:copyright@ribose.com"/><br/> <link target="https://www.ribose.com">www.ribose.com</link></p>
+</clause>
+</feedback-statement>
+</boilerplate><preface><introduction id="_49028edd-aa12-9036-2d77-dd62541de7ef" obligation="informative">
+<title id="_2b2e98d1-114a-3da4-8556-01ae0a724280">Introduction</title>
+<p id="_78d8ca18-6e0d-074b-70af-993fd7d03b81">These design notes record the Precono 2028 design agenda: the capabilities that the schema 0.2 core deliberately leaves out, and the direction for developing them without breaking the neutral, engine-independent contract.</p>
+
+<p id="_838fa58e-d0e4-d549-7c12-6451f450f6b7">Each section corresponds to one design issue in the <tt>precono/docs</tt> repository (docs#2 to docs#9), plus schema-registry federation from precono-schema#6. The notes are design inputs, not normative text: they state the problem, a proposed shape and the open questions, and become normative only when a future revision of PS 0001 adopts them.</p>
+</introduction></preface><sections>
+<clause id="_11219b7d-f422-6da8-d08e-92b2d2eca57b" obligation="normative">
+<title id="_5bb85262-d977-8eb7-15c6-c982fae491cb">Profiles as contracts (docs#2)</title>
+<p id="_133dd232-e048-4740-d76b-c9a0cfc831be"><strong>Problem.</strong> OpenTelemetry semantic conventions are centralized conventions, instrumentation scope is a bare string, and nobody can ask a library “what codes and channels do you declare?” or validate a message against its emitter’s contract.</p>
+
+<p id="_2023ff74-a984-aec6-bc4f-6d90ccf78328"><strong>Design.</strong></p>
+
+<ul id="_f6e71faf-26b0-c7e9-993d-9cd718cec840"><li><p id="_eb8a4784-564e-8655-638d-97f28aff581c">A profile is a library’s contract, not merely a registry input: it declares its codes (with owner, default severity, documentation, stability and deprecation), its channels, its extension attributes and its JSON-LD context fragment.</p>
+</li>
+<li><p id="_808db7e0-8356-b9d6-d5f1-93ac91ce63c6"><strong>Capability discovery.</strong> The provider API (<tt>precono_profile</tt>, <tt>precono_channels</tt>) lets a host enumerate what a library declares; the host merges the fragments into one  <tt>Registry</tt> (schema 0.2, PS 0001).</p>
+</li>
+<li><p id="_e42b347a-50ed-de02-a5c3-06ad284e74aa"><strong>Validation at ingest.</strong> A receiver or collector validates an incoming message against the emitter’s profile or the merged registry — the <tt>unregistered_source</tt>, <tt>namespace</tt> and <tt>undeclared_extension</tt> checks are the seed. Unknown codes are flagged; a strict mode rejects them.</p>
+</li>
+<li><p id="_6b4f6f88-a0b0-72be-0e92-de2b5612cd8c"><strong>Signed profiles.</strong> A profile may carry a detached signature over its canonical JSON (RFC 8785) digest, so a host can pin the contract it validates against.</p>
+</li>
+<li><p id="_e064e3f2-8e75-f4f7-7c78-a1e26a27ff26"><strong>Open questions.</strong> Who owns the signing key and its revocation; how a signed profile is distributed; how registries of profiles are federated (see  <xref target="registry-federation"/>).</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_c6dfeabe-4ba3-9eb1-e8b9-f270b5a272dd" obligation="normative">
+<title id="_ed939951-3aa5-6ea4-8c77-91bd06adc2d8">Namespace policy, filter and routing grammar (docs#3)</title>
+<p id="_ca92a0f3-238f-5bf7-62a1-d93dbf55414d"><strong>Problem.</strong> Every runtime has its own filter syntax (<tt>RUST_LOG</tt>/EnvFilter, logging configs), and routing lives in collector configurations (OpenTelemetry processors, Vector VRL, Fluent Bit). Suppression, routing and scaling policy are not portable across tools or runtimes.</p>
+
+<p id="_eae67f18-f5b4-70c0-a293-7cd4f86f0918"><strong>Design.</strong> A portable, model-aware policy grammar over Precono namespaces:</p>
+
+<ul id="_f70edb1c-6583-f77e-f734-00564ad25a2c"><li><p id="_e88a2c3c-b42f-2cff-86ec-225f5d88c526"><strong>filter</strong>: hierarchical namespace selectors with a level, e.g. <tt>PRECONO_LOG="relaton.*=warn,metanorma.compile=debug"</tt>, matched against channel names, source names and diagnostic code namespaces.</p>
+</li>
+<li><p id="_ab21f67a-2782-bc9c-6cad-e59095d92add"><strong>routing</strong>: rules by namespace, code or severity to sinks, e.g. <tt>metanorma.validate=&gt;sarif://</tt> and <tt>*=otlp://</tt>, with <tt>text://</tt>, <tt>jsonl://</tt>, <tt>file://</tt> and the host’s output panel as targets.</p>
+</li>
+<li><p id="_204cd7e9-ec57-3d7a-9d9a-d3672d3b1e83"><strong>policy</strong>: severity escalation in CI (a warning promoted to an error in a strict run), sample and budget limits, and suppressions carrying an owner and an expiry.</p>
+</li>
+<li><p id="_01e0bfde-72e6-b319-4929-3ec19d94e2d6"><strong>reload</strong>: re-read the policy on signal, or from an OpAMP-like control plane; the policy itself is data, validated like any other Precono object.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_5ed19bd5-c6e9-b38e-3999-c2f6ca787f60" obligation="normative">
+<title id="_8a25ea06-12cc-5bdb-ea09-53c8f3eeced8">Actionable diagnostics: machine-applicable fix objects (docs#4)</title>
+<p id="_ab036274-fe23-9608-affc-47086a773080"><strong>Problem.</strong> Compiler diagnostics are passive text. rustc and LSP carry suggestions and code actions and SARIF carries fixes, but no neutral model puts a machine-applicable remediation next to a diagnostic across runtimes and stacks, and nothing standardizes an LLM/agent-consumable diagnostic.</p>
+
+<p id="_474a400f-ee63-23ce-8477-4833ba6df477"><strong>Design.</strong> A <tt>fix</tt> object on <tt>Diagnostic</tt>:</p>
+
+<sourcecode id="_de4043ee-76db-ab83-9f8e-e9e39ac19787" lang="json"><body>"fix": {
+  "applicability": "safe",
+  "confidence": 0.9,
+  "rationale": "The anchor is defined in a later include.",
+  "edits": [
+    {
+      "location": {
+        "range": { "start": { "offset": 1200 }, "end": { "offset": 1240 } }
+      },
+      "replacement": "&lt;&gt;"
+    }
+  ],
+  "links": ["https://www.precono.org/docs/"]
+}</body></sourcecode>
+
+
+<ul id="_a1d9b658-0fb9-b051-eea9-c75186c43272"><li><p id="_aadd90b8-92eb-8c6b-1660-68e8c2ff1981"><tt>edits</tt>: machine-applicable text edits or structural patches; each <tt>location</tt> is a 0.2 <tt>Location</tt> (typically a <tt>range</tt> with <tt>offset</tt>).</p>
+</li>
+<li><p id="_fc647285-9d0f-b2ec-f10a-73c15f59d364"><tt>applicability</tt>: <tt>safe</tt>, <tt>unsafe</tt> or <tt>manual</tt>; <tt>confidence</tt> in [0, 1].</p>
+</li>
+<li><p id="_6d2410dd-1d4d-1340-f450-900699f19d98"><tt>rationale</tt> and <tt>links</tt>: remediation rationale and documentation.</p>
+</li>
+<li><p id="_d35d9bfa-00b9-5a11-3db9-8676c93c6409"><strong>Agent-native profile</strong>: token-budgeted context slices (a context window around the location) for an LLM or agent consumer.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_b6e122d3-6e40-62c5-a8f6-e2e0cf46802a" obligation="normative">
+<title id="_8d35bcc6-38db-8710-7abd-cbf7f309c5e1">Content-addressed diagnostics: dedupe, baseline, delta (docs#5)</title>
+<p id="_03b00286-00bb-03e9-1ebf-cc619a0e18b6"><strong>Problem.</strong> Repeated runs and processes re-emit the same findings; incremental compilers key findings to source hashes; no general telemetry system does baseline/delta diagnostics.</p>
+
+<p id="_28883a49-b2c4-df7c-b5e0-0cfe69a50534"><strong>Design.</strong></p>
+
+<ul id="_6b4c0a82-e9d2-440b-b1d1-176b135d6c98"><li><p id="_8018d545-0e5a-5dc7-c089-be1026b25519"><strong>Identity</strong>: a content key over <tt>(code, input digest, location)</tt> — canonical JSON (RFC 8785) followed by a SHA-256 digest. Two runs of the same input yield the same key for the same finding.</p>
+</li>
+<li><p id="_1aa74468-cb74-b026-1c23-6e18f1dd84f0"><strong>Baseline/delta</strong>: a baseline state file records the keys seen; a run reports “new in this change” (keys not in the baseline) and the diagnostics that disappeared.</p>
+</li>
+<li><p id="_4900a476-7f76-783f-20a7-9d47a26eb319"><strong>Multiplicity</strong>: repeated occurrences of the same key count; severity can be escalated by multiplicity.</p>
+</li>
+<li><p id="_edbb69e2-c72b-7d35-a935-b36e2fe0e4df"><strong>Scope</strong>: filter diagnostics to the changed files (matched on <tt>Location.artifact</tt>) for pull-request delta reporting.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_280c15fb-b742-4f39-e403-b108e88723e2" obligation="normative">
+<title id="_bce6f1d0-867d-48ca-548c-80c8a9794cbe">Provenance, deterministic replay and attestations (docs#6)</title>
+<p id="_f8a79274-f5cb-6d2d-1916-3221dfd39e82"><strong>Problem.</strong> Diagnostics are not verifiable artifacts: there is no input digest, tool version, schema version or attestation.</p>
+
+<p id="_a585df30-1c71-de6a-cd21-e09dc1ef29ab"><strong>Design.</strong></p>
+
+<ul id="_80f97a46-ba4e-00c0-e93f-9e33d3922b64"><li><p id="_edad9642-480f-43d4-9afc-1d8cdab24e19"><strong>Provenance</strong>: accompany a diagnostic set with the input artifact digest, the tool and schema version, and the correlation id graph.</p>
+</li>
+<li><p id="_41092f9d-b69d-e6e6-ced1-6f697773d1f7"><strong>Deterministic replay</strong>: the same input and the same runtime produce the same canonical output; golden conformance streams across runtimes are the replayable artifacts.</p>
+</li>
+<li><p id="_355286b5-aa2e-5294-5029-14bd5fa0af98"><strong>Attestation</strong>: an in-toto/SLSA-style statement over the emitted diagnostic set — the subject is the digest of the set’s canonical JSON; the predicate names the producer, the tool version and the schema version.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_09c097a9-2db0-b77b-28a7-2a99c59d2e22" obligation="normative">
+<title id="_e0da63ed-41d9-f333-6e2c-187589fe19f9">Data classification labels and redaction (docs#7)</title>
+<p id="_98a8c6bb-8ce3-5010-cbcb-78fa5f2acd8b"><strong>Problem.</strong> Redaction and privacy are done by ad-hoc exporter processors; sensitivity is not part of the message model.</p>
+
+<p id="_6b2cd319-9323-dc9f-ae69-f3d953acf89d"><strong>Design.</strong></p>
+
+<ul id="_81454e63-ad71-87bd-3487-10f9af56b917"><li><p id="_8420ea04-e6d3-7f93-8377-d055e9beb3bd">A classification label (<tt>public</tt>, <tt>internal</tt>, <tt>private</tt>, <tt>secret</tt>) may be declared on channels, on attributes and on profile extension declarations.</p>
+</li>
+<li><p id="_08400536-fdfe-666d-f8df-3df15d614e9e">The most restrictive label in scope wins; the boundary (collector, serializer) applies redaction or routing from the label: drop, replace with a redaction marker, or restrict the sink.</p>
+</li>
+<li><p id="_38666dd8-98c8-adba-63b3-b2e6850edc91">Classification labels are additive (minor schema bump) and flow through <tt>unmapped</tt> on older consumers.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_30de55b6-1473-32a7-171e-1fe550dcf7db" obligation="normative">
+<title id="_a5bac090-f0a9-5685-eac6-e685b4683965">OTLP, SARIF and LSP projections (docs#8)</title>
+<p id="_fc181003-bc70-9752-dd76-6489163d415d"><strong>Problem.</strong> The core model is neutral; consumers need OTLP logs, SARIF (GitHub code scanning), LSP diagnostics or text, and no mapping exists yet.</p>
+
+<p id="_89b3c01e-1d06-4c4a-d585-c71cf1b3e9b9"><strong>Design.</strong> Specify and implement the projections (PS 0001 sketches the mapping tables):</p>
+
+<ul id="_7557951f-12d2-fb1d-f879-47492d7203fa"><li><p id="_dca3e3d8-5833-4f70-af17-6eb5ba6a1511"><strong>OTLP</strong>: <tt>Diagnostic</tt> → OpenTelemetry LogRecord/Event with attributes <tt>precono.code</tt>, <tt>precono.severity</tt> and the location; <tt>correlation_id</tt> → default to a trace attribute; semconv  <tt>code.*</tt> mapping; <tt>LogEvent</tt> → OTLP logs.</p>
+</li>
+<li><p id="_8d7ea09d-8a85-d003-b726-0fb551783940"><strong>SARIF</strong>: a result with <tt>ruleId</tt> = code, and physicalLocation/artifactLocation/region from  <tt>Location.artifact</tt> and <tt>Location.range</tt>.</p>
+</li>
+<li><p id="_6ea0be31-331b-5a74-97cf-57f326315d78"><strong>LSP</strong>: an LSP Diagnostic plus a code action for <tt>fix</tt> objects (docs#4); remember the Unicode scalar → UTF-16 code unit conversion.</p>
+</li>
+<li><p id="_fe6299b6-f241-5e2a-900b-fffaae20f88e">The OTel Collector, Vector and Splunk remain the transport tier: Precono does not reinvent them.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_18ce4880-4ee4-9006-3f50-1efd663b2e0b" obligation="normative">
+<title id="_a6c5da8e-05b8-0574-bb9f-1fa81f09c8e7">Stream contract and preconod (docs#9)</title>
+<p id="_ef0274ee-0910-337c-0b1f-e455dce02411"><strong>Problem.</strong> In-process collectors cover one VM. Multi-process, multi-runtime stacks (metanorma → mn2pdf/JVM, forked compilers, Rust and Python tools) have no shared correlation, and OTLP expects an endpoint.</p>
+
+<p id="_1ee33926-56b7-d4b7-2fdf-755b227647b5"><strong>Design.</strong></p>
+
+<ul id="_d1119539-e9f8-93b5-b195-8017523f6d6f"><li><p id="_d3c65254-0169-bae6-7832-0e1ae420b7b9">A JSON-lines stream envelope over stdout, a file descriptor, a file or a Unix socket:  <tt>schema_version</tt>, <tt>correlation_id</tt>, <tt>process</tt> (<tt>pid</tt>, <tt>runtime</tt>, <tt>command</tt>), <tt>seq</tt>, <tt>timestamp</tt> and the message.</p>
+</li>
+<li><p id="_932bb033-24bf-3192-4b25-d6c98036b3bb"><strong>Discovery</strong>: opt-in via <tt>PRECONO_ENDPOINT</tt> / <tt>PRECONO_SINK</tt>; fail open to the local default sink;  <tt>correlation_id</tt> passthrough like <tt>TRACEPARENT</tt>.</p>
+</li>
+<li><p id="_7e7ac9a7-318c-6985-1cfd-6ed7c6ff0752"><tt>precono collect --merge</tt> for CI artifacts (shards across VMs).</p>
+</li>
+<li><p id="_6f988f5b-caaf-eefd-a9a4-73690447565c">An optional thin <tt>preconod</tt> local, model-aware session aggregator (Rust single binary: registry validation, dedupe, fan-out to OTLP, SARIF and text) — no daemon by default; the OTel Collector stays the fleet-tier sink.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_ce8ad435-de08-ddce-fb32-aa072dfa96cd" anchor="registry-federation" obligation="normative">
+<title id="_37e68c2b-718a-5746-9cc0-aa52e38c801d">Schema registry federation and evolution (precono-schema#6)</title>
+<p id="_64c21baf-7d6e-4068-1be9-62446f7897ec"><strong>Problem.</strong> OpenTelemetry’s <tt>schema_url</tt> is the only nod to versioning; code dictionaries and schemas have no federation, deprecation or aliasing story.</p>
+
+<p id="_fb02d40a-6a95-c6ad-77ff-e28a7506941f"><strong>Design.</strong></p>
+
+<ul id="_3bd9e34c-f57a-f984-a606-c91a4417eca2"><li><p id="_c8b0f5af-bb78-87e9-b70a-a54ab610171a">Semver’d code dictionary with deprecation and aliasing (<tt>old → new</tt> code), marked on dictionary entries and profiles (additive, minor).</p>
+</li>
+<li><p id="_d8bb5db0-870b-d52a-d740-eb87c65b234d">Schema registry federation: a host negotiates the schema and profile versions it supports with a producer (consumer compatibility negotiation).</p>
+</li>
+<li><p id="_fe874bcf-6091-cc8d-16ad-32140dca8721">Versioned JSON-LD contexts: every <tt>@vocab</tt> namespace carries its version (<tt><link target="https://precono.org/ns/0.2#"/></tt>); a newer context is published alongside, never over the old one.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_edd4f40c-0173-7ca9-5a90-21433aed818e" obligation="normative">
+<title id="_f2801bd6-942a-fe2c-f432-adc173f999cf">Conformance</title>
+<p id="_91038d99-8681-048c-2f77-b3c6f45cfebc">The design notes above are not yet normative. When a future revision of PS 0001 adopts any of them, the corresponding change adds schema keywords, conformance vectors in  <tt>precono-testsuite</tt> and runtime support in all four runtimes, exactly as the schema 0.2 work did.</p>
+</clause>
+</sections>
+</metanorma>
