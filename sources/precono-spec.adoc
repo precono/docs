@@ -45,24 +45,39 @@ vectors.
 Precono standardizes:
 
 * the shapes and semantics of diagnostic messages and logging-channel
-  telemetry;
+  telemetry, including machine-applicable `fix` objects, data
+  classification labels, provenance and the JSONL stream envelope;
 * the abstract, platform-neutral `Location` model, and the JSON-LD
   vocabulary and context for the message objects;
-* the shared closed vocabularies (`severity`, `level`, `status`) and the
-  namespaced diagnostic-code dictionary;
+* the shared closed vocabularies (`severity`, `level`, `status`,
+  `classification`, `applicability`) and the namespaced diagnostic-code
+  dictionary with code lifecycle metadata (`deprecated`, `replacement`,
+  `aliases`);
 * the mechanism by which a library declares a profile (its source value,
-  code prefixes, dictionary entries, extension attributes, channels and
-  context fragment), and by which a host aggregates declared profiles into
-  one registry;
+  code prefixes, dictionary entries, extension attributes, channels,
+  context fragment and optional detached signature), and by which a host
+  aggregates declared profiles into one registry with capability discovery
+  and strict code validation;
+* the portable policy grammar (filter, routing, escalation, suppression,
+  sampling, budget) and its deterministic evaluation;
+* content-addressed diagnostics (content keys, baselines, delta) and
+  in-toto/SLSA-style attestations;
+* the stream contract (JSONL envelope, envelope validation, environment
+  discovery, collection and the optional local aggregator) and the
+  projections to SARIF, LSP and OTLP;
 * the versioning and forward-compatibility policy;
 * the cross-platform and runtime-independence guarantees (Unicode scalar
   offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical
   JSON);
 * the cross-runtime conformance vectors every implementation must pass.
 
-Out of scope: transport, storage, log sinks and user interfaces. Export
-adapters (JSON, text, SARIF, LSP, OCSF-style mapping) are projections of
-the neutral models, not part of the core.
+Out of scope: transport infrastructure, storage, daemon orchestration and
+user interfaces. Export adapters (JSON, text, SARIF, LSP, OTLP, OCSF-style
+mapping) are projections of the neutral models, not part of the core. The
+JSONL stream envelope and environment discovery variables are a data
+contract; the OpenTelemetry Collector, Vector and Splunk remain the transport
+tier, and the optional `preconod` local aggregator is a convenience binary
+outside the core model.
 
 === Design lineage
 
@@ -87,16 +102,24 @@ an OCSF event adapter is an optional export rather than the core model.
 | `LogEvent` | A telemetry event emitted on a channel.
 | `Diagnostics` | A collection payload of `Diagnostic` objects.
 | `RelatedDiagnostic` | Inline object in `Diagnostic.related`: related code, message and location.
+| `Fix` | A machine-applicable remediation on a `Diagnostic`: applicability, confidence, rationale, edits and links.
+| `FixEdit` | One edit in a `Fix`: a `Location` and an optional replacement string (absent means deletion).
+| `Provenance` | Provenance of a diagnostic set: producing tool, schema version and input digest.
+| `StreamEnvelope` | One record of a JSONL stream: sequence, timestamp, correlation and process metadata around a wrapped message.
+| `Policy` | A portable, model-aware policy document: filter, routing, escalation, suppression, sampling and budget.
 |===
 
 === Attribute types
 
 * *Primitives*: string, integer, number, boolean, object, array.
-* *Enums*: shared closed vocabularies (`severity`, `level`, `status`).
+* *Enums*: shared closed vocabularies (`severity`, `level`, `status`,
+  `classification`, `applicability`).
 * *Dictionary entries*: diagnostic codes namespaced per library, each with a
-  one-line summary, advisory default severity and optional documentation URL.
-* *Object references*: for example `Diagnostic.location` to `Location`, and
-  `Diagnostics.diagnostics[]` to `Diagnostic`.
+  one-line summary, advisory default severity, optional documentation URL,
+  and optional lifecycle metadata (`deprecated`, `replacement`, `aliases`).
+* *Object references*: for example `Diagnostic.location` to `Location`,
+  `Diagnostic.fix` to `Fix`, `Diagnostics.diagnostics[]` to `Diagnostic`, and
+  `Diagnostics.provenance` to `Provenance`.
 * *Arrays and maps*: `notes` (array of strings), `related` (array of
   `RelatedDiagnostic`), `metadata`, `attributes` and `unmapped` (maps of
   free-form JSON values).
@@ -142,24 +165,79 @@ All message objects are JSON objects in snake_case.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version. Runtimes materialise the default and always serialize it.
+| `schema_version` | string (SemVer) | optional, default `0.3.0` | Precono schema version. Runtimes materialise the default and always serialize it.
 | `code` | string, `^[A-Z][A-Z0-9_]*$` | required | Namespaced diagnostic code, e.g. `ACME_PARSE_ERROR`. The prefix is owned by the emitting library's profile.
 | `severity` | enum `severity` | required | `error`, `warning`, `info` or `hint`.
 | `message` | string | required | Human-readable message text.
 | `source` | string, `^[a-z][a-z0-9_]*$` | required | Library that emitted the diagnostic, e.g. `acme`, `globex`.
 | `status` | enum `status` | optional | Lifecycle status: `open`, `resolved`, `suppressed`.
+| `classification` | enum `classification` | optional | Data classification label: `public`, `internal`, `private` or `secret` (see <<classification>>).
 | `location` | `Location` | recommended | Where the problem applies.
 | `notes` | array of string | optional | Additional free-text notes.
 | `related` | array of `RelatedDiagnostic` | optional | Other diagnostics related to this one.
+| `fix` | `Fix` | optional | Machine-applicable remediation for this diagnostic (see <<fix>>).
 | `correlation_id` | string (non-empty) | optional | Opaque identifier shared by diagnostics and log events from one operation.
 | `metadata` | object (free-form map) | optional | Namespaced extension attributes, e.g. `acme.record_id`.
 | `unmapped` | object (free-form map) | input-side bag | Unknown fields preserved verbatim.
-| `@context` | string, object or array | optional | JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. `https://precono.org/ns/0.2/context.jsonld`).
+| `@context` | string, object or array | optional | JSON-LD context: a URI reference, an inline context object, or an array of contexts (e.g. `https://precono.org/ns/0.3/context.jsonld`).
 | `@type` | string or array | optional | JSON-LD type, e.g. `precono:Diagnostic`.
 | `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
 
 Unknown top-level fields are allowed (`additionalProperties: true`).
+
+[[fix]]
+=== Fix
+
+A `fix` is a machine-applicable remediation attached to a `Diagnostic`. It is
+a first-class declared attribute of the model: it is schema-validated, never
+lands in `unmapped`, and is preserved on parse and written on serialize.
+Unknown fields *inside* `fix` stay inside `fix`; they are not promoted to the
+parent diagnostic's `unmapped`.
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `applicability` | enum `applicability` | required | Whether the edit may be applied automatically: `safe` (always correct), `unsafe` (needs review) or `manual` (no automated edit).
+| `confidence` | number, `0 <= n <= 1` | optional | Producer confidence in the fix.
+| `rationale` | string | optional | Why the fix applies.
+| `edits` | array of `FixEdit` | required | Machine-applicable edits.
+| `links` | array of URI references, `^[A-Za-z][A-Za-z0-9+.-]*:` | optional | Remediation documentation links.
+|===
+
+Unknown fields inside `fix` are allowed (`additionalProperties: true`).
+
+A `FixEdit` has the shape:
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `location` | `Location` | required | Where the edit applies; typically a `range` with `offset` or `line`/`column`, and an `artifact` to resolve the edited unit.
+| `replacement` | string | optional | Replacement text; absent means deletion.
+|===
+
+Unknown fields inside a `FixEdit` are allowed (`additionalProperties: true`).
+
+[source,json]
+----
+{
+  "fix": {
+    "applicability": "safe",
+    "confidence": 0.9,
+    "rationale": "The anchor is defined in a later include.",
+    "edits": [
+      {
+        "location": {
+          "artifact": "file:///home/user/sources/doc-12345.adoc",
+          "range": { "start": { "offset": 1200 }, "end": { "offset": 1240 } }
+        },
+        "replacement": "<>"
+      }
+    ],
+    "links": ["https://www.precono.org/docs/"]
+  }
+}
+----
 
 === RelatedDiagnostic
 
@@ -224,11 +302,12 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.3.0` | Precono schema version.
 | `name` | string, dot-namespaced, e.g. `globex.compile` | required | `^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$`. The first segment is owned by the declaring profile.
 | `level` | enum `level` | required | Declared minimum level the channel emits; hosts filter events below it.
 | `source` | string, `^[a-z][a-z0-9_]*$` | required | Library that owns the channel.
 | `description` | string | optional | Human-readable description.
+| `classification` | enum `classification` | optional | Data classification label of the channel (see <<classification>>).
 | `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
 | `@type` | string or array | optional | JSON-LD type, e.g. `precono:Channel`.
 | `@id` | string | optional | JSON-LD node identifier (an IRI).
@@ -239,13 +318,14 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.3.0` | Precono schema version.
 | `timestamp` | string, RFC 3339 `date-time` | required | e.g. `2026-12-29T02:00:00Z`. Format is enforced by validators.
 | `channel` | string, dot-namespaced | required | Channel the event was emitted on.
 | `level` | enum `level` | required | Level of this event.
 | `message` | string | recommended | Human-readable event text.
 | `attributes` | object (free-form map) | optional | Structured event attributes.
 | `correlation_id` | string (non-empty) | optional | Ties events and diagnostics from one operation together.
+| `classification` | enum `classification` | optional | Data classification label of the event (see <<classification>>).
 | `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
 | `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
 | `@type` | string or array | optional | JSON-LD type, e.g. `precono:LogEvent`.
@@ -257,13 +337,58 @@ A declared logging or telemetry channel.
 [cols="2,1,1,4",options="header"]
 |===
 | Field | Type | Requirement | Description
-| `schema_version` | string (SemVer) | optional, default `0.2.0` | Precono schema version.
+| `schema_version` | string (SemVer) | optional, default `0.3.0` | Precono schema version.
 | `diagnostics` | array of `Diagnostic` | required | The diagnostics in this payload; may be empty.
+| `provenance` | `Provenance` | optional | Provenance of this diagnostic set: producer tool, schema version and input digest (see <<provenance>>).
 | `unmapped` | object | input-side bag | Unknown fields preserved verbatim.
 | `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
 | `@type` | string or array | optional | JSON-LD type, e.g. `precono:Diagnostics`.
 | `@id` | string | optional | JSON-LD node identifier (an IRI).
 |===
+
+[[provenance]]
+=== Provenance
+
+The `provenance` object carries the producing tool, the schema version the
+produced messages target and the digest of the input they were produced from.
+It is attached to a `Diagnostics` payload by the caller and validated by the
+`provenance` target. Unknown fields are allowed (`additionalProperties: true`).
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `tool` | object (`name`, optional `version`) | required | The producing tool. `name` is a non-empty string; `version` is a string. Unknown fields allowed.
+| `schema_version` | string (SemVer) | required | SemVer of the Precono schema the produced messages target. Required: no default is materialised.
+| `input_digest` | object, closed | required | Digest of the input: `{"algorithm": "sha256", "value": "<64 lowercase hex>"}`. Additional properties are rejected.
+| `correlation_id` | string (non-empty) | optional | Opaque identifier shared by all messages of this operation.
+| `produced_at` | string, RFC 3339 `date-time` | optional | When the diagnostics were produced.
+|===
+
+[source,json]
+----
+{
+  "schema_version": "0.3.0",
+  "diagnostics": [
+    {
+      "schema_version": "0.3.0",
+      "code": "ACME_PARSE_ERROR",
+      "severity": "error",
+      "message": "Unexpected token",
+      "source": "acme"
+    }
+  ],
+  "provenance": {
+    "tool": { "name": "acme", "version": "1.2.3" },
+    "schema_version": "0.3.0",
+    "input_digest": {
+      "algorithm": "sha256",
+      "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "correlation_id": "corr-1",
+    "produced_at": "2026-12-29T02:00:00Z"
+  }
+}
+----
 
 === Parse and serialize semantics
 
@@ -271,7 +396,7 @@ The following rules are enforced identically by every runtime and tested by
 the conformance testsuite:
 
 * *Defaults.* `schema_version` is optional on input; parsing materialises
-  `0.2.0` when absent and serialization always writes it.
+  `0.3.0` when absent and serialization always writes it.
 * *Optional attributes.* Absent optional attributes stay absent; present
   empty arrays (for example `notes: []`) stay present. Optionals are never
   serialized as `null`.
@@ -279,6 +404,21 @@ the conformance testsuite:
   output; serializing the parsed output again is idempotent.
 * *Recursion.* `Diagnostics` parsing applies the same defaults and `unmapped`
   rules to each `Diagnostic` item.
+* *First-class 0.3.0 attributes.* `Diagnostic.fix` and
+  `Diagnostic.classification`, `Channel.classification`,
+  `LogEvent.classification` and `Diagnostics.provenance` are declared
+  attributes: they are schema-validated, never land in `unmapped`, and are
+  preserved on parse and written on serialize. Unknown fields inside `fix` or
+  `provenance` stay inside that attribute; they are not promoted to the
+  parent's `unmapped`.
+* *StreamEnvelope.* A `stream_envelope` is parsed and serialized with the same
+  rules: envelope `schema_version` defaults to `0.3.0` and is always
+  serialized; the envelope's unknown top-level fields are captured in the
+  envelope `unmapped` map and written back at envelope top level; `message` is
+  parsed into its model type (a message without `schema_version` also gains
+  the default on serialization) and its unknown fields belong to the message's
+  own `unmapped`; envelope `@context`, `@type` and `@id` are first-class
+  envelope attributes.
 * *JSON-LD keywords.* `@context`, `@type` and `@id` are first-class
   attributes (`jsonld_context`, `jsonld_type`, `jsonld_id` in the models);
   they never land in `unmapped` and are written back unchanged on
@@ -316,20 +456,30 @@ serialize; unknown fields of nested locations are preserved.
 Parsing this yields `unmapped` containing `future_field` and `future_flag`;
 serializing writes both fields back at the top level.
 
-=== Validation errors
+=== Validation targets and errors
+
+A validation *target* names the schema to validate against: `diagnostic`,
+`location`, `channel`, `log_event`, `diagnostics`, `provenance`,
+`stream_envelope` and `policy`. Every validation problem is reported as an
+object with:
 
 [cols="1,3",options="header"]
 |===
 | Field | Meaning
-| `pointer` | JSON Pointer (RFC 6901) into the validated input, relative to its root (`""` is the root). For a missing required property the pointer is the pointer of the *missing property* (e.g. `/code`, `/diagnostics/1/severity`).
-| `keyword` | The failed JSON Schema keyword (`type`, `required`, `enum`, `pattern`, `minLength`, `minimum`, `minProperties`, `format`, `additionalProperties`) or a Precono extension keyword (`namespace`, `const`, `unregistered_source`, `undeclared_extension`).
+| `pointer` | JSON Pointer (RFC 6901) into the validated input, relative to its root (`""` is the root). For a missing required property the pointer is the pointer of the *missing property* (e.g. `/code`, `/diagnostics/1/severity`). Errors inside a stream envelope's `message` are reported at `/message/<pointer>`.
+| `keyword` | The failed JSON Schema keyword (`type`, `required`, `enum`, `pattern`, `minLength`, `minimum`, `maximum`, `minProperties`, `format`, `additionalProperties`) or a Precono extension keyword (`namespace`, `const`, `unregistered_source`, `undeclared_extension`, `unknown_code`, `deprecated_code`).
 | `message` | Optional human-readable text.
 |===
 
 The validator subset covers `type`, `required`, `properties`,
 `additionalProperties`, `items`, `enum`, `pattern` (regex search), `minLength`,
-`minimum`, `minProperties`, `format: date-time` (enforced RFC 3339) and file
-`$ref`s.
+`minimum`, `maximum`, `minProperties`, `format: date-time` (enforced RFC 3339)
+and `$ref`s (relative schema files and `#/$defs` JSON Pointer fragments).
+Invalid cases in the conformance suite list the
+`(pointer, keyword)` pairs a runtime must include in its error list; additional
+errors are allowed.
+
+See <<stream-envelope-validation>> for the `stream_envelope` validation rule.
 
 === Examples
 
@@ -338,12 +488,13 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "code": "VALIDATE_XREF_UNRESOLVED",
   "severity": "warning",
   "message": "Unresolved cross-reference to '#clause-5'.",
   "source": "globex",
   "status": "open",
+  "classification": "internal",
   "location": {
     "artifact": "file:///home/user/sources/doc-12345.adoc",
     "range": {
@@ -370,6 +521,21 @@ The validator subset covers `type`, `required`, `properties`,
       }
     }
   ],
+  "fix": {
+    "applicability": "safe",
+    "confidence": 0.9,
+    "rationale": "The anchor is defined in a later include.",
+    "edits": [
+      {
+        "location": {
+          "artifact": "file:///home/user/sources/doc-12345.adoc",
+          "range": { "start": { "offset": 1200 }, "end": { "offset": 1240 } }
+        },
+        "replacement": "<>"
+      }
+    ],
+    "links": ["https://www.precono.org/docs/"]
+  },
   "correlation_id": "8d5f1c0e-4d7a-4d1e-9a55-000000000001",
   "metadata": {
     "globex.document_type": "article",
@@ -384,11 +550,12 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "name": "globex.compile",
   "level": "info",
   "source": "globex",
-  "description": "Document compile pipeline progress."
+  "description": "Document compile pipeline progress.",
+  "classification": "internal"
 }
 ----
 
@@ -397,7 +564,7 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "timestamp": "2026-12-29T02:00:00Z",
   "channel": "globex.compile",
   "level": "info",
@@ -412,10 +579,10 @@ The validator subset covers `type`, `required`, `properties`,
 [source,json]
 ----
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "diagnostics": [
     {
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "code": "ACME_PARSE_ERROR",
       "severity": "error",
       "message": "Unexpected token at line 1",
@@ -428,17 +595,18 @@ The validator subset covers `type`, `required`, `properties`,
 [[jsonld]]
 == JSON-LD vocabulary
 
-The core vocabulary uses `@vocab` = `https://precono.org/ns/0.2#`.
+The core vocabulary uses `@vocab` = `https://precono.org/ns/0.3#`.
 
 * *Context*: `vocabulary/context.jsonld` defines the `precono` prefix and
-  coerces `severity`, `level` and `status` with `@type: @vocab`, so enum
-  values expand to IRIs (`"severity": "error"` →
-  `https://precono.org/ns/0.2#error`).
+  coerces `severity`, `level`, `status`, `classification` and `applicability`
+  with `@type: @vocab`, so enum values expand to IRIs (`"severity": "error"` →
+  `https://precono.org/ns/0.3#error`).
 * *Ontology*: `vocabulary/ontology.jsonld` (and `vocabulary/ontology.ttl`)
-  declares the classes `Diagnostic`, `Location`, `Channel`, `LogEvent` and
-  `Diagnostics` (plus `Range`, `Position`, `RelatedDiagnostic` and the enum
-  classes `Severity`, `Level`, `Status`), their properties and the enum
-  individuals.
+  declares the classes `Diagnostic`, `Location`, `Channel`, `LogEvent`,
+  `Diagnostics`, `StreamEnvelope`, `Fix`, `FixEdit`, `Provenance` and
+  `Policy` (plus `Range`, `Position`, `RelatedDiagnostic` and the enum
+  classes `Severity`, `Level`, `Status`, `Classification`, `Applicability`),
+  their properties and the enum individuals.
 * *Keywords*: a message may carry top-level `@context`, `@type` (for example
   `"@type": "precono:Diagnostic"`) and `@id`. The schemas accept the keywords
   with the right JSON types, and runtimes keep them as first-class fields,
@@ -451,7 +619,7 @@ The core vocabulary uses `@vocab` = `https://precono.org/ns/0.2#`.
 ----
 {
   "@context": [
-    "https://precono.org/ns/0.2/context.jsonld",
+    "https://precono.org/ns/0.3/context.jsonld",
     { "example.run_id": "https://precono.org/ns/example#run_id" }
   ],
   "@type": "precono:Diagnostic",
@@ -474,9 +642,15 @@ These rules are normative for every runtime:
 * *Unicode scalar values.* Offsets, lines and columns are counted in
   Unicode scalar values — not UTF-16 code units and not UTF-8 bytes. The
   newline is LF; CRLF and CR are normalised to LF before counting.
-* *URI references.* `Location.artifact` is an RFC 3986 URI reference.
-* *Timestamps.* `timestamp` is an RFC 3339 date-time with an offset.
-* *Integers.* Declared integers are JSON integers.
+* *URI references.* `Location.artifact` and `Fix.links` entries are RFC 3986
+  URI references.
+* *Timestamps.* `timestamp`, `StreamEnvelope.timestamp`, `Provenance.produced_at`
+  and a suppression's `expires` are RFC 3339 date-times with an offset.
+* *Integers.* Declared integers are JSON integers (for example `StreamEnvelope.seq`
+  and the `intValue` attributes of the OTLP projection, which are JSON strings).
+* *Digests.* Digests (profile digests, content keys, input digests and
+  attestation subjects) are lowercase hexadecimal SHA-256 over the stated
+  RFC 8785 canonical JSON, as pinned by the conformance vectors.
 * *Canonical JSON.* Canonical JSON for hashing and signing is RFC 8785
   (JCS): deterministic serialisation with object keys sorted by UTF-16 code
   units, ECMAScript number formatting, and minimal JSON string escaping.
@@ -496,23 +670,31 @@ These rules are normative for every runtime:
 [cols="1,2,2",options="header"]
 |===
 | Enum | Values | Used by
-| `severity` | `error`, `warning`, `info`, `hint` | `Diagnostic.severity`, dictionary `default_severity`
+| `severity` | `error`, `warning`, `info`, `hint` | `Diagnostic.severity`, dictionary `default_severity`, policy escalation
 | `level` | `trace`, `debug`, `info`, `warn`, `error`, `fatal` | `Channel.level`, `LogEvent.level`
 | `status` | `open`, `resolved`, `suppressed` | `Diagnostic.status`
+| `classification` | `public`, `internal`, `private`, `secret` | `Diagnostic.classification`, `Channel.classification`, `LogEvent.classification`, profile extension and channel declarations
+| `applicability` | `safe`, `unsafe`, `manual` | `Diagnostic.fix.applicability`
 |===
 
 Runtimes expose the vocabularies as constants (`Precono::SEVERITIES`,
-`Precono::LEVELS`, `Precono::STATUSES` in Ruby; `Severity::ALL`,
-`Level::ALL`, `Status::ALL` in Rust; `SEVERITIES`, `LEVELS`, `STATUSES`
-in Python and TypeScript). The conformance testsuite asserts that the
-runtime vocabularies equal `enums.json` and that every rejected test value
-fails validation with keyword `enum`.
+`Precono::LEVELS`, `Precono::STATUSES`, `Precono::CLASSIFICATIONS`,
+`Precono::APPLICABILITIES` in Ruby; `Severity::ALL`, `Level::ALL`,
+`Status::ALL`, `Classification::ALL`, `Applicability::ALL` in Rust;
+`SEVERITIES`, `LEVELS`, `STATUSES`, `CLASSIFICATIONS`, `APPLICABILITIES` in
+Python and TypeScript). The conformance testsuite asserts that the runtime
+vocabularies equal `enums.json` and that every rejected test value fails
+validation with keyword `enum`.
 
 `level` is ordered from most to least verbose:
 `trace < debug < info < warn < error < fatal`. `warn` is deliberately
 spelled `warn` (not `warning`): it is the logging level vocabulary.
 Diagnostics use the separate `severity` vocabulary, whose second value is
-`warning`.
+`warning`; severities are ordered `hint < info < warning < error`.
+
+`classification` is ordered from least to most restrictive:
+`public < internal < private < secret`; the most restrictive label in scope
+wins (see <<classification>>).
 
 === Diagnostic-code dictionary
 
@@ -536,7 +718,10 @@ Each entry has the shape:
     "source": "acme",
     "default_severity": "error",
     "summary": "Acme could not parse the input record.",
-    "doc_url": "https://www.precono.org/docs/"
+    "doc_url": "https://www.precono.org/docs/",
+    "deprecated": true,
+    "replacement": "ACME_INPUT_INVALID",
+    "aliases": ["ACME_LEGACY_PARSE_ERROR"]
   }
 }
 ----
@@ -545,10 +730,20 @@ Each entry has the shape:
 |===
 | Field | Requirement | Description
 | `source` | required | Library that owns the code (matches a profile `source`).
-| `summary` | required | One-line description.
+| `summary` | required | One-line description (non-empty).
 | `default_severity` | optional | Advisory default severity for the code.
-| `doc_url` | optional | Link to the library's documentation for the code.
+| `doc_url` | optional | Link to the library's documentation for the code (`http://` or `https://`).
+| `deprecated` | optional | Boolean; marks the code as being retired. Keep emitting and accepting it for at least one minor cycle.
+| `replacement` | optional | Code to use instead of this deprecated code (`^[A-Z][A-Z0-9_]*$`); must be a declared dictionary code.
+| `aliases` | optional | Former codes accepted as aliases of this code (each `^[A-Z][A-Z0-9_]*$`). An alias must not collide with a declared code other than the entry itself, and must not be claimed by two entries.
 |===
+
+Profile `codes` entries have the same shape, including `deprecated`,
+`replacement` and `aliases`. `ruby scripts/validate_schema.rb` in
+precono-schema checks that every `replacement` references an existing
+dictionary code and that aliases are unique and do not collide with a declared
+code. Registry handling of aliases and deprecated codes is specified in
+<<code-lifecycle>>.
 
 === Ownership
 
@@ -586,14 +781,19 @@ and are validated against `schema/profile.schema.json`.
 | `profile` | required | Profile name, `^[a-z][a-z0-9_]*$` (same namespace as `source`).
 | `source` | required | Value used in `Diagnostic.source` and `Channel.source` for this library.
 | `schema_version` | required | Precono schema SemVer the profile targets.
-| `profile_version` | optional, default `0.2.0` | SemVer of the profile itself.
+| `profile_version` | optional, default `0.3.0` | SemVer of the profile itself.
 | `description` | optional | Human-readable description.
 | `code_prefixes` | optional | Diagnostic-code prefixes owned by the profile (`^[A-Z][A-Z0-9_]*_$`). Extends the implicit `SOURCE_`.
-| `codes` | optional | Diagnostic-code dictionary entries owned by the profile.
-| `extensions` | optional | Extension attributes the profile owns: key to `type`, `description`, `applies_to`.
-| `channels` | optional | Channels the profile declares: `name`, `level`, `source`, `description`.
+| `codes` | optional | Diagnostic-code dictionary entries owned by the profile, including lifecycle metadata `deprecated`, `replacement` and `aliases`.
+| `extensions` | optional | Extension attributes the profile owns: key to `type`, `description`, `applies_to` and optional `classification`.
+| `channels` | optional | Channels the profile declares: `name`, `level`, `source`, `description` and optional `classification`.
 | `context` | optional | JSON-LD context fragment for the profile's namespaced extension attributes (a JSON-LD local context map, merged into a message `@context` alongside the core context).
+| `signature` | optional | Detached signature over the profile digest: `algorithm` (`ed25519`), `keyid` (non-empty string) and `value` (base64 signature bytes). See <<signed-profiles>>.
 |===
+
+The profile metaschema sets `additionalProperties: false` at the top level and
+on the nested code, extension and channel declarations; unknown fields are
+rejected at those pointers.
 
 === Namespace ownership lint
 
@@ -645,6 +845,90 @@ the registry checks for a diagnostic:
 Extension lookup is across the merged registry; plain (unnamespaced)
 `metadata` keys are free-form and never rejected.
 
+[[code-lifecycle]]
+=== Code lifecycle and strict registry validation
+
+A code entry in a profile (and in `schema/dictionary.json`) may declare
+`deprecated`, `replacement` and `aliases` as described above. Registry
+validation has two modes:
+
+* *Non-strict* (`validate_with_registry(target, input, profiles)`): unchanged
+  from 0.2 -- schema validation plus the `unregistered_source`, `namespace`,
+  `undeclared_extension` and `type` checks above.
+* *Strict* (`strict: true`; Rust also exposes
+  `validate_with_registry_strict`): for a `diagnostic` input whose `source` has
+  a registered profile declaring a non-empty `codes` map, the declared codes
+  are the keys of the profile's `codes` plus every `aliases` entry of every
+  code entry.
+
+[cols="4,2,3",options="header"]
+|===
+| Rule (strict mode) | Violation keyword | Pointer
+| `code` is neither a declared code nor an alias of one | `unknown_code` | `/code`
+| `code` resolves (itself or as an alias) to an entry with `deprecated: true` | `deprecated_code` | `/code`
+|===
+
+Aliases are accepted as the canonical code: a diagnostic carrying an alias
+validates against the profile that declares it, and the registry maps the
+alias to the entry key with `resolve_code` (see <<capability-discovery>>). A
+profile without a non-empty `codes` map adds no strict errors.
+
+[[capability-discovery]]
+=== Capability discovery
+
+A host can ask a library or the merged registry what it declares:
+
+* `Registry#sources` -- registered source values.
+* `Registry#codes` -- the merged diagnostic-code dictionary entries (keys,
+  entries and their `aliases`).
+* `Registry#extensions` -- the merged extension declarations.
+* `Registry#channels` -- every declared channel.
+* `Registry#resolve_code(code)` -- the canonical code (entry key) when `code`
+  is a declared code or one of its aliases, else `nil`.
+* `describe_profile(profile)` (a function in every runtime) -- a summary
+  object:
+
+[source,json]
+----
+{
+  "profile": "acme",
+  "profile_version": "0.3.0",
+  "source": "acme",
+  "schema_version": "0.3.0",
+  "codes": ["ACME_INPUT_INVALID", "ACME_NOTICE", "ACME_PARSE_ERROR"],
+  "channels": ["acme.parse", "acme.compile"],
+  "extensions": ["acme.record_id"],
+  "code_prefixes": ["ACME_"]
+}
+----
+
+`codes` and `extensions` are sorted key lists; `channels` lists channel names
+in declared order; `code_prefixes` is the declared list; `profile_version` is
+the declared value or `"0.3.0"` when absent.
+
+[[signed-profiles]]
+=== Signed profiles
+
+A profile may carry a top-level detached `signature` object:
+
+[source,json]
+----
+{
+  "signature": {
+    "algorithm": "ed25519",
+    "keyid": "acme-2026",
+    "value": "<base64 signature bytes>"
+  }
+}
+----
+
+The signature signs the **profile digest**: the lowercase hexadecimal SHA-256
+of the RFC 8785 canonical JSON of the profile object with the top-level
+`signature` member removed (the digest is identical whether or not a
+`signature` member is present). Runtimes expose `profile_digest(profile)`;
+signature verification is performed by the host against its trusted key set.
+The digest convention is pinned by `vectors/derived.json`.
+
 === Declaring a profile
 
 1. Copy `profiles/example.json` to `profiles/<library>.json` in
@@ -693,6 +977,7 @@ registry.sources     #=> ["acme", "globex"]
 registry.codes       # merged diagnostic-code dictionary
 registry.extensions  # merged extension declarations
 registry.channels    # every declared channel
+registry.resolve_code("ACME_LEGACY_PARSE_ERROR") #=> "ACME_PARSE_ERROR"
 registry.validate("diagnostic", diagnostic.to_h)
 ----
 
@@ -720,15 +1005,36 @@ configuration instead of sharing a mutable logger object. See
 === SemVer schema_version
 
 The Precono schema version is SemVer (`MAJOR.MINOR.PATCH`), currently
-*0.2.0*. It is carried in the models as the `schema_version` attribute, is
+*0.3.0*. It is carried in the models as the `schema_version` attribute, is
 optional on input, is materialised to the default by runtimes and is always
 serialized. Schema file identifiers are versioned
-(`https://precono.org/schema/0.2/<file>`), and the JSON-LD vocabulary
-namespace is `https://precono.org/ns/0.2#`. Profiles declare the schema
+(`https://precono.org/schema/0.3/<file>`), and the JSON-LD vocabulary
+namespace is `https://precono.org/ns/0.3#`. Profiles declare the schema
 version they target in `schema_version`. The conformance testsuite declares
 `suite_version` and `schema_version`.
 
-0.2.0 is a breaking change for `Location`: the document-shaped 0.1
+0.3.0 is an additive minor over 0.2.0. It adopts the 2028 design agenda
+(PS 0002) and adds:
+
+* the `Diagnostic.fix` object (`Fix` and `FixEdit`) -- machine-applicable
+  remediation;
+* the `classification` enum and labels on `Diagnostic`, `Channel` and
+  `LogEvent`, and on profile extension and channel declarations;
+* code lifecycle metadata `deprecated`, `replacement` and `aliases`, plus
+  strict registry validation (`unknown_code`, `deprecated_code`) and alias
+  acceptance;
+* the profile `signature` object and the profile digest convention;
+* `Diagnostics.provenance` and the `provenance` target;
+* the `stream_envelope` target (`StreamEnvelope`) and stream helpers;
+* the `policy` target (`Policy`) and the policy evaluation functions;
+* the new validation targets `provenance`, `stream_envelope` and `policy`,
+  and the `maximum` JSON Schema keyword;
+* the normative SARIF, LSP and OTLP projections, content-addressed
+  diagnostics, attestations and the stream and policy conformance vectors.
+
+All 0.2.0 messages remain valid under 0.3.0.
+
+0.2.0 was a breaking change for `Location`: the document-shaped 0.1
 `{document, element_id, line, column, span}` became the abstract locator of
 <<location>>. Unknown fields from newer emitters are preserved in `unmapped`,
 so older consumers never break on additive changes.
@@ -744,6 +1050,8 @@ so older consumers never break on additive changes.
 | New channel declared by a profile | minor
 | New enum value | minor
 | New extension declaration | minor
+| New schema object or validation target (e.g. 0.3.0 `provenance`, `stream_envelope`, `policy`) | minor
+| New derived computation, projection, policy or stream helper pinned by conformance vectors | minor
 | New required attribute, renamed or removed attribute, narrowed enum, changed type or meaning | major
 |===
 
@@ -774,9 +1082,12 @@ majors rather than guessing.
 
 Before a code or attribute is ever removed (a major change):
 
-. Mark the dictionary entry `"deprecated": true` with a summary naming the
-  replacement (additive, minor version).
-. Keep emitting and accepting it for at least one minor cycle.
+. Mark the dictionary entry (and its profile entry) `"deprecated": true`,
+  name the `replacement` code and, when a former spelling must keep
+  resolving, list it in `aliases`. This is an additive minor change.
+. Keep emitting and accepting the deprecated code -- and its aliases -- for
+  at least one minor cycle. Strict registry validation flags it with
+  `deprecated_code`, but does not reject it.
 . Remove it only in a major version.
 
 === Testsuite versioning
@@ -785,6 +1096,390 @@ The shared vectors evolve with the schema: `suite_version` tracks the
 testsuite itself and `schema_version` pins the schema the vectors target.
 New vectors are additive. Every runtime must pass every vector for the
 pinned schema version.
+
+[[stream-contract]]
+== Stream contract and envelope
+
+Multi-process and multi-runtime stacks coordinate messages through a
+JSON-lines (JSONL) stream: one `StreamEnvelope` per record, carrying stream
+position, correlation and process metadata around a wrapped message
+(`Diagnostic`, `Channel`, `LogEvent` or `Diagnostics`). The envelope is the
+`stream_envelope` validation target and is transported over stdout, a file
+descriptor, a file or a Unix socket.
+
+=== StreamEnvelope fields
+
+[cols="2,1,1,4",options="header"]
+|===
+| Field | Type | Requirement | Description
+| `schema_version` | string (SemVer) | optional, default `0.3.0` | Envelope schema version. Runtimes materialise the default on parse and always serialize it.
+| `seq` | integer >= 0 | optional | 0-based sequence number of the record in the stream.
+| `timestamp` | string, RFC 3339 `date-time` | optional | When the record was emitted.
+| `correlation_id` | string (non-empty) | optional | Opaque identifier shared by all records of one operation.
+| `process` | object (`pid`, `runtime`, `command`) | optional | Emitting process: `pid` (integer >= 0), `runtime` (string, e.g. `ruby`, `rust`, `python`, `node`) and `command` (string, the command line). Unknown fields allowed.
+| `message` | object | required | The wrapped message: a `Diagnostic`, `Channel`, `LogEvent` or `Diagnostics` object.
+| `unmapped` | object | input-side bag | Unknown envelope fields preserved verbatim.
+| `@context` | string, object or array | optional | JSON-LD context (see <<jsonld>>).
+| `@type` | string or array | optional | JSON-LD type, e.g. `precono:StreamEnvelope`.
+| `@id` | string | optional | JSON-LD node identifier (an IRI).
+|===
+
+Unknown top-level envelope fields are allowed (`additionalProperties: true`).
+
+[[stream-envelope-validation]]
+=== Envelope validation
+
+Validating a `stream_envelope` first validates the envelope against
+`stream_envelope.schema.json`, then validates `message` against the message
+target detected by dispatch:
+
+* `diagnostic` when `severity`, `code` and `source` are present;
+* `log_event` when `timestamp` and `channel` are present;
+* `diagnostics` when `diagnostics` is present;
+* `channel` when `name`, `level` and `source` are present.
+
+Errors inside `message` are reported at `/message/<pointer>`. A `message`
+that matches no target (or is not an object) is a `type` violation at
+`/message`.
+
+=== Envelope parse and serialize
+
+Envelope parsing and serialization follow the same defaults, `unmapped` and
+JSON-LD rules as other models: envelope `schema_version` defaults to `0.3.0`
+and is always serialized; unknown top-level envelope fields are captured in
+the envelope's `unmapped` map and written back at the envelope top level;
+`message` is parsed into its model type (so a message without
+`schema_version` also gains the default on serialization) and its unknown
+fields belong to the message's own `unmapped`; envelope `@context`, `@type`
+and `@id` are first-class envelope attributes.
+
+=== Stream helpers
+
+* `encode_stream(messages, process: nil, correlation_id: nil, timestamp: nil, start_seq: 0)`
+  returns an LF-terminated JSONL string of canonical JSON (RFC 8785)
+  envelopes, one per message, with `seq` starting at `start_seq` and
+  incrementing by one. `timestamp` is used for each envelope when given
+  (otherwise the current UTC RFC 3339 time); `process` and `correlation_id`
+  are included only when given.
+* `decode_stream(jsonl)` returns an array of parsed envelope objects; blank
+  lines are ignored; each line is validated and parsed like a
+  `stream_envelope`. An invalid line raises (or returns) a validation error.
+
+[source,json]
+----
+{"correlation_id":"corr-1","message":{"code":"ACME_PARSE_ERROR","message":"Unexpected token","schema_version":"0.3.0","severity":"error","source":"acme"},"process":{"command":"acme build","pid":42,"runtime":"ruby"},"schema_version":"0.3.0","seq":0,"timestamp":"2026-12-29T02:00:00Z"}
+----
+
+=== Environment discovery
+
+* `sink_from_env(env)` returns `PRECONO_ENDPOINT` when set and non-empty,
+  else `PRECONO_SINK` when set and non-empty, else the local default
+  `jsonl://stdout`.
+* `correlation_id_from_env(env)` returns `PRECONO_CORRELATION_ID` when set and
+  non-empty; else the trace-id (the second dash-separated field, 32 hex
+  characters) of `TRACEPARENT` when it has the 4-field
+  `00-<32 hex trace-id>-<16 hex span-id>-<flags>` form; else `nil`.
+
+=== Command-line collection
+
+Every runtime ships a `precono` command-line interface:
+
+* `precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...`
+* `precono canonicalize FILE`
+* `precono collect --merge [--profile FILE]... [--registry FILE]... [--strict] [--output FILE] FILE...`
+  reads JSON or JSONL inputs (bare messages, `Diagnostics` payloads or stream
+  envelopes), takes all `Diagnostic` messages in input order, and writes one
+  `Diagnostics` JSON payload (diagnostics serialized in input order) -- for
+  merging CI artifacts produced by shards across machines.
+
+Exit codes are `0` for success, `1` for a validation or parse error, and `2`
+for a usage or I/O error.
+
+=== Local aggregator
+
+`preconod` is an optional single-binary Rust local, model-aware session
+aggregator. It is not a daemon by default; the OpenTelemetry Collector
+remains the fleet-tier sink.
+
+* reads JSONL stream envelopes from stdin or from `--input FILE...`
+  (repeatable), with an optional `--listen <unix-socket>` (Unix only);
+* `--profile FILE...` and `--registry FILE` enable registry validation
+  (violations are reported on stderr; exit status 1 when `--strict-errors`);
+* `--dedupe` drops repeated diagnostics and log events by content key or
+  canonical JSON and reports the counts on stderr;
+* `--sink URI` is repeatable and fans out to `text://stdout|stderr|<path>`,
+  `jsonl://stdout|stderr|<path>`, `sarif://stdout|stderr|<path>` and
+  `otlp://stdout|stderr|<path>` (default `text://stdout`).
+
+== Content-addressed diagnostics
+
+Every diagnostic has a stable content identity derived from its code, input
+digest and location, so repeated runs of the same input yield the same key.
+These computations are pinned by `vectors/derived.json`.
+
+=== Content key
+
+`content_key(diagnostic, input_digest = nil)` is the lowercase hexadecimal
+SHA-256 of the RFC 8785 canonical JSON of an object holding:
+
+* `code` (always);
+* `input_digest` (only when given);
+* `location` (only when the diagnostic has one).
+
+The same key is used as the SARIF `partialFingerprints["precono/v1"]` value
+and in attestations (see <<export-adapters>> and <<provenance-attestation>>).
+
+=== Baseline and delta
+
+A `Baseline` is the JSON document
+`{"schema_version": "0.3.0", "keys": {"<hex>": <count>}}`, readable with
+`Baseline.from_json` and serialized with `#to_json`.
+
+* `Baseline#diff(diagnostics, input_digest = nil)` returns
+  `{"new": [sorted keys], "resolved": [sorted keys], "unchanged": [sorted keys], "counts": {key: run_count}}`,
+  where *new* are the run's keys absent from the baseline, *resolved* are the
+  baseline's keys absent from the run, *unchanged* are the keys in both, and
+  *counts* maps every key in the run to its occurrence count.
+* `Baseline#update(diagnostics, input_digest = nil)` returns a new baseline
+  whose `keys` are the run's keys with their run counts; baseline keys absent
+  from the run are dropped.
+
+[source,json]
+----
+{
+  "schema_version": "0.3.0",
+  "keys": {
+    "124e7106bfb0aa413e131434e64778921895ba2bcd5d142d9fb5fb28718fc50a": 1,
+    "0000000000000000000000000000000000000000000000000000000000000000": 1
+  }
+}
+----
+
+=== Artifact filtering and multiplicity
+
+* `filter_by_artifacts(diagnostics, artifacts)` keeps the diagnostics whose
+  `location.artifact` is in `artifacts`; the others are dropped. It scopes a
+  delta report to the changed files of a pull request.
+* `escalate_multiplicity(diagnostics, input_digest = nil)` returns the
+  diagnostics in input order with each severity escalated one step per
+  additional occurrence of the same content key, capped at `error` (severity
+  order `hint < info < warning < error`): the first occurrence is unchanged,
+  the second is promoted one step, the third two steps, and so on.
+
+[[provenance-attestation]]
+== Provenance and attestation
+
+The `provenance` object attached to a `Diagnostics` payload (see
+<<provenance>>) records the producing tool, the schema version the produced
+messages target and the digest of the input. On top of it, an attestation
+binds the emitted diagnostic set to an in-toto/SLSA-style statement.
+
+=== Attestation
+
+`attestation(diagnostics, tool: {name, version?}, input_digest: "<64 hex>")`
+returns an in-toto Statement:
+
+[source,json]
+----
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "precono-diagnostics",
+      "digest": { "sha256": "<SHA-256 hex of canonical JSON of the serialized Diagnostics payload>" }
+    }
+  ],
+  "predicateType": "https://precono.org/attestation/v1",
+  "predicate": {
+    "tool": { "name": "acme", "version": "1.2.3" },
+    "schema_version": "0.3.0",
+    "input_digest": {
+      "algorithm": "sha256",
+      "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "diagnostic_count": 2,
+    "content_keys": ["<sorted content_key hex>"]
+  }
+}
+----
+
+* The subject name is `precono-diagnostics`; its SHA-256 digest is computed
+  over the RFC 8785 canonical JSON of the serialized `Diagnostics` payload
+  (`{"schema_version": "0.3.0", "diagnostics": [...]}`).
+* The predicate type is `https://precono.org/attestation/v1`.
+* `content_keys` lists the `content_key` of every diagnostic (no input
+  digest), sorted.
+* The provenance object on `Diagnostics` is built by the caller and validated
+  by the `provenance` target; the attestation statement is pinned by
+  `vectors/derived.json`.
+
+=== Deterministic replay
+
+The same input and the same runtime produce the same canonical output; golden
+conformance streams and vectors across runtimes are the replayable artifacts.
+The `canonical`, `projections`, `derived`, `policy` and `stream` vectors pin
+byte-for-byte outputs (including the digest-bearing envelope stream of
+`encode_stream`), so an emitted diagnostic set can be replayed and checked
+against its attestation and provenance digests.
+
+[[classification]]
+== Data classification and redaction
+
+Data classification labels mark the sensitivity of messages, channels and
+extension attributes. The `classification` enum is ordered least to most
+restrictive: `public < internal < private < secret`.
+
+* *Where labels apply.* A label may be declared on `Diagnostic`, `Channel`
+  and `LogEvent` (`classification`), on a profile's `extensions` declaration
+  (the label of the values of that extension attribute) and on a profile's
+  `channels` declaration (the label of the channel).
+* *Most restrictive wins.* When more than one label is in scope for a message
+  -- for example the message's own label, the channel declaration and the
+  extension declarations of its named attributes -- the effective label is
+  the most restrictive one in the order above.
+* *Boundary behaviour.* A collector, serializer or sink boundary applies
+  redaction or routing from the effective label: a value that may not leave
+  a boundary is dropped or replaced by the redaction marker `[redacted]`.
+* *Sink restriction.* The effective label restricts which sinks may receive
+  the message: a boundary must not deliver a message to a sink that is not
+  permitted for its classification.
+* *Compatibility.* The `classification` attribute is additive; consumers
+  built for an older minor version preserve an unknown label in `unmapped`.
+
+[[policy]]
+== Policy
+
+A `Policy` document is a portable, model-aware policy over Precono
+namespaces: filter levels, routing to sinks, CI severity escalation, expiring
+suppressions, deterministic sampling and a per-run budget. It is the `policy`
+validation target and is pinned by `vectors/policy.json`.
+
+=== Policy fields
+
+The schema sets `additionalProperties: false` at every level.
+
+[cols="2,1,4",options="header"]
+|===
+| Field | Requirement | Description
+| `schema_version` | optional, default `0.3.0` | SemVer of the Precono schema this policy conforms to.
+| `filter` | optional, non-empty string | Comma-separated `selector=level` filter rules.
+| `routing` | optional, non-empty string | Comma-separated `selector=>sink` routing rules.
+| `escalations` | optional array | Objects `{selector, severity}` (both required); `severity` is an enum `severity` value.
+| `suppressions` | optional array | Objects `{selector, owner, expires, reason?}`; `selector`, `owner` non-empty strings; `expires` an RFC 3339 date-time; `reason` optional.
+| `sampling` | optional object | `{rate}`, where `rate` is a number in `[0, 1]`.
+| `budget` | optional object | `{max}`, where `max` is an integer >= 0.
+|===
+
+[source,json]
+----
+{
+  "schema_version": "0.3.0",
+  "filter": "relaton.*=warn,metanorma.compile=debug",
+  "routing": "metanorma.validate=>sarif://,*=otlp://",
+  "escalations": [{ "selector": "metanorma.validate", "severity": "error" }],
+  "suppressions": [
+    {
+      "selector": "relaton.deprecated",
+      "owner": "relaton-team",
+      "expires": "2027-01-31T00:00:00Z",
+      "reason": "Tracked in relaton#42"
+    }
+  ],
+  "sampling": { "rate": 0.5 },
+  "budget": { "max": 1000 }
+}
+----
+
+=== Selectors
+
+A selector is one or more `.`-separated segments; each segment is `*` or a
+literal matching `[A-Za-z_][A-Za-z0-9_]*`. A selector matches a name (a
+dot-separated string) when the selector has no more segments than the name and
+each selector segment is `*` or equals the name's segment at the same
+position (`*` matches exactly one segment).
+
+Candidate names per message:
+
+[cols="1,2",options="header"]
+|===
+| Message | Candidate names
+| `Diagnostic` | `[code, source]`
+| `LogEvent` | `[channel, first segment of channel]`
+| `Channel` | `[name, source]`
+| any other | `[]`
+|===
+
+A selector matches a message when it matches any candidate name. Among all
+matching selectors the *most specific* wins -- the one with the most segments;
+ties are broken by the *last* occurrence in document or expression order.
+Thus `relaton.*` matches `relaton.compile` but not `relaton`, and `*` alone
+matches every name.
+
+=== Filter
+
+The `filter` expression is a comma-separated list of `selector=level` rules
+(whitespace trimmed), for example `relaton.*=warn,metanorma.compile=debug`,
+where `level` is one of the `level` enum values.
+
+The message's effective level is the diagnostic's (escalated) severity mapped
+`hint -> debug`, `info -> info`, `warning -> warn`, `error -> error`, or the
+`LogEvent`'s `level`. When the most specific matching selector's threshold is
+higher than the effective level (level order
+`trace < debug < info < warn < error < fatal`) the message is filtered out
+(`emit: false`, `reason: "filter"`). When no selector matches, the message
+passes.
+
+=== Routing
+
+The `routing` expression is a comma-separated list of `selector=>sink` rules
+(whitespace trimmed), for example
+`metanorma.validate=>sarif://,*=otlp://`, where a sink matches
+`^[a-z][a-z0-9+.-]*://` (any suffix, possibly empty). A message's sinks are
+`[sink]` of the most specific matching rule, or `[]` when no rule matches.
+
+=== Escalations and suppressions
+
+* *Escalation.* Among matching `escalations` entries the most specific one is
+  selected (ties: last). If its `severity` is strictly higher than the
+  diagnostic's severity (`hint < info < warning < error`), the effective
+  severity becomes it. Escalation is applied before the filter.
+* *Suppression.* A matching `suppressions` entry whose `expires` is at or
+  after `now` (instant comparison) suppresses the message; expired entries are
+  ignored.
+
+=== Sampling and budget
+
+* *Sampling.* Sampling is deterministic over the RFC 8785 canonical JSON of
+  the input message object: `v` is the first 8 hexadecimal characters of
+  `SHA-256(canonical_json(message))` read as a big-endian unsigned 32-bit
+  integer, and the message is sampled iff `v / 4294967296.0 < rate`.
+* *Budget.* `apply_policy(policy, messages, now)` returns one decision per
+  input message, in order. At most `budget.max` messages may have
+  `emit: true`; further otherwise-emitting messages get `emit: false` and
+  `reason: "budget"`. When `budget` is absent no budget applies.
+
+=== Evaluation and decisions
+
+`evaluate_policy(policy, message, now)` (with `now` an RFC 3339 string)
+returns a decision object with exactly these members:
+
+[source,json]
+----
+{ "emit": true, "sinks": ["otlp://"], "severity": "error", "reason": null }
+----
+
+* `severity` is the `Diagnostic`'s effective severity after escalation, or
+  `null` for any other message.
+* The order of checks is filter -> suppression -> sampling. `reason` is the
+  first failing check -- `"filter"`, `"suppression"`, `"sampling"` -- or `null`
+  when the message is emitted.
+* `severity` and `sinks` are still reported when `emit` is `false` (and
+  `reason` is `"budget"` for a budget-exhausted message).
+
+`parse_policy(doc)` validates `doc` against `policy.schema.json` and checks
+the `filter` and `routing` grammar (a validation error is raised or returned
+for invalid syntax); `parse_filter(expr)` and `parse_routing(expr)` parse the
+two expressions.
 
 [[ractor-safety]]
 == Ractor safety
@@ -846,22 +1541,30 @@ parsing run inside a Ractor.
 Ractor APIs remain experimental in Ruby 4.0; the runtime prints an
 experimental warning when a Ractor is spawned.
 
+[[export-adapters]]
 == Export adapters
 
 Export adapters live outside the core. The core emits neutral `Diagnostic`,
 `Channel`, `LogEvent` and `Diagnostics` models; presenters and projections
-consume those models.
+consume those models. The SARIF, LSP and OTLP projections are normative
+per-runtime functions pinned by `vectors/projections.json`:
+`to_sarif(diagnostics)`, `to_lsp(diagnostics, documents = {})`,
+`to_lsp_code_actions(diagnostics, documents = {})` and
+`to_otlp(diagnostics)`. Each takes a `Diagnostics` payload (or a
+`Diagnostics` model) and returns a JSON object or array.
 
 === JSON adapter
 
 Every model serializes to a JSON object. Serialization rules: `schema_version`
 is always present; optional attributes are omitted when absent, never
 `null`; unknown fields captured in `unmapped` are written back as top-level
-fields. Dispatch on the presence of `diagnostics` (a `Diagnostics` payload),
-`channel` plus `timestamp` (a `LogEvent`), `severity` plus `code` (a
-`Diagnostic`), or `name` plus `level` plus `source` (a `Channel`). For
-structured logs, one JSON object per line (NDJSON) is the natural stream
-format.
+fields. Dispatch a `stream_envelope` when `message` is an object wrapping a
+message; otherwise dispatch on the presence of `diagnostics` (a `Diagnostics`
+payload), `channel` plus `timestamp` (a `LogEvent`), `severity` plus `code`
+plus `source` (a `Diagnostic`), or `name` plus `level` plus `source` (a
+`Channel`). For
+structured logs, one JSON object per line (JSONL) is the stream format (see
+<<stream-contract>>).
 
 === Text presenter
 
@@ -884,51 +1587,82 @@ file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]
 
 === SARIF projection
 
+`to_sarif(diagnostics)` produces SARIF 2.1.0:
+
 [cols="2,3",options="header"]
 |===
 | Precono | SARIF 2.1.0
-| `code` | `ruleId` (and a `rules` entry with `id: code` and `shortDescription.text` from the dictionary)
+| — | top-level `"$schema": "https://json.schemastore.org/sarif-2.1.0.json"` and `"version": "2.1.0"`
+| — | `runs[0].tool.driver` with `name: "precono"` and `informationUri: "https://www.precono.org"`
+| distinct `code` in order of first appearance | a `rules` entry `{"id": code, "shortDescription": {"text": <message of the first diagnostic with this code>}}`
+| `code` | `ruleId`
 | `message` | `message.text`
 | `severity` `error` | `level: "error"`
 | `severity` `warning` | `level: "warning"`
 | `severity` `info`, `hint` | `level: "note"`
-| `location.artifact` | `artifactLocation.uri`
-| `location.range.start.line`, `location.range.start.column` | `region.startLine`, `region.startColumn`
-| `location.range.end.line`, `location.range.end.column` | `region.endLine`, `region.endColumn`
-| `location.range.start.offset`, `location.range.end.offset` | `region.charOffset`, `region.charLength` (end − start)
-| `location.pointer` | `logicalLocations[].fullyQualifiedName` (or `properties.pointer`)
-| `location.symbol` | `logicalLocations[].name` (or `properties.symbol`)
-| `notes` | appended lines of `message.text`
-| `related` | `relatedLocations` or additional `locations`
-| `correlation_id`, `metadata`, `source` | `properties.<key>`
+| `location` present | one entry in `locations` -> `physicalLocation`
+| `location.artifact` | `physicalLocation.artifactLocation.uri`
+| `location.range` with any line/column | `physicalLocation.region` with `startLine`, `startColumn`, `endLine`, `endColumn` (only members present)
+| `content_key(diagnostic)` (no input digest) | `partialFingerprints["precono/v1"]`, always present
+| `fix` present | `fixes` array, one `artifactChange` per edit whose `location.artifact` resolves (the edit's own artifact, falling back to `location.artifact`); edits with no resolvable artifact are skipped, and `fixes` is omitted when none remain
+| edit `location.artifact` | `artifactChanges[].artifactLocation.uri`
+| edit `location.range` with any line/column | `artifactChanges[].replacements[].deletedRegion`
+| edit `replacement` | `artifactChanges[].replacements[].insertedContent.text` (`""` when absent, meaning deletion)
 |===
+
+Diagnostics without a `location` have no `locations` entry. SARIF members
+outside this projection (`logicalLocations`, `relatedLocations`, `properties`,
+`charOffset`) are not emitted by `to_sarif`; a host that needs them adds them
+in its own SARIF adapter.
 
 [source,json]
 ----
 {
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
   "version": "2.1.0",
   "runs": [
     {
       "tool": {
         "driver": {
-          "name": "host-tool",
-          "rules": [{ "id": "VALIDATE_XREF_UNRESOLVED" }]
+          "name": "precono",
+          "informationUri": "https://www.precono.org",
+          "rules": [
+            {
+              "id": "ACME_PARSE_ERROR",
+              "shortDescription": { "text": "Unexpected token" }
+            }
+          ]
         }
       },
       "results": [
         {
-          "ruleId": "VALIDATE_XREF_UNRESOLVED",
-          "level": "warning",
-          "message": { "text": "Unresolved cross-reference to '#clause-5'." },
+          "ruleId": "ACME_PARSE_ERROR",
+          "level": "error",
+          "message": { "text": "Unexpected token" },
+          "partialFingerprints": { "precono/v1": "2123a1df0e2ee5b2dcca0e3257e162f96a08fdc0332e422aebdf1eb6b0e1dd95" },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "file:///home/user/sources/doc-12345.adoc" },
-                "region": { "startLine": 42, "startColumn": 3, "endLine": 42, "endColumn": 40 }
+                "artifactLocation": { "uri": "file:///work/doc.adoc" },
+                "region": { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 4 }
               }
             }
           ],
-          "properties": { "source": "globex", "correlation_id": "8d5f1c0e" }
+          "fixes": [
+            {
+              "artifactChanges": [
+                {
+                  "artifactLocation": { "uri": "file:///work/doc.adoc" },
+                  "replacements": [
+                    {
+                      "deletedRegion": { "startLine": 1, "startColumn": 1, "endLine": 1, "endColumn": 4 },
+                      "insertedContent": { "text": "<<" }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -937,6 +1671,10 @@ file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]
 ----
 
 === LSP projection
+
+`to_lsp(diagnostics, documents = {})` produces an array of LSP 3.17 Diagnostic
+objects, one per diagnostic whose `location` has a `range`; diagnostics
+without a location range are omitted.
 
 [cols="2,3",options="header"]
 |===
@@ -948,12 +1686,19 @@ file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]
 | `severity` `hint` | `severity: 4`
 | `code` | `code`
 | `source` | `source`
-| `location.range.start.line`, `location.range.start.column` (1-based) | `range.start.line = line - 1`; `range.start.character` = the 0-based UTF-16 code-unit column
-| `location.range.end` | `range.end` the same way
-| `location.pointer` | `code` (when `code` is absent) or `data.pointer`
-| `related` | `relatedInformation`
-| `metadata`, `correlation_id`, `status` | `data` (opaque to the client)
+| `location.range.start`, `location.range.end` | `range.start`, `range.end` with `line` and `character` converted as below
 |===
+
+*Position conversion.* Precono counts offsets, lines and columns in Unicode
+scalar values; LSP counts `character` in UTF-16 code units. For each position:
+
+* When `documents[artifact]` provides the artifact's text and the position has
+  `offset`, compute the 0-based `line` and 0-based UTF-16 code-unit `character`
+  from the offset over the text with LF newline normalisation (`\r\n` and
+  `\r` become `\n`; the offset counts Unicode scalar values).
+* Else when the position has `line`, `line = line - 1` and
+  `character = (column or 1) - 1`.
+* Else `line = 0`, `character = 0`.
 
 [source,json]
 ----
@@ -969,13 +1714,110 @@ file:///home/user/sources/doc-12345.adoc:42:3: warning[VALIDATE_XREF_UNRESOLVED]
 }
 ----
 
-A `Location` without a `range` has no LSP range; such diagnostics go to a
-file-level diagnostic (from line 0 to the document end) or the host's output
-panel.
+=== LSP code actions
 
-Precono counts offsets, lines and columns in Unicode scalar values; LSP
-counts `character` in UTF-16 code units. A host converting between the two
-reads the artifact text.
+`to_lsp_code_actions(diagnostics, documents = {})` emits one quick-fix code
+action per diagnostic with a `fix`, in diagnostic order, when the fix yields
+at least one edit whose `location` has an artifact and a range:
+
+[source,json]
+----
+{
+  "title": "Apply fix for ACME_PARSE_ERROR",
+  "kind": "quickfix",
+  "edit": {
+    "changes": {
+      "file:///work/doc.adoc": [
+        {
+          "range": {
+            "start": { "line": 0, "character": 0 },
+            "end": { "line": 0, "character": 3 }
+          },
+          "newText": "<<"
+        }
+      ]
+    }
+  }
+}
+----
+
+Edits without an artifact or without a range are skipped; artifacts keep
+first-appearance order; ranges convert as in the LSP projection. `newText` is
+the edit's `replacement` (the empty string when absent, meaning deletion).
+
+=== OTLP projection
+
+`to_otlp(diagnostics)` produces OTLP JSON logs:
+
+[source,json]
+----
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "precono" } }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": { "name": "precono" },
+          "logRecords": [
+            {
+              "severityNumber": 17,
+              "severityText": "ERROR",
+              "body": { "stringValue": "Unexpected token" },
+              "attributes": [
+                { "key": "precono.code", "value": { "stringValue": "ACME_PARSE_ERROR" } },
+                { "key": "precono.severity", "value": { "stringValue": "error" } },
+                { "key": "precono.source", "value": { "stringValue": "acme" } },
+                { "key": "precono.correlation_id", "value": { "stringValue": "corr-1" } },
+                { "key": "precono.location.artifact", "value": { "stringValue": "file:///work/doc.adoc" } },
+                { "key": "precono.location.range.start.offset", "value": { "intValue": "0" } },
+                { "key": "precono.location.range.start.line", "value": { "intValue": "1" } },
+                { "key": "precono.location.range.start.column", "value": { "intValue": "1" } },
+                { "key": "precono.location.range.end.offset", "value": { "intValue": "3" } },
+                { "key": "precono.location.range.end.line", "value": { "intValue": "1" } },
+                { "key": "precono.location.range.end.column", "value": { "intValue": "4" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+----
+
+[cols="2,3",options="header"]
+|===
+| Precono | OTLP LogRecord
+| `severity` `error` | `severityNumber: 17`, `severityText: "ERROR"`
+| `severity` `warning` | `severityNumber: 13`, `severityText: "WARN"`
+| `severity` `info` | `severityNumber: 9`, `severityText: "INFO"`
+| `severity` `hint` | `severityNumber: 5`, `severityText: "DEBUG"`
+| `message` | `body: {"stringValue": message}`
+| — | resource attribute `service.name` = `precono`; scope `name` = `precono`
+|===
+
+LogRecord `attributes` appear in this fixed order, only when present:
+
+[cols="3,2",options="header"]
+|===
+| Attribute key | Value
+| `precono.code` | `stringValue` of `code`
+| `precono.severity` | `stringValue` of `severity`
+| `precono.source` | `stringValue` of `source`
+| `precono.correlation_id` | `stringValue` of `correlation_id`
+| `precono.location.artifact` | `stringValue` of `location.artifact`
+| `precono.location.pointer` | `stringValue` of `location.pointer`
+| `precono.location.pointer_scheme` | `stringValue` of `location.pointer_scheme`
+| `precono.location.symbol` | `stringValue` of `location.symbol`
+| `precono.location.range.start.offset`, `.line`, `.column` | `intValue` as a JSON string (e.g. `{"intValue": "1200"}`), in offset, line, column order
+| `precono.location.range.end.offset`, `.line`, `.column` | `intValue` as a JSON string, in offset, line, column order
+|===
+
+AnyValue forms are `{"stringValue": s}` and `{"intValue": "n"}`.
 
 === OCSF-style mapping notes
 
@@ -1007,12 +1849,11 @@ is a host-side adapter, never part of the core model.
 
 Notes: `class_uid`, `type_uid`, `activity_id` and `metadata.version` are
 OCSF-required and event-class specific -- the host supplies them.
-OpenTelemetry log pipelines can consume the same fields without OCSF
-(`severity` to `SeverityText` and `SeverityNumber`, `channel` to
-instrumentation scope or `event.name`, `correlation_id` to a trace or span
-correlation attribute, `attributes` to log record attributes). Keep the
-adapter lossless: any Precono field with no OCSF counterpart goes into the
-OCSF `unmapped` map or `additional_fields` rather than being dropped.
+OpenTelemetry log pipelines can consume the same fields without OCSF through
+the normative OTLP projection above (`severity` to `severityNumber` and
+`severityText`, `location` to `precono.*` attributes). Keep the adapter
+lossless: any Precono field with no OCSF counterpart goes into the OCSF
+`unmapped` map or `additional_fields` rather than being dropped.
 
 == Conformance
 
@@ -1020,7 +1861,8 @@ OCSF `unmapped` map or `additional_fields` rather than being dropped.
 
 The conformance testsuite (precono-testsuite) holds shared JSON vectors:
 `valid.json`, `invalid.json`, `roundtrip.json`, `unmapped.json`,
-`enums.json`, `profiles.json`, `jsonld.json` and `canonical.json`. Every
+`enums.json`, `profiles.json`, `jsonld.json`, `canonical.json`,
+`projections.json`, `derived.json`, `policy.json` and `stream.json`. Every
 runtime runs every vector:
 
 * *valid*: input validates and parses;
@@ -1030,14 +1872,23 @@ runtime runs every vector:
   idempotent;
 * *unmapped*: unknown fields captured in the model map and written back at
   the top level;
-* *enums*: runtime vocabularies equal the schema enums and rejected values
-  fail with keyword `enum`;
-* *profiles*: profile-fragment metaschema and namespace lint, plus registry
-  validation;
+* *enums*: runtime vocabularies (`severity`, `level`, `status`,
+  `classification`, `applicability`) equal the schema enums and rejected
+  values fail with keyword `enum`;
+* *profiles*: profile-fragment metaschema and namespace lint, code lifecycle,
+  classification declarations, signed-profile digest, plus registry
+  validation (including strict `unknown_code` and `deprecated_code`) and
+  capability discovery;
 * *jsonld*: messages carrying `@context`, `@type` and `@id` validate, parse
   and serialize with the keywords as first-class fields;
 * *canonical*: `canonical_json(input)` equals the RFC 8785 golden output
-  byte for byte.
+  byte for byte;
+* *projections*: golden SARIF, LSP, LSP code-action and OTLP outputs;
+* *derived*: golden content keys, baselines, multiplicity, profile digests,
+  attestations, code resolution and profile descriptions;
+* *policy*: golden `evaluate_policy` and `apply_policy` decisions;
+* *stream*: golden `encode_stream`, `decode_stream`, `sink_from_env` and
+  `correlation_id_from_env` results.
 
 === Runtimes
 
@@ -1046,11 +1897,14 @@ runtime runs every vector:
 | Repository | Role
 | `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
 | `precono-testsuite` | Cross-runtime JSON conformance vectors.
-| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry.
+| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, and the optional `preconod` local aggregator binary.
 | `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
 | `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
 | `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite.
 | `precono.github.io` | Website.
 |===
+
+Each runtime also ships the `precono` command-line interface (`validate`,
+`canonicalize` and `collect --merge`).
 
 All repositories are licensed under the MIT License.

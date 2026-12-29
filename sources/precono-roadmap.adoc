@@ -29,11 +29,15 @@ These design notes record the Precono 2028 design agenda: the capabilities
 that the schema 0.2 core deliberately leaves out, and the direction for
 developing them without breaking the neutral, engine-independent contract.
 
+The agenda is adopted in **schema 0.3.0** and PS 0001 as amended for 0.3.0.
+The design notes below are retained as design history; the normative text
+lives in PS 0001.
+
 Each section corresponds to one design issue in the `precono/docs`
 repository (docs#2 to docs#9), plus schema-registry federation from
-precono-schema#6. The notes are design inputs, not normative text: they
-state the problem, a proposed shape and the open questions, and become
-normative only when a future revision of PS 0001 adopts them.
+precono-schema#6. The notes state the problem, the proposed shape and the
+open questions; each item became normative when PS 0001 adopted it in schema
+0.3.0.
 
 == Profiles as contracts (docs#2)
 
@@ -232,7 +236,11 @@ story.
 
 == Conformance
 
-The design notes above are not yet normative. When a future revision of
-PS 0001 adopts any of them, the corresponding change adds schema
-keywords, conformance vectors in `precono-testsuite` and runtime support
-in all four runtimes, exactly as the schema 0.2 work did.
+The design notes above are adopted normatively in schema 0.3.0 and PS 0001.
+The corresponding schema keywords (`fix`, `classification`, provenance,
+stream envelope, policy, `maximum`), conformance vectors in
+`precono-testsuite` (`projections.json`, `derived.json`, `policy.json` and
+`stream.json` alongside the 0.2 vectors) and runtime support in all four
+runtimes implement them, exactly as the schema 0.2 work did. Further agenda
+items beyond 0.3.0 follow the same process: design notes here, then schema
+change, vectors and runtimes, then adoption in a future revision of PS 0001.
