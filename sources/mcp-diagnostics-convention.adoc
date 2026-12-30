@@ -1,0 +1,414 @@
+= Precono diagnostics in MCP tool results
+:edition: 1.0
+:doctype: standard
+:docnumber: PS 0003
+:published-date: 2026-12-30
+:status: published
+:security: unrestricted
+:committee: Precono
+:committee-type: technical
+:imagesdir: images
+:mn-document-class: ribose
+:mn-output-extensions: xml,html,pdf,rxl
+:fullname: Ronald Tse
+:surname: Tse
+:givenname: Ronald
+:affiliation: Ribose
+:local-cache-only:
+:data-uri-image:
+:publisher: Ribose Inc.
+:pub-address: 167-169 Great Portland Street + \
+5th Floor + \
+London + \
+W1W 5PF + \
+United Kingdom
+
+== Purpose and status
+
+This convention describes how a Model Context Protocol (MCP) server returns
+Precono diagnostics in a tool result so that agents and MCP clients can
+consume validation findings, compiler errors, query notices and fix
+proposals uniformly.
+
+It is an *additive convention* over Precono schema 0.3.0 and over the MCP
+tool-result contract. It does not change the MCP protocol, does not add
+schema keywords or mandatory fields, and does not require existing server
+tool schemas to change until the server adopts it. A server that follows this
+convention remains an ordinary MCP server; a Precono-aware client can detect
+the payload by its `schema_version` and `diagnostics` members.
+
+== Result shape
+
+A tool result that reports diagnostics returns a normal MCP
+`CallToolResult`:
+
+* `structuredContent` is a Precono `Diagnostics` payload: an object with
+  `schema_version: "0.3.0"`, a `diagnostics` array of zero or more
+  `Diagnostic` objects and an optional `provenance` object. It validates
+  against `https://precono.org/schema/0.3/diagnostics.schema.json`.
+* `content` carries a concise plain-text fallback for clients that do not
+  read `structuredContent`. The text summarises the same diagnostics; it is
+  not a second data channel.
+* `isError` reports whether the *tool execution* failed, not whether the
+  diagnostics contain errors. A linter that ran successfully and found
+  errors returns `isError: false` with `severity: "error"` diagnostics.
+  Missing tools, invalid arguments, timeouts or internal failures return
+  `isError: true` together with an error diagnostic explaining the failure.
+* An MCP 2026-07-28 response includes `resultType: "complete"` and the
+  standard JSON-RPC envelope. Legacy MCP revisions omit `resultType`; they
+  keep the same `content` and `structuredContent` members where supported,
+  and servers serving pre-`structuredContent` clients SHOULD serialize the
+  same Diagnostics payload as the JSON text in `content[0].text`.
+
+Recommended `structuredContent` members are:
+
+* `schema_version` -- `"0.3.0"` for this convention (omit to accept the
+  schema default, but explicit is preferred);
+* `diagnostics` -- array of Precono `Diagnostic` objects (possibly empty);
+* `provenance` -- optional `Provenance` object naming the producing tool,
+  schema version and input digest. `input_digest` is required when
+  `provenance` is present.
+
+Every `Diagnostic` uses the ordinary Precono fields: `source` (the profile's
+source identifier), `code` (uppercase namespaced code), `severity`
+(`error`, `warning`, `info`, `hint`), `message`, optional `location`
+(`artifact` plus `range`, `pointer` or `symbol`), `notes`, `related`, `fix`,
+`classification`, `metadata` and `correlation_id`.
+
+=== Runtime failure
+
+When the tool cannot perform its work, set `isError: true` and still return a
+schema-valid Diagnostics payload with an error diagnostic:
+
+[source,json,precono-mcp-example]
+----
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "resultType": "complete",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP_EXECUTION_FAILED: document exceeds the 2 MiB tool limit"
+      }
+    ],
+    "structuredContent": {
+      "schema_version": "0.3.0",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "source": "mcp",
+          "code": "MCP_EXECUTION_FAILED",
+          "severity": "error",
+          "message": "Document exceeds the 2 MiB tool limit"
+        }
+      ]
+    }
+  }
+}
+----
+
+== Worked tool patterns
+
+=== Validator or linter
+
+A validator that ran to completion reports findings with `isError: false`,
+including machine-applicable fixes when available:
+
+[source,json,precono-mcp-example]
+----
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "resultType": "complete",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "1 warning: ACME_UNUSED_VARIABLE at src/app.py:12:5"
+      }
+    ],
+    "structuredContent": {
+      "schema_version": "0.3.0",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "source": "acme",
+          "code": "ACME_UNUSED_VARIABLE",
+          "severity": "warning",
+          "message": "Unused variable 'count'",
+          "location": {
+            "artifact": "src/app.py",
+            "range": {
+              "start": { "line": 12, "column": 5 },
+              "end": { "line": 12, "column": 10 }
+            }
+          },
+          "fix": {
+            "applicability": "safe",
+            "rationale": "Remove the unused local variable.",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "src/app.py",
+                  "range": {
+                    "start": { "line": 12, "column": 5 },
+                    "end": { "line": 12, "column": 10 }
+                  }
+                },
+                "replacement": ""
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "tool": { "name": "acme-lint", "version": "1.4.0" },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}
+----
+
+=== Compiler or build tool
+
+A compiler returns multiple severities and may attach notes and a correlation
+identifier shared with follow-up tool calls:
+
+[source,json,precono-mcp-example]
+----
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "result": {
+    "resultType": "complete",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "1 error, 1 warning: build failed"
+      }
+    ],
+    "structuredContent": {
+      "schema_version": "0.3.0",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "source": "acmecc",
+          "code": "ACCM_RUST_MISMATCHED_TYPES",
+          "severity": "error",
+          "message": "expected `u32`, found `&str`",
+          "correlation_id": "build-2026-12-30-01",
+          "location": {
+            "artifact": "src/main.rs",
+            "range": {
+              "start": { "line": 42, "column": 18 },
+              "end": { "line": 42, "column": 25 }
+            }
+          },
+          "notes": ["expected `u32` because of return type"]
+        },
+        {
+          "schema_version": "0.3.0",
+          "source": "acmecc",
+          "code": "ACCM_RUST_UNUSED_IMPORT",
+          "severity": "warning",
+          "message": "unused import: `std::fmt`",
+          "correlation_id": "build-2026-12-30-01",
+          "location": {
+            "artifact": "src/lib.rs",
+            "range": {
+              "start": { "line": 3, "column": 5 },
+              "end": { "line": 3, "column": 13 }
+            }
+          }
+        }
+      ],
+      "provenance": {
+        "tool": { "name": "acmecc", "version": "0.9.2" },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "4f1c9f0f2f6f3c3f5d1a8b2c7e9d0a1b2c3d4e5f60718293a4b5c6d7e8f90123"
+        },
+        "correlation_id": "build-2026-12-30-01"
+      }
+    }
+  }
+}
+----
+
+=== Search or query tool
+
+A search tool that succeeded but produced a non-fatal notice returns the
+notice as a diagnostic. When there are no findings, return an empty
+`diagnostics` array with `isError: false` rather than omitting the payload:
+
+[source,json,precono-mcp-example]
+----
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "result": {
+    "resultType": "complete",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Results truncated at 1000 matches"
+      }
+    ],
+    "structuredContent": {
+      "schema_version": "0.3.0",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "source": "searchsvc",
+          "code": "SEARCHSVC_RESULTS_TRUNCATED",
+          "severity": "warning",
+          "message": "Results truncated at 1000 matches; narrow the query",
+          "metadata": {
+            "searchsvc.limit": 1000,
+            "searchsvc.query": "precono"
+          }
+        }
+      ],
+      "provenance": {
+        "tool": { "name": "searchsvc", "version": "2.0.1" },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        }
+      }
+    }
+  }
+}
+----
+
+=== Code fixer
+
+A code fixer tool returns the proposed edits as `Diagnostic.fix` objects (or
+a result summary diagnostic after applying them). Edits are relative to an
+artifact URI and a `range`; agents SHOULD preview edits and apply only
+`applicability: "safe"` fixes without explicit user consent:
+
+[source,json,precono-mcp-example]
+----
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "resultType": "complete",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "1 safe fix available for src/app.py"
+      }
+    ],
+    "structuredContent": {
+      "schema_version": "0.3.0",
+      "diagnostics": [
+        {
+          "schema_version": "0.3.0",
+          "source": "acme",
+          "code": "ACME_UNUSED_VARIABLE",
+          "severity": "warning",
+          "message": "Unused variable 'count'",
+          "location": {
+            "artifact": "src/app.py",
+            "range": { "start": { "offset": 180 }, "end": { "offset": 185 } }
+          },
+          "fix": {
+            "applicability": "safe",
+            "confidence": 0.95,
+            "rationale": "Remove the unused local variable.",
+            "edits": [
+              {
+                "location": {
+                  "artifact": "src/app.py",
+                  "range": {
+                    "start": { "offset": 180 },
+                    "end": { "offset": 185 }
+                  }
+                },
+                "replacement": ""
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "tool": { "name": "precono-fixer", "version": "0.1.4" },
+        "schema_version": "0.3.0",
+        "input_digest": {
+          "algorithm": "sha256",
+          "value": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+        }
+      }
+    }
+  }
+}
+----
+
+== Mapping existing tool outputs
+
+* *Plain strings or JSON error objects* -- wrap the failure message in one
+  `Diagnostic` with `severity: "error"`, a server-owned `source` and a code
+  allocated in that server's profile (for example `MCP_TOOL_FAILED`), and set
+  `isError: true` when execution failed. Keep the original text in
+  `message` or `notes` rather than inventing locations.
+* *Linter, compiler or analyzer reports* -- normalize findings to these four
+  required fields (`source`, `code`, `severity`, `message`), then add
+  `location` (`artifact` plus `range`/`pointer`/`symbol`) and `fix` when the
+  tool provides them. Toolchain profiles in `precono-schema` define the
+  normalized sources and code prefixes for common tools.
+* *SARIF* -- convert with `from_sarif` (or `precono collect --from sarif`) to
+  a `Diagnostics` payload, then place that payload in `structuredContent`.
+* *LSP* -- LSP diagnostics use UTF-16 positions and line/column ranges;
+  convert them to Precono `Location.artifact` + `range` (Precono positions are
+  1-based lines/columns and 0-based Unicode scalar offsets) before returning.
+* *OTLP or structured logs* -- OTLP log records map to Precono `LogEvent`s
+  (a separate message shape), not to `Diagnostic`s. Do not wrap log events in
+  the diagnostics array; return them in a separately named structured field
+  with `LogEvent` objects if a tool returns telemetry.
+
+== Interoperability boundaries
+
+* *MCP* -- this convention only constrains the `structuredContent` and
+  `content` contents of a normal `CallToolResult`; tool discovery, sampling,
+  resources and protocol negotiation are unchanged. `isError` retains its
+  MCP meaning of tool execution failure.
+* *SARIF* -- Precono is the normalized data model; SARIF 2.1.0 is an import
+  and export projection (`from_sarif`, `to_sarif`, `precono report --format
+  sarif`). SARIF-specific rule metadata is preserved in
+  `metadata.sarif_rule_id`.
+* *LSP* -- LSP remains the editor protocol for live diagnostics and code
+  actions; `precono-lsp` projects Precono diagnostics into LSP
+  `Diagnostic` objects and code actions.
+* *OpenTelemetry* -- OTLP is the fleet telemetry transport for `LogEvent`
+  messages; Precono `Diagnostic` collections project to OTLP logs via
+  `to_otlp`, and `preconod` routes them. It does not define MCP tool
+  results.
+* *Precono servers* -- `precono-mcp` exposes its own tools (`precono_validate`,
+  `precono_collect`, `precono_context`, `precono_preview_fix`,
+  `precono_apply_fix`, `precono_verify` and others) using these conventions
+  for diagnostic-bearing results; workspace tools additionally honor
+  `--allow-write`, workspace confinement and classification redaction.
+
+== Compatibility check
+
+The JSON examples tagged `precono-mcp-example` in this document are validated
+against `https://precono.org/schema/0.3/diagnostics.schema.json` by
+`scripts/check_examples.rb` using the `precono` CLI (`validate` on each
+example's `structuredContent`). The examples target schema 0.3.0 only and
+require no schema change.

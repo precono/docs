@@ -1201,20 +1201,73 @@ Every runtime ships a `precono` command-line interface:
 
 * `precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...`
 * `precono canonicalize FILE`
-* `precono collect --merge [--profile FILE]... [--registry FILE]... [--strict] [--output FILE] FILE...`
-  reads JSON or JSONL inputs (bare messages, `Diagnostics` payloads or stream
-  envelopes), takes all `Diagnostic` messages in input order, and writes one
-  `Diagnostics` JSON payload (diagnostics serialized in input order) -- for
-  merging CI artifacts produced by shards across machines.
+* `precono collect --merge [options] FILE...` reads JSON or JSONL inputs
+  (bare messages, `Diagnostics` payloads or stream envelopes), takes all
+  `Diagnostic` messages in input order, and writes one `Diagnostics` JSON
+  payload (diagnostics serialized in input order) -- for merging CI
+  artifacts produced by shards across machines. With `--from sarif` or
+  `--from github-annotations` the inputs are foreign artifacts instead:
+  SARIF 2.1.0 logs (see <<sarif-ingestion>>) or GitHub workflow command
+  lines. `collect` and `report` also accept the baseline/delta, changed-file
+  and classification boundary options described below.
+* `precono run [options] -- COMMAND [ARGS...]` executes an existing tool
+  without a shell, parses its configured output stream and prints one
+  `Diagnostics` payload (to `--output FILE` or stdout), preserving the tool's
+  exit status when parsing succeeds; usage, parse and I/O errors exit `2`.
+  `--preset NAME` selects a built-in parser: `cargo-json`, `clippy`, `sarif`,
+  `gcc`, `clang`, `eslint`, `ruff`, `mypy`, `pyright` or `go-vet`.
+  `--check NAME` (repeatable) and `--all-checks` run named checks from
+  `.precono/config.json`; `--config FILE` overrides the upward config search;
+  `--profile`/`--registry`/`--strict` validate the normalized result.
+* `precono report --format FORMAT [options] FILE...` reads Precono JSON or
+  JSONL inputs (or `-` for stdin) and renders `text`, `agent` (optional
+  `--budget N`), `github-annotations`, `junit`, `checkstyle`, `codeclimate`,
+  `sarif`, `otlp-json` or `otlp-proto`. `report` and `collect` accept
+  `--baseline FILE` (emit only diagnostics whose content key is new),
+  `--include-unchanged`, `--update-baseline FILE`, `--diff-out FILE`,
+  `--changed-files FILE` and `--diff-base REF` (run
+  `git diff --name-only REF...HEAD` without a shell). They accept
+  `--max-classification LEVEL` and `--redaction-mode redact|drop` to enforce
+  the classification boundary before output.
+* `precono profile validate [--json] FILE...`, `precono profile digest FILE`
+  and `precono profile trust FILE --trusted-keys FILE [--revoked-keyids FILE]
+  [--json]` validate profile fragments, print canonical profile digests and
+  evaluate signed-profile trust.
 * `precono schema [NAME]` lists the schema target names, or with `NAME`
   prints one embedded schema, enums, dictionary or manifest document
   (exit `2` on an unknown name).
 * `precono version` and `precono --version` print the runtime version.
 * `precono migrate FILE` prints the canonical JSON of a schema 0.3.0 migration
   of a 0.1/0.2 document.
-* `precono fix [--unsafe] [--in-place] DIAGNOSTICS_FILE ARTIFACT_FILE...`
-  applies machine-applicable fix edits to the given artifact files, printing
-  the canonical JSON result and rewriting changed files with `--in-place`.
+* `precono fix [--unsafe] [--in-place] [--diff] [--verify CHECK]
+  [--config FILE] DIAGNOSTICS_FILE ARTIFACT_FILE...` applies
+  machine-applicable fix edits to the given artifact files, printing the
+  canonical JSON result and rewriting changed files with `--in-place`.
+  `--diff` prints a unified diff preview without writing files;
+  `--in-place --verify CHECK` reruns the configured check and adds a
+  `verification` object (`check`, `resolved`, `remaining`, `new` and the
+  corresponding key lists), exiting `1` when remaining diagnostics match
+  pre-fix keys.
+
+The workflow commands `run`, `report`, `profile` and the extended `collect`,
+`fix`, `report` options are specified for the Rust reference runtime
+(`precono-rs`) first; other runtimes MAY adopt them without a schema change
+and remain conformant to schema 0.3.0 through `validate`, `canonicalize`,
+`collect --merge`, `schema`, `version`, `migrate` and `fix`. Workflow commands
+produce deterministic output for the same inputs and configuration.
+
+==== Project configuration
+
+Workflow commands share an optional project configuration at
+`.precono/config.json`, discovered by searching upward from the working
+directory (or supplied with `--config FILE`). The project root is the parent
+of `.precono` (or the directory of an explicit config file). The document is
+JSON with `config_version` (integer, default `1`), optional `baseline` (path
+relative to the project root) and required `checks`, a map of check name to
+an object with `preset`, `command` (argv array of strings, never a shell
+string), optional `cwd` and optional `description`. Unknown fields are
+rejected and `command` must be non-empty. Relative check working directories
+and baseline paths are resolved within the project root.
 
 `precono validate FILE` detects the document target of a file by this rule,
 in order:
@@ -1258,18 +1311,31 @@ remains the fleet-tier sink.
   (`preconod: explain: <label> drop reason=<reason>` or
   `emit reason=<reason> sinks=<sinks> severity=<severity>`).
 * `--metrics-json FILE` writes a final JSON summary (`received`, `emitted`,
-  `dropped`, `by_reason`, `input_errors`, `sink_errors`).
+  `dropped`, `by_reason`, `input_errors`, `sink_errors`, `redacted`,
+  `classification_dropped`).
+* `--max-classification LEVEL`, `--redaction-mode redact|drop` and
+  `--sink-clearance URI=LEVEL` (repeatable) enforce the classification
+  boundary. Effective classification is the most restrictive of the message
+  `classification`, a matching profile channel declaration and matching
+  profile extension declarations for `metadata` and `attributes`. Labels
+  above a sink's clearance (or above `--max-classification`) are redacted
+  into schema-valid `[redacted]` content fields with `redact` (the default)
+  or cause the message not to be emitted to that sink with `drop`; dry-run
+  accounting reports the same counts without writing sinks.
 * `--sink URI` is repeatable and fans out to `text://stdout|stderr|<path>`,
   `jsonl://stdout|stderr|<path>`, `sarif://stdout|stderr|<path>`,
-  `otlp://stdout|stderr|<path>`, `otlp-http://HOST:PORT[/path]` (default
-  path `/v1/logs`), which POSTs OTLP JSON logs over HTTP/1.1 with
-  `Content-Type: application/json`, and `otlp-proto://HOST:PORT[/path]`,
-  which POSTs a proto3 `ExportLogsServiceRequest` with
-  `Content-Type: application/x-protobuf` and schema URL
-  `https://precono.org/schema/0.3/` (plain HTTP; no TLS). Non-2xx HTTP
-  responses are reported on stderr and cause exit `1`. When a policy routing
-  rule matches, its sinks are used; otherwise the explicit `--sink` flags
-  apply. Default `text://stdout`.
+  `otlp://stdout|stderr|<path>`, `agent://stdout|stderr|<path>`,
+  `github-annotations://stdout|stderr|<path>`,
+  `junit://stdout|stderr|<path>`, `checkstyle://stdout|stderr|<path>`,
+  `codeclimate://stdout|stderr|<path>`,
+  `otlp-http://HOST:PORT[/path]` (default path `/v1/logs`), which POSTs OTLP
+  JSON logs over HTTP/1.1 with `Content-Type: application/json`, and
+  `otlp-proto://HOST:PORT[/path]`, which POSTs a proto3
+  `ExportLogsServiceRequest` with `Content-Type: application/x-protobuf` and
+  schema URL `https://precono.org/schema/0.3/` (plain HTTP; no TLS). Non-2xx
+  HTTP responses are reported on stderr and cause exit `1`. When a policy
+  routing rule matches, its sinks are used; otherwise the explicit `--sink`
+  flags apply. Default `text://stdout`.
 
 == Content-addressed diagnostics
 
@@ -2021,21 +2087,41 @@ stateless MCP 2026-07-28 revision and legacy clients:
   2025-06-18 or 2025-11-25), `notifications/initialized` and `ping`; legacy
   results omit `resultType` and cache fields.
 * Tools are listed in deterministic name order:
-  `precono_agent_context`, `precono_canonicalize`, `precono_ci_format`,
-  `precono_fix`, `precono_migrate`, `precono_negotiate_schema`,
-  `precono_profile_trust`, `precono_schema` and `precono_validate`. Each
-  declares JSON Schema 2020-12 `inputSchema`/`outputSchema` and read-only tool
-  annotations; tool execution errors are returned as `CallToolResult` with
-  `isError: true`, while unknown tools return JSON-RPC error `-32602`.
+  `precono_agent_context`, `precono_apply_fix`, `precono_canonicalize`,
+  `precono_ci_format`, `precono_collect`, `precono_context`, `precono_fix`,
+  `precono_list_checks`, `precono_migrate`, `precono_negotiate_schema`,
+  `precono_preview_fix`, `precono_profile_trust`, `precono_schema`,
+  `precono_validate` and `precono_verify`. Each declares JSON Schema 2020-12
+  `inputSchema`/`outputSchema`; all tools are read-only except
+  `precono_apply_fix`, which is annotated non-read-only and destructive and
+  writes only when the server was started with `--allow-write`. Tool
+  execution errors are returned as `CallToolResult` with `isError: true`,
+  while unknown tools return JSON-RPC error `-32602`.
   `precono_validate` uses canonical CLI document-target detection (or an
   explicit `target`, including `profile`) and returns
-  `{valid, target, errors: [{pointer, keyword, message}]}`. The remaining
-  tools are pure in-memory computations over values; no files are read or
-  written.
+  `{valid, target, errors: [{pointer, keyword, message}]}`. The in-memory
+  tools are pure computations over values. Workspace tools read project
+  configuration from `--workspace DIR` (default working directory) and
+  `--config FILE`, run only configured check commands from
+  `.precono/config.json` (never arbitrary command strings or a shell), confine
+  paths to the workspace root (rejecting traversal and symlink escapes), and
+  enforce `--timeout SECONDS` and `--max-output-bytes N`:
+  `precono_list_checks` lists configured checks; `precono_collect` runs checks
+  and/or ingests SARIF/annotations; `precono_context` returns agent context
+  with optional baseline filtering and token budget; `precono_preview_fix`
+  renders a diff without writing; `precono_apply_fix` is dry-run by default,
+  writes only safe fixes and only with `--allow-write`; `precono_verify`
+  reruns a configured check and reports resolved/remaining/new diagnostics.
+  Server options `--profile`, `--registry`, `--max-classification` and
+  `--redaction-mode` apply validation and the classification boundary to
+  returned diagnostics.
 * Resources are exposed at `precono://schema/0.3/<target>` for every embedded
   schema, vocabulary and manifest target via `resources/list`,
   `resources/read` and `resources/templates/list`; unknown resources return
   JSON-RPC error `-32602`.
+* Servers returning Precono diagnostics in tool results SHOULD follow the
+  convention in link:mcp-diagnostics-convention.html[Precono diagnostics in
+  MCP tool results], using schema 0.3.0 diagnostics in `structuredContent`.
 * Distribution: the binary ships in crate installations and release archives,
   as the universal MCPB bundle `precono-mcp-<version>.mcpb` (macOS, Linux and
   Windows binaries behind a Node launcher) attached to each GitHub release,
@@ -2086,16 +2172,21 @@ The `otlp-http://` sink remains OTLP/HTTP JSON.
 Precono processes untrusted input: messages, profiles, registries, policies
 and streams are untrusted JSON data. Validation, parsing and evaluation never
 execute code and perform no I/O beyond reading the given files and writing to
-the configured output sinks. The `precono-mcp` tools operate on JSON values in
-memory and never read or write files; `precono-lsp` reads artifact files
-referenced by `Diagnostic.fix.edits` to convert offsets to LSP ranges. Each
-runtime ships a `SECURITY.md` describing its
-threat model and scope; vulnerabilities are reported privately through GitHub
-private vulnerability reporting and never as public issues. The command-line
-tools perform no network transport except explicit `otlp-http://` sinks,
-which use plain HTTP without TLS (terminate TLS in front of the receiver or
-on the OpenTelemetry Collector). Each runtime includes deterministic fuzz
-smoke tests over random JSON input in addition to the conformance vectors.
+the configured output sinks. The in-memory `precono-mcp` tools operate on JSON
+values and never read or write files. Workspace-aware MCP tools read files
+confined to the workspace root, reject traversal and symlink escapes, execute
+only argv commands declared in `.precono/config.json` (no shell), and enforce
+timeouts and output caps; `precono_apply_fix` writes only safe fixes and only
+when the server is explicitly started with `--allow-write`. The
+`precono-lsp` server reads artifact files referenced by `Diagnostic.fix.edits`
+to convert offsets to LSP ranges. Each runtime ships a `SECURITY.md`
+describing its threat model and scope; vulnerabilities are reported privately
+through GitHub private vulnerability reporting and never as public issues. The
+command-line tools perform no network transport except explicit
+`otlp-http://`/`otlp-proto://` sinks, which use plain HTTP without TLS
+(terminate TLS in front of the receiver or on the OpenTelemetry Collector).
+Each runtime includes deterministic fuzz smoke tests over random JSON input in
+addition to the conformance vectors.
 
 == Conformance
 
@@ -2187,7 +2278,9 @@ reference artifacts.
 
 Each runtime also ships the `precono` command-line interface (`validate`,
 `canonicalize`, `collect --merge`, `schema [NAME]`, `version` / `--version`,
-`migrate` and `fix`). The TypeScript package additionally exposes a browser/edge
+`migrate` and `fix`); the Rust reference runtime additionally implements the
+workflow commands `run`, `report`, `profile`, `collect --from` and the
+baseline/redaction/verified-fix extensions. The TypeScript package additionally exposes a browser/edge
 entry, `precono/browser`: the same core API with the 0.3.0 schema documents
 embedded at build time and no Node built-ins in the module graph -- hashing
 uses Web Crypto when available with a pure TypeScript SHA-256 fallback.

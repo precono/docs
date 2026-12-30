@@ -30,6 +30,10 @@ documentation in multiple formats.
 
 `sources/precono-spec.adoc`::: Precono -- diagnostics and logging channel contract (PS 0001)
 
+`sources/mcp-diagnostics-convention.adoc`::: Precono diagnostics in MCP tool results (PS 0003)
+
+`sources/precono-roadmap.adoc`::: Precono 2028 design agenda (PS 0002)
+
 `_site/`:: generated documentation in multiple formats (HTML, PDF, XML, RXL).
 
 == Related Repositories
@@ -60,6 +64,17 @@ If you have Metanorma installed locally, run:
 [source,sh]
 ----
 metanorma site generate
+----
+
+=== Checking examples
+
+Tagged JSON examples in `sources/*.adoc` (`precono-mcp-example` and
+`precono-example` source blocks) are validated against the schema by
+`scripts/check_examples.rb`:
+
+[source,sh]
+----
+PRECONO_BIN=/path/to/precono ruby scripts/check_examples.rb
 ----
 
 === Building with Docker
