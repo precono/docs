@@ -1,0 +1,2087 @@
+
+<!DOCTYPE html SYSTEM "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="en" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><style>@charset "UTF-8";
+/*
+    0 CSS RESET
+*/
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  border: 0;
+  font-size: 100%;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, tt, var,
+b, u, i, center,
+dl, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  vertical-align: baseline;
+}
+
+html, body, div, span, applet, object, iframe,
+p, blockquote,
+a, abbr, acronym, address, big, cite,
+del, dfn, em, img, ins, q, s,
+small, strike, strong, sub, sup, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+code, pre, tt, kbd, samp {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+}
+
+code *, pre *, tt *, kbd *, samp * {
+  font-family: "Source Code Pro", monospace !important;
+  font-variant-ligatures: none;
+}
+
+p code, dt code, li code, label code, legend code, caption code, th code, td code,
+p tt, dt tt, li tt, label tt, legend tt, caption tt, th tt, td tt,
+p kbd, dt kbd, li kbd, label kbd, legend kbd, caption kbd, th kbd, td kbd,
+p samp, dt samp, li samp, label samp, legend samp, caption samp, th samp, td samp {
+  font-size: 0.8em;
+}
+
+sub, sup {
+  font-size: 0.75em;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+blockquote, q {
+  quotes: none;
+}
+blockquote::before, blockquote::after, q::before, q::after {
+  content: "";
+  content: none;
+}
+
+.h2Annex {
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+}
+dl dt p, dl dd p {
+  margin-top: 0;
+}
+dl dt {
+  grid-column-start: 1;
+}
+dl dd {
+  grid-column-start: 2;
+}
+
+dl:has(dt .stem) {
+  grid-template-columns: fit-content(8em) auto;
+}
+
+b, strong {
+  font-weight: bold;
+}
+
+div.document-stage-band, div.document-type-band {
+  background-color: #333333;
+}
+
+a.TableFootnoteRef, span.TableFootnoteRef,
+a.FootnoteRef, span.FootnoteRef {
+  vertical-align: super;
+}
+
+a.TableFootnoteRef, a.FootnoteRef, a.footnote-number,
+sup a, a:has(> sup) {
+  vertical-align: baseline;
+}
+
+.addition {
+  color: blue;
+}
+
+.deletion {
+  color: red;
+  text-decoration: line-through;
+}
+
+ruby {
+  ruby-position: over;
+  -webkit-ruby-position: before;
+}
+
+ruby ruby {
+  ruby-position: under;
+  -webkit-ruby-position: after;
+}
+
+/* code highlighting with line numbers */
+table.rouge-line-table td.rouge-gutter {
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-right: 1em;
+}
+
+table.rouge-line-table td.rouge-code {
+  -moz-user-select: all;
+  -ms-user-select: all;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+table.rouge-line-table,
+table.rouge-line-table th,
+table.rouge-line-table td {
+  width: auto;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+}
+
+table.rouge-line-table pre {
+  margin: 0;
+  padding: 0;
+  overflow-x: visible;
+  font-size: 100%;
+}
+
+/* header § links */
+a.header {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.header:hover {
+  color: #a53221 !important;
+  background: inherit;
+  box-shadow: none;
+}
+
+a.header:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.anchor {
+  position: absolute;
+  z-index: 1001;
+  width: 1.5ex;
+  margin-left: -1.5ex;
+  display: block;
+  text-decoration: none !important;
+  visibility: hidden;
+  text-align: center;
+  font-weight: 400;
+}
+
+a.anchor::before {
+  content: "§";
+  font-size: 0.85em;
+  display: block;
+  padding-top: 0.1em;
+}
+
+a.anchor:hover {
+  color: #a53221;
+  background: inherit;
+  box-shadow: none;
+}
+
+h1 > a.anchor:hover,
+h2 > a.anchor:hover,
+h3 > a.anchor:hover,
+h4 > a.anchor:hover,
+h5 > a.anchor:hover,
+h6 > a.anchor:hover,
+.inline-header > a.anchor:hover,
+h1:hover > a.anchor,
+h2:hover > a.anchor,
+h3:hover > a.anchor,
+h4:hover > a.anchor,
+h5:hover > a.anchor,
+h6:hover > a.anchor,
+.inline-header:hover > a.anchor {
+  visibility: visible;
+}
+
+/* collapsible snippets: collapsible before hidable */
+.hidable {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+}
+
+.collapsible {
+  background-color: #777;
+  color: white;
+  cursor: pointer;
+  padding: 3px 0;
+  margin: 0;
+  width: 100%;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.active, .collapsible:hover {
+  background-color: #555;
+}
+
+.collapsible:after {
+  content: "▼";
+  color: white;
+  font-weight: bold;
+  float: right;
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.active:after {
+  content: "▲";
+}
+
+/* collapsible: */
+.collapsible + .hidable {
+  margin-top: 0;
+}
+
+.collapsible:not(.active) + .hidable {
+  overflow: hidden;
+  padding: 0;
+}
+
+.svg-container {
+  width: 100%; /* or any desired width */
+  display: block; /* ← removes unwanted inline spacing */
+}
+
+svg {
+  width: 100%;
+  height: auto; /* ← key to maintaining aspect ratio */
+  display: block; /* ← removes unwanted inline spacing */
+}
+
+/* style dfn by override in flavor */
+dfn {
+  font-style: inherit;
+}
+
+#standard-band {
+  background-color: #0AC442;
+}
+
+#standard {
+  border-bottom: solid 3px #0AC442;
+}
+
+#directive-band {
+  background-color: #540D6E;
+}
+
+#directive {
+  border-bottom: solid 3px #540D6E;
+}
+
+#guide-band {
+  background-color: #D183C9;
+}
+
+#guide {
+  border-bottom: solid 3px #D183C9;
+}
+
+#specification-band {
+  background-color: #65AFFF;
+}
+
+#specification {
+  border-bottom: solid 3px #65AFFF;
+}
+
+#report-band {
+  background-color: #3A405A;
+}
+
+#report {
+  border-bottom: solid 3px #3A405A;
+}
+
+#amendment-band {
+  background-color: #F26430;
+}
+
+#amendment {
+  border-bottom: solid 3px #F26430;
+}
+
+#corrigendum-band {
+  background-color: #C84630;
+}
+
+#corrigendum {
+  border-bottom: solid 3px #C84630;
+}
+
+#administrative-band {
+  background-color: #BFAE48;
+}
+
+#administrative {
+  border-bottom: solid 3px #BFAE48;
+}
+
+#advisory-band {
+  background-color: #BD9391;
+}
+
+#advisory {
+  border-bottom: solid 3px #BD9391;
+}
+
+#proposal-band {
+  background-color: #39A0ED;
+}
+
+#proposal {
+  border-bottom: solid 3px #39A0ED;
+}
+
+#working-draft-band {
+  background-color: #2D7393;
+}
+
+#working-draft {
+  border-bottom: solid 3px #2D7393;
+}
+
+#committee-draft-band {
+  background-color: #2A6B7C;
+}
+
+#committee-draft {
+  border-bottom: solid 3px #2A6B7C;
+}
+
+#draft-standard-band {
+  background-color: #1C7F7A;
+}
+
+#draft-standard {
+  border-bottom: solid 3px #1C7F7A;
+}
+
+#final-draft-band {
+  background-color: #53C170;
+}
+
+#final-draft {
+  border-bottom: solid 3px #53C170;
+}
+
+#published-band {
+  background-color: #069E2D;
+}
+
+#published {
+  border-bottom: solid 3px #069E2D;
+}
+
+#withdrawn-band {
+  background-color: #004E64;
+}
+
+#withdrawn {
+  border-bottom: solid 3px #004E64;
+}
+
+#cancelled-band {
+  background-color: #2E382E;
+}
+
+#cancelled {
+  border-bottom: solid 3px #2E382E;
+}
+
+:root {
+  --ribose-primary-color: #1661AD;
+}
+
+body {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.4em;
+  color: #1d1d1d;
+  background-color: #ffffff;
+}
+body main {
+  margin: 0 3em 0 6em;
+}
+
+main {
+  margin: 0 3em 0 6em;
+}
+
+#toc ul, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#toc ul li a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul li a {
+  padding: 5px 10px;
+}
+#toc ul a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a {
+  color: #485094;
+  text-decoration: none;
+  display: block;
+}
+#toc ul a:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a:hover {
+  box-shadow: none;
+  color: #485094;
+}
+#toc .h2, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h2 {
+  padding-left: 30px;
+}
+#toc .h3, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h3 {
+  padding-left: 50px;
+}
+#toc .h4, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h4 {
+  padding-left: 70px;
+}
+#toc .h5, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h5 {
+  padding-left: 90px;
+}
+#toc .h6, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .h6 {
+  padding-left: 110px;
+}
+#toc .toc-active, #toc li:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover {
+  background: var(--ribose-primary-color);
+  box-shadow: inset -5px 0px 10px -5px var(--ribose-primary-color) !important;
+}
+#toc .toc-active a, #toc li:hover a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover a {
+  color: #485094;
+}
+@media print {
+  #toc .toc-active, #toc li:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover {
+    background: white;
+    box-shadow: none !important;
+  }
+  #toc .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a {
+    color: #485094;
+  }
+  #toc li:hover a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li:hover a {
+    color: black;
+  }
+}
+#toc, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 400;
+}
+@media screen and (max-width: 768px) {
+  #toc, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+    padding: 0 1.5em;
+    overflow: visible;
+  }
+}
+#toc .toc-active a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) .toc-active a {
+  color: white;
+}
+#toc li a, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) li a {
+  text-transform: uppercase;
+}
+#toc ul a:hover, #toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) ul a:hover {
+  box-shadow: none;
+  color: white;
+}
+
+#toc > ul :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 323px;
+    font-size: 0.9em;
+    overflow: auto;
+    padding: 0 0 0 30px;
+    background-color: #f7f7f7;
+  }
+}
+@media print {
+  nav {
+    position: relative;
+    width: auto;
+    font-size: 0.9em;
+    overflow: auto;
+    padding: 0;
+    margin-right: 0;
+    background-color: white;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  #toggle {
+    position: fixed;
+    height: 100%;
+    width: 30px;
+    background-color: var(--ribose-primary-color);
+    color: white !important;
+    cursor: pointer;
+    left: 0;
+    top: 0;
+    z-index: 103;
+  }
+  #toggle span {
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+}
+@media screen and (max-width: 768px) {
+  #toggle {
+    display: none;
+  }
+}
+@media print {
+  #toggle {
+    display: none;
+  }
+}
+
+#myBtn {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 99;
+  font-size: 12px;
+  border: none;
+  outline: none;
+  background-color: #1f8ca0;
+  opacity: 0.15;
+  color: white;
+  cursor: pointer;
+  padding: 10px 15px 10px 15px;
+  border-radius: 4px;
+}
+#myBtn:hover {
+  opacity: 1;
+}
+@media print {
+  #myBtn {
+    display: none;
+  }
+}
+#myBtn {
+  text-transform: uppercase;
+}
+#myBtn a.anchorjs-link:hover {
+  background: none;
+  color: #485094;
+  box-shadow: none;
+}
+
+/*
+    2. Responsive navigation layout
+*/
+@media screen and (min-width: 768px) {
+  .container {
+    padding-left: 360px;
+  }
+  .rule.toc {
+    display: none;
+  }
+  h1.toc-contents {
+    margin-top: 1em;
+  }
+  ul#toc-list, ul#toc-list > :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+    padding: 0;
+    margin: 0;
+  }
+}
+figure figcaption {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+figure > img, figure > svg {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+figure {
+  line-height: 1.6em;
+  padding: 1.5em;
+  margin: 2em 0 1em 0;
+  overflow: auto;
+}
+
+table figure {
+  padding: 0;
+  margin: 0;
+}
+
+/*
+    Document types + stages
+*/
+.document-type-band {
+  left: 0;
+  top: 180px;
+  height: 100%;
+  position: fixed;
+  display: block;
+  z-index: 102;
+}
+.document-type-band > :first-child {
+  position: relative;
+  width: 25px;
+  font-weight: 400;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+  margin-left: 6px;
+  writing-mode: tb-rl;
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  white-space: nowrap;
+  display: block;
+  bottom: 0;
+}
+@media print {
+  .document-type-band {
+    display: none;
+  }
+}
+.document-type-band .document-type {
+  top: 20px;
+}
+
+.document-stage-band {
+  left: 0;
+  top: 0;
+  height: 100%;
+  position: fixed;
+  display: block;
+  z-index: 101;
+  box-shadow: -5px 0px 10px #1d1d1d;
+}
+.document-stage-band > :first-child {
+  position: relative;
+  width: 25px;
+  font-weight: 300;
+  height: 160px;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+  margin-left: 6px;
+  writing-mode: tb-rl;
+  -webkit-transform: rotate(180deg);
+  -moz-transform: rotate(180deg);
+  -o-transform: rotate(180deg);
+  white-space: nowrap;
+  display: block;
+  bottom: 0;
+}
+@media print {
+  .document-stage-band {
+    display: none;
+  }
+}
+
+#governance-band p.document-type {
+  height: 230px !important;
+}
+
+p.document-stage {
+  font-weight: 300;
+  height: 160px;
+}
+
+#standard-band p {
+  height: 270px;
+}
+
+#proposal-band p {
+  height: 150px;
+}
+
+#standard-band,
+#published-band {
+  background-color: #9ABD48;
+}
+
+#standard,
+#published {
+  border-bottom: solid 3px #9ABD48;
+}
+
+#governance,
+#policy-and-procedures {
+  border-bottom: solid 3px #750697;
+}
+
+#governance-band,
+#policy-and-procedures-band {
+  background-color: #750697;
+}
+
+#guide {
+  border-bottom: solid 3px #48a0e7;
+}
+
+#guide-band {
+  background-color: #48a0e7;
+}
+
+.coverpage-maturity {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 400;
+  font-size: 1em;
+  margin: 0 0 2em 0;
+  text-transform: uppercase;
+}
+
+#working-draft,
+#proposal {
+  border-bottom: solid 3px #F7803C;
+}
+
+#working-draft-band,
+#proposal-band {
+  background-color: #F7803C;
+}
+
+#committee-draft {
+  border-bottom: solid 3px #fd06fd;
+}
+
+#committee-draft-band {
+  background-color: #fd06fd;
+}
+
+#draft-standard {
+  border-bottom: solid 3px #fdf906;
+}
+
+#draft-standard-band {
+  background-color: #fdf906;
+}
+
+#standard {
+  border-bottom: solid 3px #9ABD48;
+}
+
+#standard-band {
+  background-color: #9ABD48;
+}
+
+#obsolete {
+  border-bottom: solid 3px #7e0d13;
+}
+
+#obsolete-band {
+  background-color: #7e0d13;
+}
+
+/*
+    3. TYPOGRAPHY
+*/
+/*
+    3.1 Titles
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Source Sans Pro", sans-serif;
+  color: var(--ribose-primary-color);
+  font-weight: 300;
+  margin-top: 1.6em;
+  margin-bottom: 0.3em;
+}
+
+h1, .h1 {
+  font-size: 1.6em;
+  text-transform: uppercase;
+  margin-top: 2em;
+}
+
+h1#content, .h1#content {
+  margin-top: 2em;
+}
+
+h2, .h2 {
+  margin-top: 1.3em;
+  font-size: 1.3em;
+  font-weight: 400;
+}
+
+h3, .h3 {
+  margin-top: 1.1em;
+  font-size: 1.1em;
+  font-weight: 100;
+}
+
+.TermNum {
+  font-weight: 100;
+}
+
+span.TermNum {
+  font-weight: bold;
+}
+
+.TermNum, .Terms, .AltTerms {
+  color: var(--ribose-primary-color);
+}
+
+h2.TermNum {
+  margin-bottom: 0;
+}
+
+p.Terms {
+  font-size: 1.1em;
+  line-height: 1.5em;
+  margin: 0;
+}
+
+p.AltTerms {
+  /*
+  font-style: italic;
+    */
+  font-size: 1.1em;
+  margin: 0;
+}
+
+.contact-info a:hover {
+  color: #485094;
+  text-decoration: underline;
+  background: none;
+  box-shadow: 0 0 0 0;
+}
+
+/*
+  3.2 Links
+*/
+a, a:visited {
+  text-decoration: none;
+  color: #485094;
+}
+
+a:hover {
+  color: white;
+  background: var(--ribose-primary-color);
+  box-shadow: 3px 0 0 var(--ribose-primary-color), -3px 0 0 var(--ribose-primary-color);
+}
+
+*::selection {
+  background: var(--ribose-primary-color);
+  color: white;
+}
+
+*::-moz-selection {
+  background: var(--ribose-primary-color);
+  color: white;
+}
+
+/*
+    3.3 Lists
+*/
+ul,
+ol {
+  margin-left: 1.2em;
+}
+
+ul li {
+  list-style: none;
+}
+
+ul > li::before {
+  content: "—";
+  display: inline-block;
+  width: 1em;
+  margin-left: -1.2em;
+}
+
+ul > li p:first-child {
+  display: inline;
+}
+
+ul > li:first-child {
+  margin-top: 1em;
+}
+
+ul ul > li:first-child {
+  margin-top: 0;
+}
+
+ol ul > li:first-child {
+  margin-top: 0;
+}
+
+#toc-list ul {
+  margin-bottom: 0.25em;
+}
+
+#toc-list li {
+  list-style-type: none;
+}
+
+#toc li::before {
+  content: " ";
+  display: none;
+}
+
+/*
+    3.4 Rules
+*/
+.rule {
+  width: 100%;
+  height: 1px;
+  background-color: #0e1a85;
+  margin: 2em 0;
+}
+
+/*
+    3.5 Bibliograhy
+*/
+p.Biblio,
+p.NormRef, div.Biblio, div.NormRef {
+  margin-top: 1em;
+  margin-left: 2em;
+}
+
+.Biblio.note, .Biblio.Note, .NormRef.note, .NormRef.Note {
+  margin-left: 3em;
+}
+
+/*
+    3.6 Source Code + figures
+*/
+figure .SourceTitle,
+pre .SourceTitle,
+.pseudocode .SourceTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+figure,
+pre,
+.pseudocode {
+  background-color: #f7f7f7;
+  font-size: 0.8em;
+  line-height: 1.6em;
+  padding: 1.5em;
+  margin: 2em 0 1em 0;
+  overflow: auto;
+}
+
+pre {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+}
+
+.AdmonitionTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+.RecommendationTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+.ListTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+  text-align: left;
+}
+
+ul.nobullet > li,
+ol.nobullet > li {
+  list-style: none;
+}
+
+ul.nobullet > li > p:first-child::before,
+ol.nobullet > li::before {
+  content: none !important;
+}
+
+figcaption,
+.SourceTitle {
+  font-weight: 700;
+  font-size: 1em;
+  text-align: center;
+}
+
+/*
+    3.7 Notes
+*/
+.Note {
+  background-color: #fff495;
+  color: #47430c;
+  padding: 1.2em;
+  margin: 1em 0 1em 0;
+}
+.Note p {
+  margin: 0;
+}
+
+.Admonition {
+  background-color: #ffcccc;
+  color: #47430c;
+  padding: 1.2em;
+  margin: 1em 0 1em 0;
+}
+.Admonition p {
+  margin: 0;
+}
+
+/*
+    3.8 Examples
+*/
+.example {
+  background-color: #e1eef1;
+  padding: 1.2em;
+  margin: 2em 0 1em 0;
+  text-align: left;
+}
+.example p {
+  margin: 0;
+}
+.example {
+  color: #424242;
+  padding-left: 2.7em;
+}
+.example .example-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: -1.5em;
+}
+.example .example-title {
+  margin-top: 0;
+}
+.example pre,
+.example .pseudocode {
+  background: none;
+}
+
+/*
+    3.9 Tables
+*/
+table {
+  width: 100%;
+  font-weight: 300;
+  margin: 1em 0 2em 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 2em;
+}
+table, table th, table td {
+  border: 1px solid black;
+  font-size: 0.95em;
+}
+table th, table td {
+  padding: 1em;
+}
+table td.header {
+  font-weight: 400;
+}
+table table.plain, table table.plain th, table table.plain td {
+  border: none !important;
+  font-size: 0.95em;
+}
+
+table > caption {
+  text-align: center;
+  margin-top: 2.5em;
+  font-weight: 400;
+}
+
+/*
+  3.10 Footnotes
+*/
+a.footnote-number {
+  vertical-align: super;
+  font-size: 0.8em;
+}
+
+.footnote {
+  font-size: 0.9em;
+}
+
+/*
+    3.11 Blockquotes
+*/
+.Quote {
+  background-color: #f7f7f7;
+  font-style: italic;
+  width: 80%;
+  padding: 1.5em;
+  margin-top: 2em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+    3.12 Formulas
+*/
+.formula {
+  background-color: #f7f7f7;
+  padding: 1.5em;
+  margin-top: 2em;
+  text-align: center;
+}
+
+/*
+    3.13 Contact Info
+*/
+.contact-info {
+  padding: 2em;
+  margin-top: 5em;
+  width: 250px;
+  text-align: left;
+  border: var(--ribose-primary-color) solid 2px;
+  color: var(--ribose-primary-color) !important;
+  border-radius: 25px;
+}
+
+.contact-info a,
+.contact-info a:hover {
+  color: var(--ribose-primary-color);
+}
+
+.contact-info p,
+.contact-info a {
+  font-family: "Source Code Pro", monospace;
+  font-variant-ligatures: none;
+  font-weight: 400;
+}
+
+.contact-info .name {
+  font-weight: 700;
+  font-size: 1.2em;
+  margin-bottom: 0;
+}
+
+.contact-info .address {
+  font-size: 1em;
+  line-height: 1.3em;
+  margin-top: 0;
+}
+
+/*
+    Keywords
+*/
+span.keyword {
+  font-weight: 600;
+}
+
+/*
+    Paragraphs
+*/
+p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+h2 p, .h2 p {
+  display: inline;
+}
+
+/*
+    4.0 Page header
+*/
+/*
+    4.1 Top Logo
+*/
+.icon-svg {
+  width: 100%;
+  color: #5ecf86;
+}
+
+.wrapper-top {
+  background: linear-gradient(200deg, #0f365e, var(--ribose-primary-color));
+  color: #ffffff;
+  padding: 2em 0;
+  width: 100%;
+}
+
+.wrapper-top-bottom {
+  width: 0;
+  height: 0;
+  border-top: 100px solid var(--ribose-primary-color);
+  border-right: 100px solid transparent;
+  position: absolute;
+}
+
+.doc-number {
+  font-size: 0.5em;
+  font-family: "Source Sans Pro", sans-serif;
+}
+
+.coverpage-title {
+  padding-bottom: 0.5em;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 1.2em;
+  line-height: 1.5em;
+  font-weight: 100;
+  padding-left: 1em;
+  padding-right: 1em;
+  text-transform: uppercase;
+}
+
+.WordSection11 {
+  padding: 0 2em 0 3em;
+}
+
+.info-section {
+  padding: 0 2em 0 5em;
+}
+
+.prefatory-section {
+  padding: 0 3em 0 6em;
+}
+
+.zzSTDTitle1,
+.MsoCommentText {
+  display: none;
+}
+
+.coverpage {
+  text-align: center;
+  padding-left: 1.5em;
+}
+
+.coverpage-logo span,
+.coverpage-tc-name span {
+  font-family: "Source Sans Pro", sans-serif;
+  text-transform: none;
+  font-weight: 300;
+}
+
+.coverpage-tc-name {
+  font-size: 1.2em;
+  line-height: 1.2em;
+  margin: 0.25em 0;
+}
+
+/*
+    4.2 Document Identity
+*/
+.coverpage-doc-identity {
+  font-size: 2em;
+  line-height: 2em;
+}
+
+.coverpage-title .title-second {
+  display: none;
+}
+
+.coverpage-stage-block {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 600;
+  font-size: 1.25em;
+  margin: 2em 0em 2em 0em;
+  text-transform: uppercase;
+}
+
+/*
+    4.3 Draft Warning
+*/
+.coverpage-warning {
+  border: #f36f36 solid 2px;
+  color: #f36f36 !important;
+  margin: 1em 2em;
+  color: #485094;
+  padding: 2em 1em 1em 1em;
+  border-radius: 25px;
+}
+
+.coverpage-warning .title {
+  font-family: "Source Sans Pro", sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: 1.2em;
+}
+
+/*
+    4.4 Copyright
+*/
+.boilerplate-copyright {
+  padding: 1em;
+  font-size: 0.9em;
+  text-align: left;
+}
+
+/*  .copyright .name, .copyright .address {color: #485094;} */
+/*
+    5.0 Other styles
+*/
+/*
+To top button
+*/
+@page {
+  margin: 2cm 1cm;
+}
+@media print {
+  .document-info,
+  nav,
+  .copyright {
+    page-break-before: always;
+  }
+  nav {
+    page-break-after: always;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .h1, .h2, .h3, .h4 {
+    page-break-after: avoid;
+    margin-top: 1.2em;
+  }
+  .note,
+  figure,
+  pre,
+  .pseudocode,
+  table {
+    page-break-inside: avoid;
+  }
+  .info-section {
+    display: none;
+  }
+  .coverpage {
+    height: 23cm;
+  }
+  .wrapper-top {
+    top: 0;
+    padding-top: 4cm;
+    padding-bottom: 4cm;
+  }
+  .wrapper-top-bottom {
+    margin-top: -5px;
+  }
+  button#myBtn {
+    background-color: white;
+  }
+  .container {
+    padding-left: 0;
+  }
+  h1.content {
+    margin-top: 2em;
+    line-height: 2.5em;
+  }
+  h1, .h1 {
+    font-size: 1.5em;
+    line-height: 1.5;
+  }
+  h2, .h2 {
+    font-size: 1.2em;
+  }
+  h3, .h3 {
+    font-size: 1em;
+  }
+  .Note {
+    background-color: #fff495;
+    color: #47430c;
+    padding: 5px;
+    margin: 2em 0 1em 0;
+  }
+  .Note p {
+    padding: 0 5px 0 5px;
+  }
+  .Admonition {
+    background-color: #ffcccc;
+    color: #47430c;
+    padding: 5px;
+    margin: 2em 0 1em 0;
+  }
+  .Admonition p {
+    padding: 0 5px 0 5px;
+  }
+  .wrapper-top-bottom {
+    display: none;
+  }
+}
+</style><style>pre.sourcecode table td { padding: 5px; }
+pre.sourcecode table pre { margin: 0; }
+pre.sourcecode, pre.sourcecode .w {
+  color: #444444;
+}
+pre.sourcecode .cp {
+  color: #CC00A3;
+}
+pre.sourcecode .cs {
+  color: #CC00A3;
+}
+pre.sourcecode .c, pre.sourcecode .ch, pre.sourcecode .cd, pre.sourcecode .cm, pre.sourcecode .cpf, pre.sourcecode .c1 {
+  color: #FF0000;
+}
+pre.sourcecode .kc {
+  color: #C34E00;
+}
+pre.sourcecode .kd {
+  color: #0000FF;
+}
+pre.sourcecode .kr {
+  color: #007575;
+}
+pre.sourcecode .k, pre.sourcecode .kn, pre.sourcecode .kp, pre.sourcecode .kt, pre.sourcecode .kv {
+  color: #0000FF;
+}
+pre.sourcecode .s, pre.sourcecode .sb, pre.sourcecode .sc, pre.sourcecode .ld, pre.sourcecode .sd, pre.sourcecode .s2, pre.sourcecode .se, pre.sourcecode .sh, pre.sourcecode .si, pre.sourcecode .sx, pre.sourcecode .sr, pre.sourcecode .s1, pre.sourcecode .ss {
+  color: #009C00;
+}
+pre.sourcecode .sa {
+  color: #0000FF;
+}
+pre.sourcecode .nb, pre.sourcecode .bp {
+  color: #C34E00;
+}
+pre.sourcecode .nt {
+  color: #0000FF;
+}
+/* Rouge 5 lexer token classes beyond the original Rouge 4-era set.
+   Grouped as in the reference theme at https://rouge.jneen.ca/css/theme.css;
+   colors reuse the palette above. Only color, font-style, font-weight and
+   background-color are used, as those are the properties the PDF stylesheet
+   maps to XSL-FO (metanorma#base.standard.xsl, mode="css" allow-list). */
+pre.sourcecode .err {
+  color: #FEFEEC;
+  background-color: #CC0000;
+}
+pre.sourcecode .esc {
+  color: #009C00;
+}
+pre.sourcecode .m, pre.sourcecode .mb, pre.sourcecode .mf, pre.sourcecode .mh, pre.sourcecode .mi, pre.sourcecode .il, pre.sourcecode .mo, pre.sourcecode .mx, pre.sourcecode .l {
+  color: #C34E00;
+}
+pre.sourcecode .dl {
+  color: #009C00;
+}
+pre.sourcecode .n, pre.sourcecode .na, pre.sourcecode .nc, pre.sourcecode .nd, pre.sourcecode .ne, pre.sourcecode .nf, pre.sourcecode .fm, pre.sourcecode .ni, pre.sourcecode .nl, pre.sourcecode .nn, pre.sourcecode .no, pre.sourcecode .nx, pre.sourcecode .py, pre.sourcecode .nv, pre.sourcecode .vc, pre.sourcecode .vg, pre.sourcecode .vi, pre.sourcecode .vm {
+  color: #007575;
+}
+pre.sourcecode .o, pre.sourcecode .ow {
+  font-weight: bold;
+}
+pre.sourcecode .p, pre.sourcecode .pi, pre.sourcecode .g, pre.sourcecode .x {
+  color: #444444;
+}
+pre.sourcecode .ge {
+  font-style: italic;
+}
+pre.sourcecode .ges {
+  font-weight: bold;
+  font-style: italic;
+}
+pre.sourcecode .gs {
+  font-weight: bold;
+}
+pre.sourcecode .gh, pre.sourcecode .gu, pre.sourcecode .gp {
+  font-weight: bold;
+  color: #C34E00;
+}
+pre.sourcecode .gd {
+  color: #FF0000;
+}
+pre.sourcecode .gi {
+  color: #009C00;
+}
+pre.sourcecode .gl, pre.sourcecode .go, pre.sourcecode .gt {
+  color: #808080;
+}
+pre.sourcecode .gr {
+  font-weight: bold;
+  font-style: italic;
+  color: #FF0000;
+}
+
+</style><title>Precono diagnostics in MCP tool results</title>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+
+<!--TOC script import-->
+<script type="text/javascript" src="https://cdn.rawgit.com/jgallen23/toc/0.3.2/dist/toc.min.js"></script>
+<script type="text/javascript">function toclevel() { return "h1:not(:empty):not(.TermNum):not(.noTOC),h2:not(:empty):not(.TermNum):not(.noTOC)";}
+</script>
+
+<!--Google fonts-->
+<link rel="preconnect" href="https://fonts.gstatic.com" />
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,600,600i&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet" />
+<!--Font awesome import for the link icon-->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css" integrity="sha384-v2Tw72dyUXeU3y4aM2Y0tBJQkGfplr39mxZqlTBDUZAb9BGoC40+rdFCG0m10lXk" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/fontawesome.css" integrity="sha384-q3jl8XQu1OpdLgGFvNRnPdj5VIlCvgsDQTQB6owSOHWlAurxul7f+JpUOVdAiJ5P" crossorigin="anonymous" />
+<style class="anchorjs"></style>
+</head><body lang="EN-US" link="blue" vlink="#954F72" xml:lang="EN-US" class="container"><div class="title-section"><div class="document-stage-band" id="published-band">
+  <p class="document-stage">Published</p>
+</div>
+
+<div class="document-type-band" id="standard-band">
+  <p class="document-type">Ribose Inc. Standard</p>
+</div>
+
+
+
+<div id="toggle"> <span>•</span> </div>
+
+<header>
+
+  <div class="coverpage">
+    <div class="wrapper-top">
+
+      <div class="coverpage-doc-identity">
+        <div class="doc-number">
+          <span class="docnumber">PS 0003</span>
+          <span class="docyear"></span>
+        </div>
+
+        <div class="coverpage-title">
+          <span class="title-first">Precono diagnostics in MCP tool results</span>
+          <!--<span class="title-second"></span>-->
+        </div>
+      </div>
+
+      <div class="coverpage-logo">
+        <span>Ribose Inc. 2026</span>
+      </div>
+
+      <div class="coverpage-tc-name">
+        <span>Precono</span>
+      </div>
+    </div>
+
+    <div class="wrapper-top-bottom"></div>
+
+    <div class="WordSection11">
+      <div class="coverpage-stage-block">
+        <span class="coverpage-stage" id="standard">Ribose Inc. Standard</span>
+      </div>
+
+      <div class="coverpage-stage-block">
+        <p><span class="coverpage-maturity" id="published">Published 2026-12-30</span></p>
+        
+        <p><span class="coverpage-maturity">Classification: unrestricted</span></p>
+        
+        
+      </div>
+
+      
+
+      
+              
+
+
+      <div class="info-section">
+        <div class="copyright">
+          <div class="year">
+            <div class="boilerplate-copyright">
+
+<div id="_81bb91f1-8ca7-1476-7150-6c55a0e1276d"><p id="_2f99fb1a-6c8b-c002-e8cc-ea45a873756c">© Ribose Inc. 2026</p>
+</div>
+</div>
+          </div>
+
+          <div class="contact-info">
+            <div class="boilerplate-feedback">
+
+<div id="_310a94ed-9b3b-55ae-882d-7b9734a5474e"><p id="boilerplate-name" style="text-align:left;">Ribose Inc.</p>
+
+<p id="boilerplate-address" style="text-align:left;">167-169 Great Portland Street<br />5th Floor<br />London<br />W1W 5PF<br />United Kingdom<br /> <br /> <a href="mailto:copyright@ribose.com">copyright@ribose.com</a><br /> <a href="https://www.ribose.com">www.ribose.com</a></p>
+</div>
+</div>
+          </div>
+
+          <div class="message">
+            <div class="boilerplate-legal">
+
+<div id="_7e0f3c63-3fc9-65cf-37f7-b94afa0dbc5d"><p id="_50bbfa02-61c3-8332-bad8-61e7389d1808">All rights reserved. Unless otherwise specified, no part of this publication may be reproduced or utilized otherwise in any form or by any means, electronic or mechanical, including photocopying, or posting on the internet or an intranet, without prior written permission. Permission can be requested from the address below.</p>
+</div>
+</div>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+        </div>
+      </div>
+
+
+</div>
+</header></div><br /><div class="prefatory-section"><nav>
+  <div id="toc"><h1 class="IntroTitle"><a class="anchor" href="#toc"></a><a class="header" href="#toc">Contents</a></h1><ul><li class="h1"><a href="#_48635567-867c-e841-ea27-fcd0bf396258">      
+  
+  1  Purpose and status
+</a></li>
+<li class="h1"><a href="#_ceb0c1df-a7f1-b6a5-c76e-a6b7bea864f6">      
+  
+  2  Result shape
+</a></li>
+<li class="h2"><a href="#_8a8cce1d-ec10-ea6d-4716-e196b6471122">      
+  
+  2.1  Runtime failure
+</a></li>
+<li class="h1"><a href="#_808d539d-cef3-88d9-4f49-aea6c8d33b3e">      
+  
+  3  Worked tool patterns
+</a></li>
+<li class="h2"><a href="#_e99d598b-f22a-c919-0aff-d92fd915253a">      
+  
+  3.1  Validator or linter
+</a></li>
+<li class="h2"><a href="#_774f4766-15e6-d11b-42ed-e2c7cb478850">      
+  
+  3.2  Compiler or build tool
+</a></li>
+<li class="h2"><a href="#_513e5bd0-b10d-2514-4f24-d7423b34946d">      
+  
+  3.3  Search or query tool
+</a></li>
+<li class="h2"><a href="#_bd69d833-3f8a-9521-04e1-bfc3b9f3bf87">      
+  
+  3.4  Code fixer
+</a></li>
+<li class="h1"><a href="#_fdbad9ca-008e-806b-8e40-8150febfc2f3">      
+  
+  4  Mapping existing tool outputs
+</a></li>
+<li class="h1"><a href="#_b8740d19-d5e1-e6e6-d8bd-c6b17678b48d">      
+  
+  5  Interoperability boundaries
+</a></li>
+<li class="h1"><a href="#_8610516c-264f-3380-fe55-2f84e1668805">      
+  
+  6  Compatibility check
+</a></li></ul></div>
+
+</nav>
+
+
+<div class="rule toc"></div>
+</div><br /><main class="main-section"><button onclick="topFunction()" id="myBtn" title="Go to top">Top</button><div class="authority">
+
+
+
+
+</div><br /><div id="_48635567-867c-e841-ea27-fcd0bf396258"><h1 id="_0e92aa81-48eb-20f9-11be-f13bf4673c94"><a class="anchor" href="#_48635567-867c-e841-ea27-fcd0bf396258"></a><a class="header" href="#_48635567-867c-e841-ea27-fcd0bf396258">1  Purpose and status</a></h1><p id="_3317c53d-e327-01bf-b436-2196dca07911">This convention describes how a Model Context Protocol (MCP) server returns Precono diagnostics in a tool result so that agents and MCP clients can consume validation findings, compiler errors, query notices and fix proposals uniformly.</p><p id="_a4d9dfea-b023-6600-e907-21e75b479a03">It is an <b>additive convention</b> over Precono schema 0.3.0 and over the MCP tool-result contract. It does not change the MCP protocol, does not add schema keywords or mandatory fields, and does not require existing server tool schemas to change until the server adopts it. A server that follows this convention remains an ordinary MCP server; a Precono-aware client can detect the payload by its  <tt>schema_version</tt> and <tt>diagnostics</tt> members.</p></div><div id="_ceb0c1df-a7f1-b6a5-c76e-a6b7bea864f6"><h1 id="_e4675429-e9e4-0fec-79f4-9bb6a0419dfa"><a class="anchor" href="#_ceb0c1df-a7f1-b6a5-c76e-a6b7bea864f6"></a><a class="header" href="#_ceb0c1df-a7f1-b6a5-c76e-a6b7bea864f6">2  Result shape</a></h1><p id="_ca7d3b62-7499-8a92-125c-bc8ec8b5f57c">A tool result that reports diagnostics returns a normal MCP <tt>CallToolResult</tt>:</p><div class="ul_wrap"><ul id="_af6f8906-39bf-e79e-cd85-533d3bf6f7e3"><li id="_d574ba91-ae29-8555-b0ae-c2c438fc34cf"><p id="_1688dd5b-c770-646f-be51-531c3e9d6095"><tt>structuredContent</tt> is a Precono <tt>Diagnostics</tt> payload: an object with <tt>schema_version: "0.3.0"</tt>, a <tt>diagnostics</tt> array of zero or more <tt>Diagnostic</tt> objects and an optional <tt>provenance</tt> object. It validates against  <tt><a href="https://precono.org/schema/0.3/diagnostics.schema.json">https://precono.org/schema/0.3/diagnostics.schema.json</a></tt>.</p>
+</li>
+<li id="_1c38c990-513f-7b3a-3084-586dc925fe05"><p id="_ceaf8232-bb5d-2f9f-5717-fc83c8276707"><tt>content</tt> carries a concise plain-text fallback for clients that do not read  <tt>structuredContent</tt>. The text summarises the same diagnostics; it is not a second data channel.</p>
+</li>
+<li id="_9d9b916b-6165-37f3-c439-2201b308d3e9"><p id="_bd6db3e1-cd19-7b52-8b7e-c63023052105"><tt>isError</tt> reports whether the <b>tool execution</b> failed, not whether the diagnostics contain errors. A linter that ran successfully and found errors returns  <tt>isError: false</tt> with <tt>severity: "error"</tt> diagnostics. Missing tools, invalid arguments, timeouts or internal failures return <tt>isError: true</tt> together with an error diagnostic explaining the failure.</p>
+</li>
+<li id="_bec7f309-b17b-56af-0e57-89ae9959ec21"><p id="_1a99bb35-dad9-fca1-cfd8-9cf039f5c061">An MCP 2026-07-28 response includes <tt>resultType: "complete"</tt> and the standard JSON-RPC envelope. Legacy MCP revisions omit  <tt>resultType</tt>; they keep the same  <tt>content</tt> and <tt>structuredContent</tt> members where supported, and servers serving pre-<tt>structuredContent</tt> clients SHOULD serialize the same Diagnostics payload as the JSON text in  <tt>content[0].text</tt>.</p>
+</li>
+</ul></div><p id="_83e0618e-6ac4-5c22-317d-17f8cd3f9c20">Recommended <tt>structuredContent</tt> members are:</p><div class="ul_wrap"><ul id="_fac73869-96f6-c695-ff3e-a8cdc06e52a9"><li id="_3526bd56-6ad7-20ee-caf9-3dcc27807029"><p id="_8e9da7bb-b62f-8f64-2f40-465e42eea24e"><tt>schema_version</tt> — <tt>"0.3.0"</tt> for this convention (omit to accept the schema default, but explicit is preferred);</p>
+</li>
+<li id="_496503c8-e6e7-7675-b496-b11257add490"><p id="_af290c33-6151-9e24-114e-f164f291ca8f"><tt>diagnostics</tt> — array of Precono <tt>Diagnostic</tt> objects (possibly empty);</p>
+</li>
+<li id="_df32669e-e1e7-69ad-a634-cfb4fb3c635b"><p id="_9641e991-c73d-c9e0-2067-c3f86ab849a8"><tt>provenance</tt> — optional <tt>Provenance</tt> object naming the producing tool, schema version and input digest.  <tt>input_digest</tt> is required when <tt>provenance</tt> is present.</p>
+</li>
+</ul></div><p id="_3e7967ad-aedb-1d72-1ee5-dd18ebb17a43">Every <tt>Diagnostic</tt> uses the ordinary Precono fields: <tt>source</tt> (the profile’s source identifier),  <tt>code</tt> (uppercase namespaced code), <tt>severity</tt> (<tt>error</tt>, <tt>warning</tt>, <tt>info</tt>, <tt>hint</tt>), <tt>message</tt>, optional <tt>location</tt> (<tt>artifact</tt> plus <tt>range</tt>, <tt>pointer</tt> or <tt>symbol</tt>), <tt>notes</tt>, <tt>related</tt>, <tt>fix</tt>, <tt>classification</tt>, <tt>metadata</tt> and <tt>correlation_id</tt>.</p><div id="_8a8cce1d-ec10-ea6d-4716-e196b6471122"><h2 id="_bab69b89-ec35-a3c1-6375-16c804d4c50c"><a class="anchor" href="#_8a8cce1d-ec10-ea6d-4716-e196b6471122"></a><a class="header" href="#_8a8cce1d-ec10-ea6d-4716-e196b6471122">2.1  Runtime failure</a></h2>
+
+<p id="_ace23b81-a496-2bba-548d-5aa0f32f23aa">When the tool cannot perform its work, set <tt>isError: true</tt> and still return a schema-valid Diagnostics payload with an error diagnostic:</p>
+
+<figure id="_1f32668a-0cee-66cc-3f0b-5bc3f0b2e2e2" class="sourcecode" spellcheck="false" translation="no"><table class="rouge-line-table"><tbody><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>1</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>2</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>3</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>4</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>5</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"resultType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>6</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"isError"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>7</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>8</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>9</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>10</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MCP_EXECUTION_FAILED: document exceeds the 2 MiB tool limit"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>11</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>12</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>13</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"structuredContent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>14</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>15</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>16</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>17</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>18</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mcp"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>19</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MCP_EXECUTION_FAILED"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>20</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>21</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Document exceeds the 2 MiB tool limit"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>22</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>23</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">]</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>24</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>25</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>26</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">}</span></pre></td></tr></tbody></table><figcaption class="SourceTitle">Figure 1</figcaption></figure>
+
+</div></div><div id="_808d539d-cef3-88d9-4f49-aea6c8d33b3e"><h1 id="_8d770f2d-cc12-f2b1-458d-5b37efe1d8f6"><a class="anchor" href="#_808d539d-cef3-88d9-4f49-aea6c8d33b3e"></a><a class="header" href="#_808d539d-cef3-88d9-4f49-aea6c8d33b3e">3  Worked tool patterns</a></h1><div id="_e99d598b-f22a-c919-0aff-d92fd915253a"><h2 id="_73ea0a8a-9096-44e3-ce5c-74c929df6907"><a class="anchor" href="#_e99d598b-f22a-c919-0aff-d92fd915253a"></a><a class="header" href="#_e99d598b-f22a-c919-0aff-d92fd915253a">3.1  Validator or linter</a></h2>
+
+<p id="_bbe1b193-7b31-58f2-765f-03256155ae28">A validator that ran to completion reports findings with <tt>isError: false</tt>, including machine-applicable fixes when available:</p>
+
+<figure id="_f76bef3d-0935-cb5f-63ce-396b1e19521b" class="sourcecode" spellcheck="false" translation="no"><table class="rouge-line-table"><tbody><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>1</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>2</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>3</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>4</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>5</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"resultType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>6</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"isError"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>7</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>8</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>9</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>10</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1 warning: ACME_UNUSED_VARIABLE at src/app.py:12:5"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>11</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>12</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>13</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"structuredContent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>14</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>15</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>16</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>17</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>18</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>19</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME_UNUSED_VARIABLE"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>20</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>21</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unused variable 'count'"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>22</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>23</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/app.py"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>24</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>25</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>26</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>27</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>28</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>29</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"fix"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>30</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"applicability"</span><span class="p">:</span><span class="w"> </span><span class="s2">"safe"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>31</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"rationale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Remove the unused local variable."</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>32</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"edits"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>33</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>34</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>35</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/app.py"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>36</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>37</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>38</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                    </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>39</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>40</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>41</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="nl">"replacement"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>42</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>43</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="p">]</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>44</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>45</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>46</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>47</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"provenance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>48</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme-lint"</span><span class="p">,</span><span class="w"> </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.4.0"</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>49</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>50</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"input_digest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>51</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>52</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>53</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>54</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>55</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>56</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>57</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">}</span></pre></td></tr></tbody></table><figcaption class="SourceTitle">Figure 2</figcaption></figure>
+
+</div><div id="_774f4766-15e6-d11b-42ed-e2c7cb478850"><h2 id="_fc8e633b-4ee6-eb32-4974-7721cfca1099"><a class="anchor" href="#_774f4766-15e6-d11b-42ed-e2c7cb478850"></a><a class="header" href="#_774f4766-15e6-d11b-42ed-e2c7cb478850">3.2  Compiler or build tool</a></h2>
+
+<p id="_13186585-8c21-4a3e-77a9-a3473048cf18">A compiler returns multiple severities and may attach notes and a correlation identifier shared with follow-up tool calls:</p>
+
+<figure id="_1f121a9b-c7ec-8707-67d1-d73c89469464" class="sourcecode" spellcheck="false" translation="no"><table class="rouge-line-table"><tbody><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>1</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>2</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>3</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>4</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>5</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"resultType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>6</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"isError"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>7</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>8</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>9</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>10</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1 error, 1 warning: build failed"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>11</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>12</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>13</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"structuredContent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>14</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>15</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>16</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>17</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>18</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acmecc"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>19</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACCM_RUST_MISMATCHED_TYPES"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>20</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>21</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"expected `u32`, found `&#x26;str`"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>22</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build-2026-12-30-01"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>23</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>24</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/main.rs"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>25</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>26</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>27</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>28</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>29</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>30</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"notes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"expected `u32` because of return type"</span><span class="p">]</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>31</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>32</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>33</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>34</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acmecc"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>35</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACCM_RUST_UNUSED_IMPORT"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>36</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>37</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unused import: `std::fmt`"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>38</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build-2026-12-30-01"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>39</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>40</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/lib.rs"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>41</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>42</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>43</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"line"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"column"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>44</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>45</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>46</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>47</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>48</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"provenance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>49</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acmecc"</span><span class="p">,</span><span class="w"> </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.9.2"</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>50</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>51</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"input_digest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>52</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>53</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4f1c9f0f2f6f3c3f5d1a8b2c7e9d0a1b2c3d4e5f60718293a4b5c6d7e8f90123"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>54</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>55</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"correlation_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build-2026-12-30-01"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>56</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>57</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>58</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>59</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">}</span></pre></td></tr></tbody></table><figcaption class="SourceTitle">Figure 3</figcaption></figure>
+
+</div><div id="_513e5bd0-b10d-2514-4f24-d7423b34946d"><h2 id="_84ac758c-e15d-4670-5cd1-f6ec78f96477"><a class="anchor" href="#_513e5bd0-b10d-2514-4f24-d7423b34946d"></a><a class="header" href="#_513e5bd0-b10d-2514-4f24-d7423b34946d">3.3  Search or query tool</a></h2>
+
+<p id="_b83bb92f-bec9-2f6a-a675-ca08f8208679">A search tool that succeeded but produced a non-fatal notice returns the notice as a diagnostic. When there are no findings, return an empty <tt>diagnostics</tt> array with <tt>isError: false</tt> rather than omitting the payload:</p>
+
+<figure id="_c1ad3191-3bfd-aae4-9c7c-2400f47478dd" class="sourcecode" spellcheck="false" translation="no"><table class="rouge-line-table"><tbody><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>1</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>2</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>3</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>4</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>5</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"resultType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>6</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"isError"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>7</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>8</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>9</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>10</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Results truncated at 1000 matches"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>11</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>12</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>13</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"structuredContent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>14</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>15</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>16</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>17</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>18</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"searchsvc"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>19</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SEARCHSVC_RESULTS_TRUNCATED"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>20</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>21</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Results truncated at 1000 matches; narrow the query"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>22</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>23</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"searchsvc.limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>24</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"searchsvc.query"</span><span class="p">:</span><span class="w"> </span><span class="s2">"precono"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>25</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>26</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>27</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>28</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"provenance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>29</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"searchsvc"</span><span class="p">,</span><span class="w"> </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.1"</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>30</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>31</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"input_digest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>32</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>33</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>34</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>35</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>36</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>37</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>38</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">}</span></pre></td></tr></tbody></table><figcaption class="SourceTitle">Figure 4</figcaption></figure>
+
+</div><div id="_bd69d833-3f8a-9521-04e1-bfc3b9f3bf87"><h2 id="_9a1a6a8f-0f30-c16a-9c1c-aa16ef594e17"><a class="anchor" href="#_bd69d833-3f8a-9521-04e1-bfc3b9f3bf87"></a><a class="header" href="#_bd69d833-3f8a-9521-04e1-bfc3b9f3bf87">3.4  Code fixer</a></h2>
+
+<p id="_7601f483-daf9-1a25-6714-f53d990cd781">A code fixer tool returns the proposed edits as <tt>Diagnostic.fix</tt> objects (or a result summary diagnostic after applying them). Edits are relative to an artifact URI and a  <tt>range</tt>; agents SHOULD preview edits and apply only <tt>applicability: "safe"</tt> fixes without explicit user consent:</p>
+
+<figure id="_59103528-4cd4-1fd5-ad0d-878a733dad5f" class="sourcecode" spellcheck="false" translation="no"><table class="rouge-line-table"><tbody><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>1</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>2</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>3</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>4</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>5</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"resultType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"complete"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>6</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"isError"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>7</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>8</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>9</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>10</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1 safe fix available for src/app.py"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>11</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>12</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>13</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="nl">"structuredContent"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>14</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>15</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"diagnostics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>16</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>17</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>18</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>19</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME_UNUSED_VARIABLE"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>20</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"warning"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>21</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unused variable 'count'"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>22</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>23</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/app.py"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>24</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">185</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>25</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>26</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"fix"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>27</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"applicability"</span><span class="p">:</span><span class="w"> </span><span class="s2">"safe"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>28</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.95</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>29</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"rationale"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Remove the unused local variable."</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>30</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="nl">"edits"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>31</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>32</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>33</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="nl">"artifact"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/app.py"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>34</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="nl">"range"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>35</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                    </span><span class="nl">"start"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>36</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                    </span><span class="nl">"end"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"offset"</span><span class="p">:</span><span class="w"> </span><span class="mi">185</span><span class="w"> </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>37</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>38</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>39</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">                </span><span class="nl">"replacement"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>40</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">              </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>41</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">            </span><span class="p">]</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>42</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>43</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>44</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">],</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>45</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="nl">"provenance"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>46</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"tool"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"precono-fixer"</span><span class="p">,</span><span class="w"> </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.4"</span><span class="w"> </span><span class="p">},</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>47</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.3.0"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>48</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="nl">"input_digest"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>49</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"algorithm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256"</span><span class="p">,</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>50</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">          </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>51</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">        </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>52</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">      </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>53</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">    </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>54</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="w">  </span><span class="p">}</span></pre></td></tr><tr><td style="-moz-user-select: none;-ms-user-select: none;-webkit-user-select: none;user-select: none;;" class="rouge-gutter gl"><pre>55</pre></td><td style="" class="rouge-code"><pre class="sourcecode" spellcheck="false" translation="no"><span class="p">}</span></pre></td></tr></tbody></table><figcaption class="SourceTitle">Figure 5</figcaption></figure>
+
+</div></div><div id="_fdbad9ca-008e-806b-8e40-8150febfc2f3"><h1 id="_f6d01e2f-8edf-5103-3dce-e850283562dd"><a class="anchor" href="#_fdbad9ca-008e-806b-8e40-8150febfc2f3"></a><a class="header" href="#_fdbad9ca-008e-806b-8e40-8150febfc2f3">4  Mapping existing tool outputs</a></h1><div class="ul_wrap"><ul id="_98711d32-a7ab-be2b-1603-10cad878efbb"><li id="_5e740a87-ee7b-81ac-bf01-d556e1f89f01"><p id="_cdfcdd49-6900-1f33-c151-587620e5d1f9"><b>Plain strings or JSON error objects</b> — wrap the failure message in one <tt>Diagnostic</tt> with <tt>severity: "error"</tt>, a server-owned <tt>source</tt> and a code allocated in that server’s profile (for example  <tt>MCP_TOOL_FAILED</tt>), and set <tt>isError: true</tt> when execution failed. Keep the original text in <tt>message</tt> or <tt>notes</tt> rather than inventing locations.</p>
+</li>
+<li id="_f7cc199d-dec3-a6bb-a6b1-e00ccd06e0f5"><p id="_1495a1ed-d53b-7805-3153-125548d9c9bc"><b>Linter, compiler or analyzer reports</b> — normalize findings to these four required fields (<tt>source</tt>, <tt>code</tt>, <tt>severity</tt>, <tt>message</tt>), then add <tt>location</tt> (<tt>artifact</tt> plus <tt>range</tt>/<tt>pointer</tt>/<tt>symbol</tt>) and <tt>fix</tt> when the tool provides them. Toolchain profiles in  <tt>precono-schema</tt> define the normalized sources and code prefixes for common tools.</p>
+</li>
+<li id="_fd73f0c6-36eb-6f57-baf5-6f81e728daf0"><p id="_714c3864-dec2-5f20-3df2-8ce6717d798c"><b>SARIF</b> — convert with <tt>from_sarif</tt> (or <tt>precono collect --from sarif</tt>) to a  <tt>Diagnostics</tt> payload, then place that payload in <tt>structuredContent</tt>.</p>
+</li>
+<li id="_c233500d-bdd5-926d-e017-b1f2ab10cd2f"><p id="_29baa05e-00e9-c13f-35a1-f0383c6b3c01"><b>LSP</b> — LSP diagnostics use UTF-16 positions and line/column ranges; convert them to Precono  <tt>Location.artifact</tt> + <tt>range</tt> (Precono positions are 1-based lines/columns and 0-based Unicode scalar offsets) before returning.</p>
+</li>
+<li id="_f1de9e3b-a2a3-81d1-32e4-f750c5b9c357"><p id="_a11a3648-1dd6-0e4f-2328-b981f42c2c99"><b>OTLP or structured logs</b> — OTLP log records map to Precono <tt>LogEvent</tt>s (a separate message shape), not to  <tt>Diagnostic</tt>s. Do not wrap log events in the diagnostics array; return them in a separately named structured field with  <tt>LogEvent</tt> objects if a tool returns telemetry.</p>
+</li>
+</ul></div></div><div id="_b8740d19-d5e1-e6e6-d8bd-c6b17678b48d"><h1 id="_32696937-1996-d6bb-8df2-169261e37271"><a class="anchor" href="#_b8740d19-d5e1-e6e6-d8bd-c6b17678b48d"></a><a class="header" href="#_b8740d19-d5e1-e6e6-d8bd-c6b17678b48d">5  Interoperability boundaries</a></h1><div class="ul_wrap"><ul id="_9d93a7ef-3e58-7e26-4743-fd6a1ec0abc3"><li id="_fc90e09e-fb5d-f632-80f5-4cd4ac3577f7"><p id="_e5aa7d2e-dbca-762b-8537-94610cc47f78"><b>MCP</b> — this convention only constrains the <tt>structuredContent</tt> and <tt>content</tt> contents of a normal <tt>CallToolResult</tt>; tool discovery, sampling, resources and protocol negotiation are unchanged.  <tt>isError</tt> retains its MCP meaning of tool execution failure.</p>
+</li>
+<li id="_6def01b3-86c4-e4b9-1f47-de101bb9e269"><p id="_8b41db42-401e-7705-c884-25164aefcba4"><b>SARIF</b> — Precono is the normalized data model; SARIF 2.1.0 is an import and export projection (<tt>from_sarif</tt>, <tt>to_sarif</tt>, <tt>precono report --format sarif</tt>). SARIF-specific rule metadata is preserved in <tt>metadata.sarif_rule_id</tt>.</p>
+</li>
+<li id="_dff3bb0b-c13b-6d2c-4b31-8ce92b8d8278"><p id="_2d22b0ce-2c76-78ee-fb33-0fcbae5545d5"><b>LSP</b> — LSP remains the editor protocol for live diagnostics and code actions;  <tt>precono-lsp</tt> projects Precono diagnostics into LSP <tt>Diagnostic</tt> objects and code actions.</p>
+</li>
+<li id="_9341cc37-b101-dd66-2cec-bd7dfda8a84e"><p id="_f1506ce1-1482-3f42-68f9-cfdc8eef17ee"><b>OpenTelemetry</b> — OTLP is the fleet telemetry transport for <tt>LogEvent</tt> messages; Precono  <tt>Diagnostic</tt> collections project to OTLP logs via <tt>to_otlp</tt>, and <tt>preconod</tt> routes them. It does not define MCP tool results.</p>
+</li>
+<li id="_fd79ebc9-f62b-6e07-bcee-553aeda4a660"><p id="_0eb64c53-659c-5c74-5eeb-d1b18614058f"><b>Precono servers</b> — <tt>precono-mcp</tt> exposes its own tools (<tt>precono_validate</tt>, <tt>precono_collect</tt>, <tt>precono_context</tt>, <tt>precono_preview_fix</tt>, <tt>precono_apply_fix</tt>, <tt>precono_verify</tt> and others) using these conventions for diagnostic-bearing results; workspace tools additionally honor <tt>--allow-write</tt>, workspace confinement and classification redaction.</p>
+</li>
+</ul></div></div><div id="_8610516c-264f-3380-fe55-2f84e1668805"><h1 id="_331eb492-e9e6-9957-e9e1-d7769794a20c"><a class="anchor" href="#_8610516c-264f-3380-fe55-2f84e1668805"></a><a class="header" href="#_8610516c-264f-3380-fe55-2f84e1668805">6  Compatibility check</a></h1><p id="_32e621de-5c9d-5d44-8c37-28a60a5af106">The JSON examples tagged <tt>precono-mcp-example</tt> in this document are validated against  <tt><a href="https://precono.org/schema/0.3/diagnostics.schema.json">https://precono.org/schema/0.3/diagnostics.schema.json</a></tt> by <tt>scripts/check_examples.rb</tt> using the <tt>precono</tt> CLI (<tt>validate</tt> on each example’s  <tt>structuredContent</tt>). The examples target schema 0.3.0 only and require no schema change.</p></div></main><script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": {
+      preferredFont: "STIX",
+      linebreaks: {
+        automatic: true,
+        width: "container"  // or specify something like "90%"/"30em"
+      }
+    },
+    MathML: {
+      linebreaks: {
+        automatic: true
+      }
+    },
+    asciimath2jax: { delimiters: [['(#(', ')#)']] }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=MML_HTMLorMML-full" async="async"></script>
+  <script>
+    $("#toc").on('click', 'li', function(e) {
+    $(this).parent().find('li.toc-active').removeClass('toc-active');
+    $(this).addClass('toc-active');
+});
+  </script>
+
+  <script>
+    //TOC toggle animation
+    (function() {
+      const jqNav = $('nav');
+      const jqBody = $('body');
+      const jqToggle = $('#toggle');
+      const animationSpeed = 'slow';
+
+      if(!jqNav.length || !jqToggle.length) {
+        return;
+      }
+
+      const navWidthExpanded = jqNav.outerWidth();
+      const bodyPaddingLeftExpanded =
+        parseFloat(jqBody.css('paddingLeft')) > 0 ?
+          jqBody.css('paddingLeft') : navWidthExpanded + 'px';
+      const expandedToggleLeft = navWidthExpanded + 'px';
+      let bandWidth = 0;
+
+      $('.document-stage-band:visible, .document-type-band:visible')
+        .each(function() {
+          const bounds = this.getBoundingClientRect();
+          bandWidth = Math.max(bandWidth, bounds.right);
+        });
+
+      const toggleWidth = jqToggle.outerWidth();
+      const collapsedToggleLeft = bandWidth + 'px';
+      const collapsedBodyPaddingLeft = bandWidth + toggleWidth + 'px';
+      jqToggle.css({
+        'left': jqNav.is(':visible') ? expandedToggleLeft : collapsedToggleLeft,
+        'top': '0px'
+      });
+
+      jqToggle.on('click', function() {
+        const isNavVisible = jqNav.is(':visible');
+        const navLeft = isNavVisible ? '-' + navWidthExpanded + 'px' : '0px';
+        const bodyPaddingLeft =
+          isNavVisible ? collapsedBodyPaddingLeft : bodyPaddingLeftExpanded;
+        const toggleLeft =
+          isNavVisible ? collapsedToggleLeft : expandedToggleLeft;
+
+        jqNav.stop(true, true);
+        jqBody.stop(true, true);
+        jqToggle.stop(true, true);
+
+        if(!isNavVisible) {
+          jqNav.show();
+        }
+        jqNav.animate({'left': navLeft}, animationSpeed, function() {
+          if(isNavVisible) {jqNav.hide()}
+        });
+        jqBody.animate({'paddingLeft': bodyPaddingLeft}, animationSpeed);
+        jqToggle.animate({'left': toggleLeft}, animationSpeed);
+      });
+    })();
+  </script>
+
+<script>
+    // Scroll to top button
+    window.onscroll = function() {scrollFunction()};
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+            document.getElementById("myBtn").style.display = "block";
+        } else {
+            document.getElementById("myBtn").style.display = "none";
+        }
+    }
+
+    // When the user clicks on the button, scroll to the top of the document
+    function topFunction() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+    </script>
+
+<script>
+/*
+  $(document).ready(function() {
+	  $('[id^=toc]').each(function ()
+	  {
+	     var currentToc = $(this);
+       var url = window.location.href;
+            currentToc.wrap("<a href='" + url + "#" + currentToc.attr("id") + "'></a>");
+	  });
+});
+*/
+</script>
+
+  <script>
+    document.querySelectorAll('*|svg a').forEach(function(item) {
+      var loc = item.getAttribute('href');
+      if (loc !== null && loc.startsWith('#')) {
+  item.setAttribute('href', location.pathname + loc);
+      }
+});
+  </script>
+
+
+<script>
+
+// jQuery Inline Footnotes v1.0.3
+// Copyright (c) 2011 Vesa Vänskä, released under the MIT License.
+
+// Generated by CoffeeScript 1.6.1
+(function() {
+
+  (function($) {
+    $.inlineFootnote = function(el, options) {
+      var _this = this;
+      this.el = $(el);
+      this.el.data("inlineFootnote", this);
+      this.initialize = function() {
+        this.options = $.extend({}, $.inlineFootnote.defaultOptions, options);
+        this.footnoteId = this.el.attr("href").match(/#(.*)/)[1];
+        if (this.footnoteId) {
+          this.el.mouseenter(this.openBox);
+          return $("body").mousemove(this.closeBox);
+        }
+      };
+      this.openBox = function(event) {
+        var footnoteContent, linkOffset;
+        if (!_this.box) {
+          footnoteContent = $("[id='" + _this.footnoteId + "']").children().filter(":not('" + _this.options.hideFromContent + "')");
+          linkOffset = _this.el.offset();
+          _this.box = $("<div ></div>", {
+            id: _this.options.boxId,
+            html: footnoteContent.clone().find(_this.options.hideFromContent).remove().end(),
+            css: {
+              position: "absolute",
+              top: linkOffset.top,
+              left: linkOffset.left + _this.el.outerWidth()
+            }
+          }).appendTo("body");
+          return _this.positionBox();
+        }
+      };
+      this.closeBox = function(event) {
+        if (_this.box) {
+          if (_this.isHoveringFootnote(event)) {
+            clearTimeout(_this.closeTimeout);
+            return _this.closeTimeout = null;
+          } else {
+            if (!_this.closeTimeout) {
+              return _this.closeTimeout = setTimeout((function() {
+                _this.box.remove();
+                return _this.box = null;
+              }), _this.options.hideDelay);
+            }
+          }
+        }
+      };
+      this.isHoveringFootnote = function(event) {
+        return this.box.is(event.target) || $(event.target).closest(this.box).length > 0 || event.target === this.el[0];
+      };
+      this.positionBox = function() {
+        var boxHorizontalPadding, boxLeft, boxWidth, linkLeftOffset, windowWidth;
+        boxHorizontalPadding = parseInt(this.box.css("padding-left")) + parseInt(this.box.css("padding-right"));
+        linkLeftOffset = this.el.offset().left;
+        windowWidth = $(window).width();
+        if ((windowWidth / 2) > linkLeftOffset) {
+          boxLeft = linkLeftOffset + 20;
+          boxWidth = windowWidth - boxLeft - boxHorizontalPadding - this.options.boxMargin * 2;
+          if (boxWidth > this.options.maximumBoxWidth) {
+            boxWidth = this.options.maximumBoxWidth;
+          }
+        } else {
+          boxWidth = linkLeftOffset - boxHorizontalPadding - this.options.boxMargin * 2;
+          if (boxWidth > this.options.maximumBoxWidth) {
+            boxWidth = this.options.maximumBoxWidth;
+          }
+          boxLeft = linkLeftOffset - boxWidth - this.options.boxMargin * 2;
+        }
+        return this.box.css({
+          width: boxWidth,
+          left: boxLeft
+        });
+      };
+      return this.initialize();
+    };
+    $.inlineFootnote.defaultOptions = {
+      boxMargin: 20,
+      hideDelay: 200,
+      hideFromContent: "[rel=footnote]",
+      maximumBoxWidth: 500,
+      boxId: "footnote_box"
+    };
+    return $.fn.inlineFootnote = function(options) {
+      return this.each(function() {
+        return new $.inlineFootnote(this, options);
+      });
+    };
+  })(jQuery);
+
+}).call(this);
+</script>
+
+<script>
+      $(function() {
+        $("[rel=footnote]").inlineFootnote();
+        });
+</script>
+  <script>
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
+//
+// AnchorJS - v4.2.2 - 2020-04-20
+// https://www.bryanbraun.com/anchorjs/
+// Copyright (c) 2020 Bryan Braun; Licensed MIT
+//
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
+!function(A,e){"use strict";"function"==typeof define&&define.amd?define([],e):"object"==typeof module&&module.exports?module.exports=e():(A.AnchorJS=e(),A.anchors=new A.AnchorJS)}(this,function(){"use strict";return function(A){function f(A){A.icon=A.hasOwnProperty("icon")?A.icon:"",A.visible=A.hasOwnProperty("visible")?A.visible:"hover",A.placement=A.hasOwnProperty("placement")?A.placement:"right",A.ariaLabel=A.hasOwnProperty("ariaLabel")?A.ariaLabel:"Anchor",A.class=A.hasOwnProperty("class")?A.class:"",A.base=A.hasOwnProperty("base")?A.base:"",A.truncate=A.hasOwnProperty("truncate")?Math.floor(A.truncate):64,A.titleText=A.hasOwnProperty("titleText")?A.titleText:""}function p(A){var e;if("string"==typeof A||A instanceof String)e=[].slice.call(document.querySelectorAll(A));else{if(!(Array.isArray(A)||A instanceof NodeList))throw new Error("The selector provided to AnchorJS was invalid.");e=[].slice.call(A)}return e}this.options=A||{},this.elements=[],f(this.options),this.isTouchDevice=function(){return!!("ontouchstart"in window||window.DocumentTouch&&document instanceof DocumentTouch)},this.add=function(A){var e,t,i,n,o,s,a,r,c,h,l,u,d=[];if(f(this.options),"touch"===(l=this.options.visible)&&(l=this.isTouchDevice()?"always":"hover"),0===(e=p(A=A||"h2, h3, h4, h5, h6")).length)return this;for(!function(){if(null!==document.head.querySelector("style.anchorjs"))return;var A,e=document.createElement("style");e.className="anchorjs",e.appendChild(document.createTextNode("")),void 0===(A=document.head.querySelector('[rel="stylesheet"],style'))?document.head.appendChild(e):document.head.insertBefore(e,A);e.sheet.insertRule(".anchorjs-link{opacity:0;text-decoration:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}",e.sheet.cssRules.length),e.sheet.insertRule(":hover>.anchorjs-link,.anchorjs-link:focus{opacity:1}",e.sheet.cssRules.length),e.sheet.insertRule("[data-anchorjs-icon]::after{content:attr(data-anchorjs-icon)}",e.sheet.cssRules.length),e.sheet.insertRule('@font-face{font-family:anchorjs-icons;src:url(data:n/a;base64,AAEAAAALAIAAAwAwT1MvMg8yG2cAAAE4AAAAYGNtYXDp3gC3AAABpAAAAExnYXNwAAAAEAAAA9wAAAAIZ2x5ZlQCcfwAAAH4AAABCGhlYWQHFvHyAAAAvAAAADZoaGVhBnACFwAAAPQAAAAkaG10eASAADEAAAGYAAAADGxvY2EACACEAAAB8AAAAAhtYXhwAAYAVwAAARgAAAAgbmFtZQGOH9cAAAMAAAAAunBvc3QAAwAAAAADvAAAACAAAQAAAAEAAHzE2p9fDzz1AAkEAAAAAADRecUWAAAAANQA6R8AAAAAAoACwAAAAAgAAgAAAAAAAAABAAADwP/AAAACgAAA/9MCrQABAAAAAAAAAAAAAAAAAAAAAwABAAAAAwBVAAIAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAMCQAGQAAUAAAKZAswAAACPApkCzAAAAesAMwEJAAAAAAAAAAAAAAAAAAAAARAAAAAAAAAAAAAAAAAAAAAAQAAg//0DwP/AAEADwABAAAAAAQAAAAAAAAAAAAAAIAAAAAAAAAIAAAACgAAxAAAAAwAAAAMAAAAcAAEAAwAAABwAAwABAAAAHAAEADAAAAAIAAgAAgAAACDpy//9//8AAAAg6cv//f///+EWNwADAAEAAAAAAAAAAAAAAAAACACEAAEAAAAAAAAAAAAAAAAxAAACAAQARAKAAsAAKwBUAAABIiYnJjQ3NzY2MzIWFxYUBwcGIicmNDc3NjQnJiYjIgYHBwYUFxYUBwYGIwciJicmNDc3NjIXFhQHBwYUFxYWMzI2Nzc2NCcmNDc2MhcWFAcHBgYjARQGDAUtLXoWOR8fORYtLTgKGwoKCjgaGg0gEhIgDXoaGgkJBQwHdR85Fi0tOAobCgoKOBoaDSASEiANehoaCQkKGwotLXoWOR8BMwUFLYEuehYXFxYugC44CQkKGwo4GkoaDQ0NDXoaShoKGwoFBe8XFi6ALjgJCQobCjgaShoNDQ0NehpKGgobCgoKLYEuehYXAAAADACWAAEAAAAAAAEACAAAAAEAAAAAAAIAAwAIAAEAAAAAAAMACAAAAAEAAAAAAAQACAAAAAEAAAAAAAUAAQALAAEAAAAAAAYACAAAAAMAAQQJAAEAEAAMAAMAAQQJAAIABgAcAAMAAQQJAAMAEAAMAAMAAQQJAAQAEAAMAAMAAQQJAAUAAgAiAAMAAQQJAAYAEAAMYW5jaG9yanM0MDBAAGEAbgBjAGgAbwByAGoAcwA0ADAAMABAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAH//wAP) format("truetype")}',e.sheet.cssRules.length)}(),t=document.querySelectorAll("[id]"),i=[].map.call(t,function(A){return A.id}),o=0;o<e.length;o++)if(this.hasAnchorJSLink(e[o]))d.push(o);else{if(e[o].hasAttribute("id"))n=e[o].getAttribute("id");else if(e[o].hasAttribute("data-anchor-id"))n=e[o].getAttribute("data-anchor-id");else{for(c=r=this.urlify(e[o].textContent),a=0;void 0!==s&&(c=r+"-"+a),a+=1,-1!==(s=i.indexOf(c)););s=void 0,i.push(c),e[o].setAttribute("id",c),n=c}(h=document.createElement("a")).className="anchorjs-link "+this.options.class,h.setAttribute("aria-label",this.options.ariaLabel),h.setAttribute("data-anchorjs-icon",this.options.icon),this.options.titleText&&(h.title=this.options.titleText),u=document.querySelector("base")?window.location.pathname+window.location.search:"",u=this.options.base||u,h.href=u+"#"+n,"always"===l&&(h.style.opacity="1"),""===this.options.icon&&(h.style.font="1em/1 anchorjs-icons","left"===this.options.placement&&(h.style.lineHeight="inherit")),"left"===this.options.placement?(h.style.position="absolute",h.style.marginLeft="-1em",h.style.paddingRight="0.5em",e[o].insertBefore(h,e[o].firstChild)):(h.style.paddingLeft="0.375em",e[o].appendChild(h))}for(o=0;o<d.length;o++)e.splice(d[o]-o,1);return this.elements=this.elements.concat(e),this},this.remove=function(A){for(var e,t,i=p(A),n=0;n<i.length;n++)(t=i[n].querySelector(".anchorjs-link"))&&(-1!==(e=this.elements.indexOf(i[n]))&&this.elements.splice(e,1),i[n].removeChild(t));return this},this.removeAll=function(){this.remove(this.elements)},this.urlify=function(A){return this.options.truncate||f(this.options),A.trim().replace(/\'/gi,"").replace(/[& +$,:;=?@"#{}|^~[`%!'<>\]\.\/\(\)\*\\\n\t\b\v]/g,"-").replace(/-{2,}/g,"-").substring(0,this.options.truncate).replace(/^-+|-+$/gm,"").toLowerCase()},this.hasAnchorJSLink=function(A){var e=A.firstChild&&-1<(" "+A.firstChild.className+" ").indexOf(" anchorjs-link "),t=A.lastChild&&-1<(" "+A.lastChild.className+" ").indexOf(" anchorjs-link ");return e||t||!1}}});
+// @license-end
+  </script>
+    <script>
+  anchors.options = {
+  placement: 'left'
+};
+anchors.add('h1, h2, h3, h4');
+</script>
+
+<script>
+// use .collapsible element to toggle visibility of element following it
+var coll = document.getElementsByClassName("collapsible");
+var i;
+
+for (i = 0; i < coll.length; i++) {
+  coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.maxHeight){
+      content.style.maxHeight = null;
+    } else {
+      content.style.maxHeight = content.scrollHeight + "px";
+    }
+  });
+}
+</script>
+</body></html>

@@ -160,4 +160,81 @@
       </ext>
     </bibdata>
   </relation>
+  <relation type="partOf">
+    <bibdata type="standard" schema-version="v1.5.6">
+      <title language="en" type="main">Precono diagnostics in MCP tool results</title>
+      <uri type="xml">./documents/mcp-diagnostics-convention.xml</uri>
+      <uri type="pdf">./documents/mcp-diagnostics-convention.pdf</uri>
+      <uri type="html">./documents/mcp-diagnostics-convention.html</uri>
+      <uri type="rxl">./documents/mcp-diagnostics-convention.rxl</uri>
+      <docidentifier primary="true" type="Ribose Inc.">PS 0003</docidentifier>
+      <docnumber>PS 0003</docnumber>
+      <date type="published">
+        <on>2026-12-30</on>
+      </date>
+      <contributor>
+        <role type="author"/>
+        <organization>
+          <name>Ribose Inc.</name>
+          <address>
+            <formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress>
+          </address>
+        </organization>
+      </contributor>
+      <contributor>
+        <role type="author"/>
+        <person>
+          <name>
+            <completename>Ronald Tse</completename>
+          </name>
+          <affiliation>
+            <organization>
+              <name>Ribose</name>
+            </organization>
+          </affiliation>
+        </person>
+      </contributor>
+      <contributor>
+        <role type="author">
+          <description>committee</description>
+        </role>
+        <organization>
+          <name>Ribose Inc.</name>
+          <subdivision type="Committee" subtype="technical">
+            <name>Precono</name>
+          </subdivision>
+        </organization>
+      </contributor>
+      <contributor>
+        <role type="publisher"/>
+        <organization>
+          <name>Ribose Inc.</name>
+          <address>
+            <formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress>
+          </address>
+        </organization>
+      </contributor>
+      <edition>1.0</edition>
+      <language>en</language>
+      <script>Latn</script>
+      <status>
+        <stage>published</stage>
+      </status>
+      <copyright>
+        <from>2026</from>
+        <owner>
+          <organization>
+            <name>Ribose Inc.</name>
+            <address>
+              <formattedAddress>167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom</formattedAddress>
+            </address>
+          </organization>
+        </owner>
+      </copyright>
+      <ext>
+        <doctype>standard</doctype>
+        <flavor>ribose</flavor>
+      </ext>
+    </bibdata>
+  </relation>
 </relaton-collection>
