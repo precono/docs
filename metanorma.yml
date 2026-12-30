@@ -4,6 +4,7 @@ metanorma:
     files:
       - sources/precono-spec.adoc
       - sources/precono-roadmap.adoc
+      - sources/mcp-diagnostics-convention.adoc
 
   collection:
     organization: "Precono"
