@@ -359,24 +359,43 @@
 </ul>
 </clause>
 
-<clause id="_b8740d19-d5e1-e6e6-d8bd-c6b17678b48d" obligation="normative">
-<title id="_b23d897b-e81f-d126-eeae-32ab94748082">Interoperability boundaries</title>
-<ul id="_9d93a7ef-3e58-7e26-4743-fd6a1ec0abc3"><li><p id="_e5aa7d2e-dbca-762b-8537-94610cc47f78"><strong>MCP</strong> — this convention only constrains the <tt>structuredContent</tt> and <tt>content</tt> contents of a normal <tt>CallToolResult</tt>; tool discovery, sampling, resources and protocol negotiation are unchanged.  <tt>isError</tt> retains its MCP meaning of tool execution failure.</p>
+<clause id="_991b59a4-a0d5-f0ba-0fb5-9b3b6f6e9893" obligation="normative">
+<title id="_77b515fb-ff5a-0a45-c5ba-7ec4c97f004f">Workspace execution, consent and transport</title>
+<p id="_4bd45fdb-5e63-28ac-5d6d-ad6bd17c2acc">Servers that run repository-defined tools MUST make execution consent explicit:</p>
+
+<ul id="_af04fdbb-08c1-35b9-85a2-5cfbebaf0b43"><li><p id="_15b67e3e-4298-e763-d60f-a90984434414"><strong>Execution trust</strong>: <tt>precono-mcp</tt> refuses all configured check execution (<tt>precono_collect</tt>, <tt>precono_context</tt>, <tt>precono_preview_fix</tt> with checks, <tt>precono_apply_fix</tt> verification and <tt>precono_verify</tt>) unless started with <tt>--allow-exec</tt>. Check commands are argv arrays executed without a shell with a scrubbed environment (tokens and cloud/CI secrets are not inherited).</p>
 </li>
-<li><p id="_8b41db42-401e-7705-c884-25164aefcba4"><strong>SARIF</strong> — Precono is the normalized data model; SARIF 2.1.0 is an import and export projection (<tt>from_sarif</tt>, <tt>to_sarif</tt>, <tt>precono report --format sarif</tt>). SARIF-specific rule metadata is preserved in <tt>metadata.sarif_rule_id</tt>.</p>
+<li><p id="_aa100caa-ff0f-18f5-aa7d-e9311aa91205"><strong>Config pinning</strong>: repeatable <tt>--trusted-config-sha256 HASH</tt> pins <tt>.precono/config.json</tt> contents; a mismatch fails closed before checks run.</p>
 </li>
-<li><p id="_2d22b0ce-2c76-78ee-fb33-0fcbae5545d5"><strong>LSP</strong> — LSP remains the editor protocol for live diagnostics and code actions;  <tt>precono-lsp</tt> projects Precono diagnostics into LSP <tt>Diagnostic</tt> objects and code actions.</p>
+<li><p id="_67cfc89d-1221-a8a1-6011-c4147d844792"><strong>Write consent</strong>: <tt>precono_apply_fix</tt> remains dry-run by default, writes only <tt>safe</tt> fixes and only with <tt>--allow-write</tt>, using a transactional multi-file write that rolls back earlier files if a later write fails.</p>
 </li>
-<li><p id="_f1506ce1-1482-3f42-68f9-cfdc8eef17ee"><strong>OpenTelemetry</strong> — OTLP is the fleet telemetry transport for <tt>LogEvent</tt> messages; Precono  <tt>Diagnostic</tt> collections project to OTLP logs via <tt>to_otlp</tt>, and <tt>preconod</tt> routes them. It does not define MCP tool results.</p>
+<li><p id="_e7347c9e-244f-dd4b-4ffb-7fa8d1c76525"><strong>Prompts</strong>: servers SHOULD expose workflow prompts that encode these rules (for example  <tt>precono_triage</tt> and <tt>precono_repair</tt>) so clients can discover the safe sequence.</p>
 </li>
-<li><p id="_0eb64c53-659c-5c74-5eeb-d1b18614058f"><strong>Precono servers</strong> — <tt>precono-mcp</tt> exposes its own tools (<tt>precono_validate</tt>, <tt>precono_collect</tt>, <tt>precono_context</tt>, <tt>precono_preview_fix</tt>, <tt>precono_apply_fix</tt>, <tt>precono_verify</tt> and others) using these conventions for diagnostic-bearing results; workspace tools additionally honor <tt>--allow-write</tt>, workspace confinement and classification redaction.</p>
+<li><p id="_06c6f008-c122-0151-d9b7-d5f2a17d3d4f"><strong>Output schemas</strong>: every tool declares a precise JSON Schema 2020-12 <tt>outputSchema</tt>; execution errors return <tt>isError: true</tt> with a Precono <tt>Diagnostics</tt> payload in <tt>structuredContent</tt>. <tt>precono-mcp</tt> uses <tt>source: "mcp"</tt>, <tt>code: "MCP_TOOL_ERROR"</tt> and <tt>severity: "error"</tt> for tool execution failures (missing arguments, disabled exec/write consent, path confinement errors and similar failures).</p>
+</li>
+<li><p id="_7549d226-c78a-5097-d080-aeb053499aaf"><strong>HTTP transport</strong>: optional <tt>--http ADDR</tt> serves a stateless endpoint at <tt>POST /mcp</tt> (JSON-RPC single or batch; notifications return HTTP <tt>202</tt>), <tt>GET /healthz</tt> and <tt>GET /.well-known/oauth-protected-resource</tt> with <tt>resource</tt> and <tt>bearer_methods_supported</tt>, including <tt>authorization_servers</tt> when configured. A bearer token from <tt>--http-token-env</tt> (default <tt>PRECONO_MCP_TOKEN</tt>) is required by default; TLS is terminated at a reverse proxy. Legacy/stdio clients keep identical tool semantics.</p>
 </li>
 </ul>
 </clause>
 
-<clause id="_8610516c-264f-3380-fe55-2f84e1668805" obligation="normative">
-<title id="_ad488d6f-c62c-4cc2-c7b6-7343e16c8762">Compatibility check</title>
-<p id="_32e621de-5c9d-5d44-8c37-28a60a5af106">The JSON examples tagged <tt>precono-mcp-example</tt> in this document are validated against  <tt><link target="https://precono.org/schema/0.3/diagnostics.schema.json"/></tt> by <tt>scripts/check_examples.rb</tt> using the <tt>precono</tt> CLI (<tt>validate</tt> on each example’s  <tt>structuredContent</tt>). The examples target schema 0.3.0 only and require no schema change.</p>
+<clause id="_77b43f55-d254-9e7c-e815-d56976f391a9" obligation="normative">
+<title id="_22a6af6d-b8c2-c1fb-f839-e2f8fa28d993">Interoperability boundaries</title>
+<ul id="_290db457-e0ea-b0ed-9b97-16c675bcc718"><li><p id="_b7506e33-e1f7-d041-2f0b-4fe9170411a4"><strong>MCP</strong> — this convention only constrains the <tt>structuredContent</tt> and <tt>content</tt> contents of a normal <tt>CallToolResult</tt>; tool discovery, sampling, resources and protocol negotiation are unchanged.  <tt>isError</tt> retains its MCP meaning of tool execution failure.</p>
+</li>
+<li><p id="_651e5360-b8c2-2313-3f5e-97b786b61a10"><strong>SARIF</strong> — Precono is the normalized data model; SARIF 2.1.0 is an import and export projection (<tt>from_sarif</tt>, <tt>to_sarif</tt>, <tt>precono report --format sarif</tt>). SARIF-specific rule metadata is preserved in <tt>metadata.sarif_rule_id</tt>.</p>
+</li>
+<li><p id="_098a9b34-d5f4-c867-7074-f450abbe0df0"><strong>LSP</strong> — LSP remains the editor protocol for live diagnostics and code actions;  <tt>precono-lsp</tt> projects Precono diagnostics into LSP <tt>Diagnostic</tt> objects and code actions.</p>
+</li>
+<li><p id="_367e08b7-ff10-299a-2b25-9d3b58d9dc15"><strong>OpenTelemetry</strong> — OTLP is the fleet telemetry transport for <tt>LogEvent</tt> messages; Precono  <tt>Diagnostic</tt> collections project to OTLP logs via <tt>to_otlp</tt>, and <tt>preconod</tt> routes them. It does not define MCP tool results.</p>
+</li>
+<li><p id="_1592847f-5c79-243e-7a20-ed55f6dcf2e8"><strong>Precono servers</strong> — <tt>precono-mcp</tt> exposes its own tools (<tt>precono_validate</tt>, <tt>precono_collect</tt>, <tt>precono_context</tt>, <tt>precono_preview_fix</tt>, <tt>precono_apply_fix</tt>, <tt>precono_verify</tt> and others) using these conventions for diagnostic-bearing results; workspace tools additionally honor <tt>--allow-write</tt>, workspace confinement and classification redaction.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_4ccc2ff4-d5e1-01ad-89e9-382e8c7e9620" obligation="normative">
+<title id="_d193b023-fbba-3779-dcb2-1f5c221186de">Compatibility check</title>
+<p id="_d5a60c1c-1f11-cbc8-2dce-2ad26ee1eb0f">The JSON examples tagged <tt>precono-mcp-example</tt> in this document are validated against  <tt><link target="https://precono.org/schema/0.3/diagnostics.schema.json"/></tt> by <tt>scripts/check_examples.rb</tt> using the <tt>precono</tt> CLI (<tt>validate</tt> on each example’s  <tt>structuredContent</tt>). The examples target schema 0.3.0 only and require no schema change.</p>
 </clause>
 </sections>
 </metanorma>
