@@ -382,6 +382,38 @@ artifact URI and a `range`; agents SHOULD preview edits and apply only
   the diagnostics array; return them in a separately named structured field
   with `LogEvent` objects if a tool returns telemetry.
 
+== Workspace execution, consent and transport
+
+Servers that run repository-defined tools MUST make execution consent explicit:
+
+* *Execution trust*: `precono-mcp` refuses all configured check execution
+  (`precono_collect`, `precono_context`, `precono_preview_fix` with checks,
+  `precono_apply_fix` verification and `precono_verify`) unless started with
+  `--allow-exec`. Check commands are argv arrays executed without a shell with
+  a scrubbed environment (tokens and cloud/CI secrets are not inherited).
+* *Config pinning*: repeatable `--trusted-config-sha256 HASH` pins
+  `.precono/config.json` contents; a mismatch fails closed before checks run.
+* *Write consent*: `precono_apply_fix` remains dry-run by default, writes only
+  `safe` fixes and only with `--allow-write`, using a transactional multi-file
+  write that rolls back earlier files if a later write fails.
+* *Prompts*: servers SHOULD expose workflow prompts that encode these rules
+  (for example `precono_triage` and `precono_repair`) so clients can discover
+  the safe sequence.
+* *Output schemas*: every tool declares a precise JSON Schema 2020-12
+  `outputSchema`; execution errors return `isError: true` with a Precono
+  `Diagnostics` payload in `structuredContent`. `precono-mcp` uses
+  `source: "mcp"`, `code: "MCP_TOOL_ERROR"` and `severity: "error"` for tool
+  execution failures (missing arguments, disabled exec/write consent, path
+  confinement errors and similar failures).
+* *HTTP transport*: optional `--http ADDR` serves a stateless endpoint at
+  `POST /mcp` (JSON-RPC single or batch; notifications return HTTP `202`),
+  `GET /healthz` and `GET /.well-known/oauth-protected-resource` with
+  `resource` and `bearer_methods_supported`, including
+  `authorization_servers` when configured. A bearer token from
+  `--http-token-env` (default `PRECONO_MCP_TOKEN`) is required by default;
+  TLS is terminated at a reverse proxy. Legacy/stdio clients keep identical
+  tool semantics.
+
 == Interoperability boundaries
 
 * *MCP* -- this convention only constrains the `structuredContent` and

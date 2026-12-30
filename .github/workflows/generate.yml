@@ -34,3 +34,13 @@ jobs:
         with:
           agree-to-terms: true
           destination: gh-pages
+
+      - name: Deploy generated site to gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('_site/index.html') != ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          publish_branch: gh-pages
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
