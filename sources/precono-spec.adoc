@@ -1986,12 +1986,88 @@ document.
 
 === Reference language server
 
-`precono-lsp` is a stdio JSON-RPC 2.0 Language Server Protocol server. It
-supports `initialize` (full document sync, code action provider), `shutdown`,
-`exit`, `textDocument/didOpen`/`didChange`/`didClose` (publishing validation
-diagnostics for JSON documents using the canonical CLI document target) and
-`textDocument/codeAction` (quickfix `WorkspaceEdit` changes built from
-`Diagnostic.fix.edits`). The `precono-vscode` extension is a client for it.
+`precono-lsp` is a stdio JSON-RPC 2.0 Language Server Protocol 3.18 server.
+It advertises UTF-16 position encoding, incremental document sync
+(`TextDocumentSyncKind.Incremental`), quickfix code actions and
+`diagnosticProvider` with workspace diagnostics. It supports `initialize`,
+`shutdown`, `exit`, `textDocument/didOpen`/`didChange`/`didClose` (applying
+full or incremental UTF-16 range changes), `textDocument/codeAction`
+(quickfix `WorkspaceEdit` changes built from `Diagnostic.fix.edits`, with
+`isPreferred` for `safe` fixes), pull diagnostics
+(`textDocument/diagnostic` and `workspace/diagnostic`, returning full reports
+with JSON-pointer source ranges, parse errors at their line/column, `code`
+equal to the schema keyword, `codeDescription` linking to the schema
+reference and `data: {pointer, keyword}`) and pushes
+`textDocument/publishDiagnostics` for clients without pull support. The
+`precono-vscode` extension is a client for it and publishes its VSIX on
+release.
+
+=== Model Context Protocol server
+
+`precono-mcp` is a stdio Model Context Protocol server. It supports the
+stateless MCP 2026-07-28 revision and legacy clients:
+
+* Modern requests may call `server/discover`, which returns
+  `supportedVersions: ["2026-07-28"]`, `capabilities` (`tools`, `resources`),
+  `instructions`, `ttlMs`, `cacheScope: "public"` and
+  `_meta["io.modelcontextprotocol/serverInfo"]`. Requests carrying a `_meta`
+  `io.modelcontextprotocol/protocolVersion` are modern; an unsupported
+  version returns JSON-RPC error `-32022` with `data.supported` and
+  `data.requested`. Modern results include `resultType: "complete"`;
+  cacheable results (`server/discover`, `tools/list`, `resources/list`,
+  `resources/read`, `resources/templates/list`) include `ttlMs` and
+  `cacheScope`.
+* Legacy clients use `initialize` (protocol versions 2024-11-05, 2025-03-26,
+  2025-06-18 or 2025-11-25), `notifications/initialized` and `ping`; legacy
+  results omit `resultType` and cache fields.
+* Tools are listed in deterministic name order:
+  `precono_agent_context`, `precono_canonicalize`, `precono_ci_format`,
+  `precono_fix`, `precono_migrate`, `precono_negotiate_schema`,
+  `precono_profile_trust`, `precono_schema` and `precono_validate`. Each
+  declares JSON Schema 2020-12 `inputSchema`/`outputSchema` and read-only tool
+  annotations; tool execution errors are returned as `CallToolResult` with
+  `isError: true`, while unknown tools return JSON-RPC error `-32602`.
+  `precono_validate` uses canonical CLI document-target detection (or an
+  explicit `target`, including `profile`) and returns
+  `{valid, target, errors: [{pointer, keyword, message}]}`. The remaining
+  tools are pure in-memory computations over values; no files are read or
+  written.
+* Resources are exposed at `precono://schema/0.3/<target>` for every embedded
+  schema, vocabulary and manifest target via `resources/list`,
+  `resources/read` and `resources/templates/list`; unknown resources return
+  JSON-RPC error `-32602`.
+* Distribution: the binary ships in crate installations and release archives,
+  as the OCI image `ghcr.io/precono/precono-mcp` (labelled
+  `io.modelcontextprotocol.server.name=io.github.precono/precono-mcp`), and
+  the MCP Registry manifest `server.json` (name
+  `io.github.precono/precono-mcp`) is published with GitHub OIDC on release.
+
+=== SARIF 2.1.0 ingestion
+
+`from_sarif(sarif)` converts a SARIF 2.1.0 log object, or an array of logs,
+into a Precono Diagnostics payload
+`{"schema_version": "0.3.0", "diagnostics": [...]}`. Non-object entries and
+logs without a `runs` array contribute nothing. Source is normalized from
+`run.tool.driver.name` (fallback `sarif`): lowercase ASCII alphanumerics,
+runs of other characters collapsed to `_`, trimmed, with `sarif_` prefixed
+when the result is empty or does not start with a lowercase letter. Code is
+normalized from `result.ruleId`, else `rules[result.ruleIndex].id`, else
+`SARIF_UNKNOWN` using the uppercase equivalent, with `SARIF_` prefixed when
+needed; when the raw rule id differs from the code,
+`metadata.sarif_rule_id` preserves it. Results of kind `pass` or
+`notApplicable` are skipped. Severity maps from `result.level`, else the
+rule's `defaultConfiguration.level`, else `warning` (`error` -> `error`,
+`warning` -> `warning`, `note` -> `info`, `none` -> `hint`, unknown ->
+`warning`). Message is the first non-empty of `result.message.text`,
+`result.message.markdown`, `rule.shortDescription.text`,
+`rule.shortDescription.markdown` and the code. The first location maps
+`artifactLocation.uri` to `artifact` and `region` (`startLine`,
+`startColumn`, `endLine`, `endColumn`) to a `range`; a non-empty
+`result.suppressions` array sets `status: "suppressed"`; `relatedLocations`
+map to `related`; the first `fixes` entry maps to an `unsafe` fix with a
+rationale from its description and edits from replacements with a valid
+`deletedRegion` and non-empty artifact URI (empty inserted text omitted the
+replacement).
 
 === OTLP protobuf export
 
@@ -2007,7 +2083,10 @@ The `otlp-http://` sink remains OTLP/HTTP JSON.
 Precono processes untrusted input: messages, profiles, registries, policies
 and streams are untrusted JSON data. Validation, parsing and evaluation never
 execute code and perform no I/O beyond reading the given files and writing to
-the configured output sinks. Each runtime ships a `SECURITY.md` describing its
+the configured output sinks. The `precono-mcp` tools operate on JSON values in
+memory and never read or write files; `precono-lsp` reads artifact files
+referenced by `Diagnostic.fix.edits` to convert offsets to LSP ranges. Each
+runtime ships a `SECURITY.md` describing its
 threat model and scope; vulnerabilities are reported privately through GitHub
 private vulnerability reporting and never as public issues. The command-line
 tools perform no network transport except explicit `otlp-http://` sinks,
@@ -2055,7 +2134,20 @@ runtime runs every vector:
 * *agent*: golden `to_agent_context` outputs including token budgets;
 * *migrate*: golden schema migration outputs;
 * *ci_outputs*: golden GitHub Actions annotation, JUnit XML, Checkstyle XML
-  and Code Climate JSON outputs.
+  and Code Climate JSON outputs;
+* *sarif_import*: golden `from_sarif` conversion of SARIF 2.1.0 logs
+  (severity/kind mapping, identifier normalization, locations, fixes, related
+  locations, suppressions, multiple runs and logs).
+
+=== Adoption assets
+
+The public site (`precono.github.io`) hosts an interactive playground
+(`/playground/`) powered by the TypeScript browser entry, `/llms.txt` and
+`/llms-full.txt` agent guides, and a standards radar (`/radar/` plus
+`/radar.json`) tracking MCP 2026-07-28, LSP 3.18, SARIF 2.2, OpenTelemetry
+GenAI/MCP semantic conventions, Agent Skills and Agent Client Protocol. The
+`precono-skills` repository ships an Agent Skill (`skills/precono/SKILL.md`)
+for agent platforms.
 
 Beyond the shared vectors, precono-testsuite CI runs independent-engine
 checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors
@@ -2080,13 +2172,14 @@ reference artifacts.
 | Repository | Role
 | `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
 | `precono-testsuite` | Cross-runtime JSON conformance vectors.
-| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, the `preconod` local aggregator and the `precono-lsp` language server binaries.
+| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, SARIF ingestion, the `preconod` local aggregator and the `precono-lsp` language server and `precono-mcp` MCP server binaries.
 | `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
 | `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
 | `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite, and the `precono/browser` entry.
 | `precono-go` | Go package (`precono`, Go >= 1.22): stdlib-only models, validation, CLI and full conformance suite.
-| `precono-vscode` | VS Code extension: LSP client for `precono-lsp` with diagnostics and fix code actions.
-| `precono.github.io` | Website.
+| `precono-vscode` | VS Code extension: LSP client for `precono-lsp` with diagnostics and fix code actions; VSIX release artifacts.
+| `precono-skills` | Agent Skill (`skills/precono/SKILL.md`) for agent platforms.
+| `precono.github.io` | Website: playground, llms.txt, standards radar and documentation.
 |===
 
 Each runtime also ships the `precono` command-line interface (`validate`,
