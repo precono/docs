@@ -2037,10 +2037,13 @@ stateless MCP 2026-07-28 revision and legacy clients:
   `resources/read` and `resources/templates/list`; unknown resources return
   JSON-RPC error `-32602`.
 * Distribution: the binary ships in crate installations and release archives,
-  as the OCI image `ghcr.io/precono/precono-mcp` (labelled
-  `io.modelcontextprotocol.server.name=io.github.precono/precono-mcp`), and
-  the MCP Registry manifest `server.json` (name
-  `io.github.precono/precono-mcp`) is published with GitHub OIDC on release.
+  as the universal MCPB bundle `precono-mcp-<version>.mcpb` (macOS, Linux and
+  Windows binaries behind a Node launcher) attached to each GitHub release,
+  and as the OCI image `ghcr.io/precono/precono-mcp` (labelled
+  `io.modelcontextprotocol.server.name=io.github.precono/precono-mcp`). The
+  MCP Registry manifest `server.json` (name
+  `io.github.precono/precono-mcp`) publishes the MCPB package and is
+  published with GitHub OIDC after each release.
 
 === SARIF 2.1.0 ingestion
 
