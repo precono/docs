@@ -2108,7 +2108,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </clause>
 </clause>
 
-<clause id="_81075ac6-9b59-823b-1d4d-c9f3baa69bc0" obligation="normative">
+<clause id="_5b371df8-0b15-4eaf-db0a-397a992d82e9" obligation="normative">
 <title id="_22c945e0-9c00-ace7-36a3-43a9201e4e2a">Federation, fixes and tooling</title>
 <clause id="_7842a6a4-63c7-b2ec-421f-4f9c22ad9faf" obligation="normative">
 <title id="_575f3f60-b470-241b-7be9-f7b826fcee29">Federation negotiation and profile trust</title>
@@ -2154,11 +2154,11 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <p id="_aeb7ea93-e856-2ecc-931a-d3f2b3aa887d"><tt>precono-lsp</tt> is a stdio JSON-RPC 2.0 Language Server Protocol 3.18 server. It advertises UTF-16 position encoding, incremental document sync (<tt>TextDocumentSyncKind.Incremental</tt>), quickfix code actions and <tt>diagnosticProvider</tt> with workspace diagnostics. It supports <tt>initialize</tt>, <tt>shutdown</tt>, <tt>exit</tt>, <tt>textDocument/didOpen</tt>/<tt>didChange</tt>/<tt>didClose</tt> (applying full or incremental UTF-16 range changes),  <tt>textDocument/codeAction</tt> (quickfix  <tt>WorkspaceEdit</tt> changes built from <tt>Diagnostic.fix.edits</tt>, with <tt>isPreferred</tt> for <tt>safe</tt> fixes), pull diagnostics (<tt>textDocument/diagnostic</tt> and <tt>workspace/diagnostic</tt>, returning full reports with JSON-pointer source ranges, parse errors at their line/column,  <tt>code</tt> equal to the schema keyword,  <tt>codeDescription</tt> linking to the schema reference and  <tt>data: {pointer, keyword}</tt>) and pushes <tt>textDocument/publishDiagnostics</tt> for clients without pull support. The <tt>precono-vscode</tt> extension is a client for it and publishes its VSIX on release.</p>
 </clause>
 
-<clause id="_f8dda798-7bc6-ec68-4e5d-2247e168c641" obligation="normative">
+<clause id="_3d8a0cd2-b83a-e929-caec-6969ce27dbcc" obligation="normative">
 <title id="_eaa67ef7-e112-c8c2-502f-b3510d7729ea">Model Context Protocol server</title>
 <p id="_94316f29-09cb-68c1-98d7-c16a8dcffac7"><tt>precono-mcp</tt> is a stdio Model Context Protocol server. It supports the stateless MCP 2026-07-28 revision and legacy clients:</p>
 
-<ul id="_7280c442-43cf-2021-6d39-014de0c6662b"><li><p id="_8bfd8fd1-654e-bf8b-fd24-a13262c085a9">Modern requests may call <tt>server/discover</tt>, which returns <tt>supportedVersions: ["2026-07-28"]</tt>, <tt>capabilities</tt> (<tt>tools</tt>, <tt>resources</tt>), <tt>instructions</tt>, <tt>ttlMs</tt>, <tt>cacheScope: "public"</tt> and <tt>_meta["io.modelcontextprotocol/serverInfo"]</tt>. Requests carrying a <tt>_meta</tt> <tt>io.modelcontextprotocol/protocolVersion</tt> are modern; an unsupported version returns JSON-RPC error  <tt>-32022</tt> with <tt>data.supported</tt> and <tt>data.requested</tt>. Modern results include <tt>resultType: "complete"</tt>; cacheable results (<tt>server/discover</tt>, <tt>tools/list</tt>, <tt>resources/list</tt>, <tt>resources/read</tt>, <tt>resources/templates/list</tt>) include <tt>ttlMs</tt> and <tt>cacheScope</tt>.</p>
+<ul id="_1725ecf1-1444-1f9c-8c38-281fbffeb129"><li><p id="_8bfd8fd1-654e-bf8b-fd24-a13262c085a9">Modern requests may call <tt>server/discover</tt>, which returns <tt>supportedVersions: ["2026-07-28"]</tt>, <tt>capabilities</tt> (<tt>tools</tt>, <tt>resources</tt>), <tt>instructions</tt>, <tt>ttlMs</tt>, <tt>cacheScope: "public"</tt> and <tt>_meta["io.modelcontextprotocol/serverInfo"]</tt>. Requests carrying a <tt>_meta</tt> <tt>io.modelcontextprotocol/protocolVersion</tt> are modern; an unsupported version returns JSON-RPC error  <tt>-32022</tt> with <tt>data.supported</tt> and <tt>data.requested</tt>. Modern results include <tt>resultType: "complete"</tt>; cacheable results (<tt>server/discover</tt>, <tt>tools/list</tt>, <tt>resources/list</tt>, <tt>resources/read</tt>, <tt>resources/templates/list</tt>) include <tt>ttlMs</tt> and <tt>cacheScope</tt>.</p>
 </li>
 <li><p id="_120fcc4b-8fb0-645b-aa0d-2a94e3590315">Legacy clients use <tt>initialize</tt> (protocol versions 2024-11-05, 2025-03-26, 2025-06-18 or 2025-11-25),  <tt>notifications/initialized</tt> and <tt>ping</tt>; legacy results omit  <tt>resultType</tt> and cache fields.</p>
 </li>
@@ -2166,7 +2166,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </li>
 <li><p id="_f07fbb57-0b23-f9f7-53b5-94a44480360e">Resources are exposed at <tt>precono://schema/0.3/&lt;target&gt;</tt> for every embedded schema, vocabulary and manifest target via  <tt>resources/list</tt>, <tt>resources/read</tt> and <tt>resources/templates/list</tt>; unknown resources return JSON-RPC error  <tt>-32602</tt>.</p>
 </li>
-<li><p id="_ee2edd1d-4b57-ccad-bdda-761b97247f62">Distribution: the binary ships in crate installations and release archives, as the OCI image  <tt>ghcr.io/precono/precono-mcp</tt> (labelled <tt>io.modelcontextprotocol.server.name=io.github.precono/precono-mcp</tt>), and the MCP Registry manifest  <tt>server.json</tt> (name <tt>io.github.precono/precono-mcp</tt>) is published with GitHub OIDC on release.</p>
+<li><p id="_e7e313ce-1bc4-3606-25d0-876cde3cd4bc">Distribution: the binary ships in crate installations and release archives, as the universal MCPB bundle  <tt>precono-mcp-&lt;version&gt;.mcpb</tt> (macOS, Linux and Windows binaries behind a Node launcher) attached to each GitHub release, and as the OCI image  <tt>ghcr.io/precono/precono-mcp</tt> (labelled <tt>io.modelcontextprotocol.server.name=io.github.precono/precono-mcp</tt>). The MCP Registry manifest  <tt>server.json</tt> (name <tt>io.github.precono/precono-mcp</tt>) publishes the MCPB package and is published with GitHub OIDC after each release.</p>
 </li>
 </ul>
 </clause>
