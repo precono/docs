@@ -160,6 +160,9 @@ documents and passes the same conformance vectors from
   `https://www.precono.org/schema/`), and the JSON-LD vocabulary at
   `https://www.precono.org/ns/0.3/` (`context.jsonld`, `ontology.jsonld`,
   `ontology.ttl`), matching the `$id` and `@vocab` IRIs of schema 0.3.0.
+  The hosted profile index at
+  `https://www.precono.org/schema/0.3/profiles/index.json` lists each
+  published profile with its `profile_digest`.
 * *Additive-only compatibility check.* `scripts/check_compat.rb` in
   precono-schema compares a candidate schema against the base revision and
   fails CI on any change that violates the additive change policy.
@@ -1207,6 +1210,11 @@ Every runtime ships a `precono` command-line interface:
   prints one embedded schema, enums, dictionary or manifest document
   (exit `2` on an unknown name).
 * `precono version` and `precono --version` print the runtime version.
+* `precono migrate FILE` prints the canonical JSON of a schema 0.3.0 migration
+  of a 0.1/0.2 document.
+* `precono fix [--unsafe] [--in-place] DIAGNOSTICS_FILE ARTIFACT_FILE...`
+  applies machine-applicable fix edits to the given artifact files, printing
+  the canonical JSON result and rewriting changed files with `--in-place`.
 
 `precono validate FILE` detects the document target of a file by this rule,
 in order:
@@ -1241,12 +1249,24 @@ remains the fleet-tier sink.
   escalation applied to emitted diagnostics, expiring suppressions,
   deterministic sampling, routing to the sinks named in routing rules and a
   run-wide `budget.max`. Dropped messages are counted in the stderr summary
-  `preconod: policy: <emitted> emitted, <dropped> dropped (...)`.
+  `preconod: policy: <emitted> emitted, <dropped> dropped (...)`. The policy
+  file is re-read automatically when its contents change; an invalid reload
+  reports `preconod: policy: reload failed` and keeps the last valid policy.
+* `--dry-run` evaluates policy and dedupe and reports counts without writing
+  to sinks (sink files are not opened or truncated).
+* `--explain` prints one deterministic decision line per message on stderr
+  (`preconod: explain: <label> drop reason=<reason>` or
+  `emit reason=<reason> sinks=<sinks> severity=<severity>`).
+* `--metrics-json FILE` writes a final JSON summary (`received`, `emitted`,
+  `dropped`, `by_reason`, `input_errors`, `sink_errors`).
 * `--sink URI` is repeatable and fans out to `text://stdout|stderr|<path>`,
   `jsonl://stdout|stderr|<path>`, `sarif://stdout|stderr|<path>`,
-  `otlp://stdout|stderr|<path>` and `otlp-http://HOST:PORT[/path]` (default
+  `otlp://stdout|stderr|<path>`, `otlp-http://HOST:PORT[/path]` (default
   path `/v1/logs`), which POSTs OTLP JSON logs over HTTP/1.1 with
-  `Content-Type: application/json` (plain HTTP; no TLS). Non-2xx HTTP
+  `Content-Type: application/json`, and `otlp-proto://HOST:PORT[/path]`,
+  which POSTs a proto3 `ExportLogsServiceRequest` with
+  `Content-Type: application/x-protobuf` and schema URL
+  `https://precono.org/schema/0.3/` (plain HTTP; no TLS). Non-2xx HTTP
   responses are reported on stderr and cause exit `1`. When a policy routing
   rule matches, its sinks are used; otherwise the explicit `--sink` flags
   apply. Default `text://stdout`.
@@ -1895,6 +1915,93 @@ the normative OTLP projection above (`severity` to `severityNumber` and
 lossless: any Precono field with no OCSF counterpart goes into the OCSF
 `unmapped` map or `additional_fields` rather than being dropped.
 
+== Federation, fixes and tooling
+
+=== Federation negotiation and profile trust
+
+* *Schema-version negotiation.* `negotiate_schema(offered, supported)` takes
+  arrays of schema-version strings. Entries not matching `MAJOR.MINOR.PATCH`
+  are ignored; compatibility is by `MAJOR.MINOR`; the result is the numerically
+  highest common `<major>.<minor>` formatted `"<major>.<minor>"` (`0.10` >
+  `0.9`), or `null` when none overlaps.
+* *Profile trust.* `profile_trust(profile, trusted_keys, revoked_keyids)`
+  evaluates a profile against pinned `keyid -> profile_digest` entries and a
+  revoked-key list, returning `unsigned` (no signature), `revoked`,
+  `unknown_key`, `digest_mismatch` (case-insensitive comparison) or `trusted`,
+  in that precedence. Cryptographic verification is performed by the host; the
+  pinned `profile_digest` is the trust anchor. The hosted profile index at
+  `https://www.precono.org/schema/0.3/profiles/index.json` lists every
+  published profile with its digest.
+* *Compatibility policy.* `COMPATIBILITY.md` in precono-schema states the
+  additive change policy, the `scripts/check_compat.rb` enforcement and the
+  deprecation cycle.
+
+=== Machine-applicable fix applier
+
+`apply_fixes(sources, diagnostics, unsafe = false)` applies the `fix.edits` of
+diagnostics to a map of artifact string to source text and returns
+`{"sources": ..., "applied": n, "skipped": n}`. Edits are processed in
+diagnostic and edit order; only `safe` fixes apply by default (`unsafe` fixes
+when the flag is true; `manual` never). An edit is applied when its `location`
+has an `artifact` present in `sources` and an offset `range` (`start.offset`,
+`end.offset` in Unicode scalar values, `0 <= start <= end <= text length`);
+line/column-only ranges are skipped; an absent or empty `replacement` deletes
+the range; an edit overlapping an already accepted edit (`start < other.end &&
+other.start < end` or `start == other.start`) is skipped. The CLI command
+`precono fix [--unsafe] [--in-place] DIAGNOSTICS_FILE ARTIFACT_FILE...` prints
+the canonical JSON result and with `--in-place` rewrites changed artifacts.
+
+=== Agent context projection
+
+`to_agent_context(diagnostics, budget = null)` returns deterministic text for
+agent workflows: a header `precono diagnostics: <shown> of <total>`, then one
+block per diagnostic in input order -- `- [<severity>] <code>: <message>`,
+optional `  at <artifact><position>` (line:column or `+offset`; artifact or
+`<unknown>`) and optional `  fix(<applicability>)` with rationale. CR/LF in
+messages become spaces. With a `budget`, the shown count is the largest `k`
+whose rendered text fits `ceil(Unicode scalar length / 4)` tokens per block.
+
+=== Schema migration
+
+`migrate(document)` deep-copies and migrates schema 0.1/0.2 documents to
+0.3.0: objects with `schema_version` matching `^0\.[12]\.[0-9]+$` become
+`0.3.0`; Location objects (values of `location` members at any depth, or a
+document root that is a location) map `document` -> `artifact`, `element_id`
+-> `pointer` plus `pointer_scheme: "element-id"`, `span` `{start, end}` ->
+`range` offsets, and `line`/`column` -> point `range`, removing the legacy
+keys. `precono migrate FILE` prints the canonical JSON of the migrated
+document.
+
+=== CI-native outputs
+
+* `to_github_annotations(diagnostics)` -- one workflow command line per
+  diagnostic (`error`/`warning`/`notice`) with `file`, `line`, `col` and
+  `title` properties and escaped message/property text.
+* `to_junit(diagnostics)` -- JUnit XML with one `<testcase>` per diagnostic
+  (`<failure>` for errors, `<skipped>` otherwise).
+* `to_checkstyle(diagnostics)` -- Checkstyle XML with one `<file>` and one
+  `<error>` per diagnostic.
+* `to_codeclimate(diagnostics)` -- RFC 8785 canonical JSON array of Code
+  Climate issues with `content_key` fingerprints.
+
+=== Reference language server
+
+`precono-lsp` is a stdio JSON-RPC 2.0 Language Server Protocol server. It
+supports `initialize` (full document sync, code action provider), `shutdown`,
+`exit`, `textDocument/didOpen`/`didChange`/`didClose` (publishing validation
+diagnostics for JSON documents using the canonical CLI document target) and
+`textDocument/codeAction` (quickfix `WorkspaceEdit` changes built from
+`Diagnostic.fix.edits`). The `precono-vscode` extension is a client for it.
+
+=== OTLP protobuf export
+
+The OTLP logs projection can be encoded as a proto3
+`ExportLogsServiceRequest` (`otlp_protobuf`); `preconod` exposes this via the
+`otlp-proto://HOST:PORT[/path]` sink (`Content-Type:
+application/x-protobuf`). Exported resource logs carry the schema URL
+`https://precono.org/schema/0.3/` and carry the same log records as `to_otlp`.
+The `otlp-http://` sink remains OTLP/HTTP JSON.
+
 == Security posture
 
 Precono processes untrusted input: messages, profiles, registries, policies
@@ -1941,16 +2048,30 @@ runtime runs every vector:
   attestations, code resolution and profile descriptions;
 * *policy*: golden `evaluate_policy` and `apply_policy` decisions;
 * *stream*: golden `encode_stream`, `decode_stream`, `sink_from_env` and
-  `correlation_id_from_env` results.
+  `correlation_id_from_env` results;
+* *federation*: golden `negotiate_schema` and `profile_trust` results;
+* *fixes*: golden `apply_fixes` results (safe/unsafe/manual applicability,
+  conflicts, Unicode scalar offsets);
+* *agent*: golden `to_agent_context` outputs including token budgets;
+* *migrate*: golden schema migration outputs;
+* *ci_outputs*: golden GitHub Actions annotation, JUnit XML, Checkstyle XML
+  and Code Climate JSON outputs.
 
 Beyond the shared vectors, precono-testsuite CI runs independent-engine
 checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors
 are re-validated with Python `jsonschema` and with `ajv` (draft 2020-12),
-projection goldens are structurally checked, and the JSON-LD vocabulary is
-expanded with `pyld`. A seeded cross-runtime differential fuzz harness
-(`scripts/differential_fuzz.py`) runs `validate` and `canonicalize` through
-the Ruby, Rust, Python and TypeScript CLIs and requires identical exit codes,
-normalized error sets and canonical output.
+projection goldens are structurally checked and SARIF outputs are validated
+against the official OASIS SARIF 2.1.0 JSON Schema (checksum-pinned), and the
+JSON-LD vocabulary is expanded with `pyld`. A seeded cross-runtime
+differential fuzz harness (`scripts/differential_fuzz.py`) runs `validate`
+and `canonicalize` through the Ruby, Rust, Python and TypeScript CLIs and
+requires identical exit codes, normalized error sets and canonical output;
+`scripts/benchmark.py` enforces generous per-invocation time budgets across
+the same CLIs; and `scripts/conformance_cli.py` lets any Precono-compatible
+CLI self-certify against the shared vectors. Runtime CI additionally runs
+property-invariant fuzz smoke tests (validation totality, canonical JSON and
+migration idempotence, fix-applier totality) and uploads generated API
+reference artifacts.
 
 === Runtimes
 
@@ -1959,16 +2080,18 @@ normalized error sets and canonical output.
 | Repository | Role
 | `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
 | `precono-testsuite` | Cross-runtime JSON conformance vectors.
-| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, and the optional `preconod` local aggregator binary.
+| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, the `preconod` local aggregator and the `precono-lsp` language server binaries.
 | `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
 | `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
 | `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite, and the `precono/browser` entry.
+| `precono-go` | Go package (`precono`, Go >= 1.22): stdlib-only models, validation, CLI and full conformance suite.
+| `precono-vscode` | VS Code extension: LSP client for `precono-lsp` with diagnostics and fix code actions.
 | `precono.github.io` | Website.
 |===
 
 Each runtime also ships the `precono` command-line interface (`validate`,
-`canonicalize`, `collect --merge`, `schema [NAME]` and `version` /
-`--version`). The TypeScript package additionally exposes a browser/edge
+`canonicalize`, `collect --merge`, `schema [NAME]`, `version` / `--version`,
+`migrate` and `fix`). The TypeScript package additionally exposes a browser/edge
 entry, `precono/browser`: the same core API with the 0.3.0 schema documents
 embedded at build time and no Node built-ins in the module graph -- hashing
 uses Web Crypto when available with a pure TypeScript SHA-256 fallback.
