@@ -2108,7 +2108,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </clause>
 </clause>
 
-<clause id="_d74c9f1e-e190-51df-ea0b-b6d65f68bb78" obligation="normative">
+<clause id="_81075ac6-9b59-823b-1d4d-c9f3baa69bc0" obligation="normative">
 <title id="_22c945e0-9c00-ace7-36a3-43a9201e4e2a">Federation, fixes and tooling</title>
 <clause id="_7842a6a4-63c7-b2ec-421f-4f9c22ad9faf" obligation="normative">
 <title id="_575f3f60-b470-241b-7be9-f7b826fcee29">Federation negotiation and profile trust</title>
@@ -2149,29 +2149,51 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </ul>
 </clause>
 
-<clause id="_5b2fedb9-8e02-5847-7e07-bb5b41e7f75d" obligation="normative">
+<clause id="_d13d4d40-b524-f1ae-9b26-102c1a1d2845" obligation="normative">
 <title id="_36255eed-0054-93b3-9d65-add9a0caf0a3">Reference language server</title>
-<p id="_27e88170-9c9a-78ac-ad2f-6eb784591910"><tt>precono-lsp</tt> is a stdio JSON-RPC 2.0 Language Server Protocol server. It supports  <tt>initialize</tt> (full document sync, code action provider), <tt>shutdown</tt>, <tt>exit</tt>, <tt>textDocument/didOpen</tt>/<tt>didChange</tt>/<tt>didClose</tt> (publishing validation diagnostics for JSON documents using the canonical CLI document target) and <tt>textDocument/codeAction</tt> (quickfix <tt>WorkspaceEdit</tt> changes built from <tt>Diagnostic.fix.edits</tt>). The <tt>precono-vscode</tt> extension is a client for it.</p>
+<p id="_aeb7ea93-e856-2ecc-931a-d3f2b3aa887d"><tt>precono-lsp</tt> is a stdio JSON-RPC 2.0 Language Server Protocol 3.18 server. It advertises UTF-16 position encoding, incremental document sync (<tt>TextDocumentSyncKind.Incremental</tt>), quickfix code actions and <tt>diagnosticProvider</tt> with workspace diagnostics. It supports <tt>initialize</tt>, <tt>shutdown</tt>, <tt>exit</tt>, <tt>textDocument/didOpen</tt>/<tt>didChange</tt>/<tt>didClose</tt> (applying full or incremental UTF-16 range changes),  <tt>textDocument/codeAction</tt> (quickfix  <tt>WorkspaceEdit</tt> changes built from <tt>Diagnostic.fix.edits</tt>, with <tt>isPreferred</tt> for <tt>safe</tt> fixes), pull diagnostics (<tt>textDocument/diagnostic</tt> and <tt>workspace/diagnostic</tt>, returning full reports with JSON-pointer source ranges, parse errors at their line/column,  <tt>code</tt> equal to the schema keyword,  <tt>codeDescription</tt> linking to the schema reference and  <tt>data: {pointer, keyword}</tt>) and pushes <tt>textDocument/publishDiagnostics</tt> for clients without pull support. The <tt>precono-vscode</tt> extension is a client for it and publishes its VSIX on release.</p>
 </clause>
 
-<clause id="_2ca1f35a-ac12-dac9-f2c6-329fd3a0db4c" obligation="normative">
-<title id="_6f320c80-06f0-7c1b-9676-1ecc22847ac9">OTLP protobuf export</title>
-<p id="_cfd99ffe-ab09-9f9e-17e5-65eddf84312b">The OTLP logs projection can be encoded as a proto3 <tt>ExportLogsServiceRequest</tt> (<tt>otlp_protobuf</tt>); <tt>preconod</tt> exposes this via the <tt>otlp-proto://HOST:PORT[/path]</tt> sink (<tt>Content-Type: application/x-protobuf</tt>). Exported resource logs carry the schema URL <tt><link target="https://precono.org/schema/0.3/"/></tt> and carry the same log records as <tt>to_otlp</tt>. The  <tt>otlp-http://</tt> sink remains OTLP/HTTP JSON.</p>
+<clause id="_f8dda798-7bc6-ec68-4e5d-2247e168c641" obligation="normative">
+<title id="_eaa67ef7-e112-c8c2-502f-b3510d7729ea">Model Context Protocol server</title>
+<p id="_94316f29-09cb-68c1-98d7-c16a8dcffac7"><tt>precono-mcp</tt> is a stdio Model Context Protocol server. It supports the stateless MCP 2026-07-28 revision and legacy clients:</p>
+
+<ul id="_7280c442-43cf-2021-6d39-014de0c6662b"><li><p id="_8bfd8fd1-654e-bf8b-fd24-a13262c085a9">Modern requests may call <tt>server/discover</tt>, which returns <tt>supportedVersions: ["2026-07-28"]</tt>, <tt>capabilities</tt> (<tt>tools</tt>, <tt>resources</tt>), <tt>instructions</tt>, <tt>ttlMs</tt>, <tt>cacheScope: "public"</tt> and <tt>_meta["io.modelcontextprotocol/serverInfo"]</tt>. Requests carrying a <tt>_meta</tt> <tt>io.modelcontextprotocol/protocolVersion</tt> are modern; an unsupported version returns JSON-RPC error  <tt>-32022</tt> with <tt>data.supported</tt> and <tt>data.requested</tt>. Modern results include <tt>resultType: "complete"</tt>; cacheable results (<tt>server/discover</tt>, <tt>tools/list</tt>, <tt>resources/list</tt>, <tt>resources/read</tt>, <tt>resources/templates/list</tt>) include <tt>ttlMs</tt> and <tt>cacheScope</tt>.</p>
+</li>
+<li><p id="_120fcc4b-8fb0-645b-aa0d-2a94e3590315">Legacy clients use <tt>initialize</tt> (protocol versions 2024-11-05, 2025-03-26, 2025-06-18 or 2025-11-25),  <tt>notifications/initialized</tt> and <tt>ping</tt>; legacy results omit  <tt>resultType</tt> and cache fields.</p>
+</li>
+<li><p id="_9fbe31c4-581b-3be7-9c48-e26760b478fd">Tools are listed in deterministic name order: <tt>precono_agent_context</tt>, <tt>precono_canonicalize</tt>, <tt>precono_ci_format</tt>, <tt>precono_fix</tt>, <tt>precono_migrate</tt>, <tt>precono_negotiate_schema</tt>, <tt>precono_profile_trust</tt>, <tt>precono_schema</tt> and <tt>precono_validate</tt>. Each declares JSON Schema 2020-12  <tt>inputSchema</tt>/<tt>outputSchema</tt> and read-only tool annotations; tool execution errors are returned as  <tt>CallToolResult</tt> with <tt>isError: true</tt>, while unknown tools return JSON-RPC error <tt>-32602</tt>. <tt>precono_validate</tt> uses canonical CLI document-target detection (or an explicit  <tt>target</tt>, including <tt>profile</tt>) and returns <tt>{valid, target, errors: [{pointer, keyword, message}]}</tt>. The remaining tools are pure in-memory computations over values; no files are read or written.</p>
+</li>
+<li><p id="_f07fbb57-0b23-f9f7-53b5-94a44480360e">Resources are exposed at <tt>precono://schema/0.3/&lt;target&gt;</tt> for every embedded schema, vocabulary and manifest target via  <tt>resources/list</tt>, <tt>resources/read</tt> and <tt>resources/templates/list</tt>; unknown resources return JSON-RPC error  <tt>-32602</tt>.</p>
+</li>
+<li><p id="_ee2edd1d-4b57-ccad-bdda-761b97247f62">Distribution: the binary ships in crate installations and release archives, as the OCI image  <tt>ghcr.io/precono/precono-mcp</tt> (labelled <tt>io.modelcontextprotocol.server.name=io.github.precono/precono-mcp</tt>), and the MCP Registry manifest  <tt>server.json</tt> (name <tt>io.github.precono/precono-mcp</tt>) is published with GitHub OIDC on release.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_43d9cc48-8351-a78b-7092-dd5ae51aedf5" obligation="normative">
+<title id="_ba64f4c6-8e84-9d3f-38d1-4bbac97bf62b">SARIF 2.1.0 ingestion</title>
+<p id="_cc472d2d-d087-852a-57e4-74fc627e146a"><tt>from_sarif(sarif)</tt> converts a SARIF 2.1.0 log object, or an array of logs, into a Precono Diagnostics payload <tt>{"schema_version": "0.3.0", "diagnostics": [...]}</tt>. Non-object entries and logs without a  <tt>runs</tt> array contribute nothing. Source is normalized from <tt>run.tool.driver.name</tt> (fallback <tt>sarif</tt>): lowercase ASCII alphanumerics, runs of other characters collapsed to  <tt>_</tt>, trimmed, with <tt>sarif_</tt> prefixed when the result is empty or does not start with a lowercase letter. Code is normalized from  <tt>result.ruleId</tt>, else <tt>rules[result.ruleIndex].id</tt>, else <tt>SARIF_UNKNOWN</tt> using the uppercase equivalent, with <tt>SARIF_</tt> prefixed when needed; when the raw rule id differs from the code, <tt>metadata.sarif_rule_id</tt> preserves it. Results of kind <tt>pass</tt> or <tt>notApplicable</tt> are skipped. Severity maps from <tt>result.level</tt>, else the rule’s  <tt>defaultConfiguration.level</tt>, else <tt>warning</tt> (<tt>error</tt> → <tt>error</tt>, <tt>warning</tt> → <tt>warning</tt>, <tt>note</tt> → <tt>info</tt>, <tt>none</tt> → <tt>hint</tt>, unknown → <tt>warning</tt>). Message is the first non-empty of <tt>result.message.text</tt>, <tt>result.message.markdown</tt>, <tt>rule.shortDescription.text</tt>, <tt>rule.shortDescription.markdown</tt> and the code. The first location maps <tt>artifactLocation.uri</tt> to <tt>artifact</tt> and <tt>region</tt> (<tt>startLine</tt>, <tt>startColumn</tt>, <tt>endLine</tt>, <tt>endColumn</tt>) to a <tt>range</tt>; a non-empty <tt>result.suppressions</tt> array sets <tt>status: "suppressed"</tt>; <tt>relatedLocations</tt> map to  <tt>related</tt>; the first <tt>fixes</tt> entry maps to an <tt>unsafe</tt> fix with a rationale from its description and edits from replacements with a valid <tt>deletedRegion</tt> and non-empty artifact URI (empty inserted text omitted the replacement).</p>
+</clause>
+
+<clause id="_6784ff8c-7884-4247-3aec-a2cf85c8d24b" obligation="normative">
+<title id="_e68194c9-cc0f-03b3-438d-dd7e3d946285">OTLP protobuf export</title>
+<p id="_cbbb658c-c6a9-52fb-0d40-2dbf572729ce">The OTLP logs projection can be encoded as a proto3 <tt>ExportLogsServiceRequest</tt> (<tt>otlp_protobuf</tt>); <tt>preconod</tt> exposes this via the <tt>otlp-proto://HOST:PORT[/path]</tt> sink (<tt>Content-Type: application/x-protobuf</tt>). Exported resource logs carry the schema URL <tt><link target="https://precono.org/schema/0.3/"/></tt> and carry the same log records as <tt>to_otlp</tt>. The  <tt>otlp-http://</tt> sink remains OTLP/HTTP JSON.</p>
 </clause>
 </clause>
 
-<clause id="_d49442ae-35ee-5e55-35fb-b75b8c5d723c" obligation="normative">
+<clause id="_a5f38863-935e-e365-e6e9-70975436fd4b" obligation="normative">
 <title id="_93694fc0-a90e-b6e0-068f-6df9c45be6b1">Security posture</title>
-<p id="_d8034096-ddc2-aa16-75a6-423e2892facd">Precono processes untrusted input: messages, profiles, registries, policies and streams are untrusted JSON data. Validation, parsing and evaluation never execute code and perform no I/O beyond reading the given files and writing to the configured output sinks. Each runtime ships a  <tt>SECURITY.md</tt> describing its threat model and scope; vulnerabilities are reported privately through GitHub private vulnerability reporting and never as public issues. The command-line tools perform no network transport except explicit  <tt>otlp-http://</tt> sinks, which use plain HTTP without TLS (terminate TLS in front of the receiver or on the OpenTelemetry Collector). Each runtime includes deterministic fuzz smoke tests over random JSON input in addition to the conformance vectors.</p>
+<p id="_a04b37d6-2da9-ce84-df66-2f2bb0112e1d">Precono processes untrusted input: messages, profiles, registries, policies and streams are untrusted JSON data. Validation, parsing and evaluation never execute code and perform no I/O beyond reading the given files and writing to the configured output sinks. The  <tt>precono-mcp</tt> tools operate on JSON values in memory and never read or write files;  <tt>precono-lsp</tt> reads artifact files referenced by  <tt>Diagnostic.fix.edits</tt> to convert offsets to LSP ranges. Each runtime ships a  <tt>SECURITY.md</tt> describing its threat model and scope; vulnerabilities are reported privately through GitHub private vulnerability reporting and never as public issues. The command-line tools perform no network transport except explicit  <tt>otlp-http://</tt> sinks, which use plain HTTP without TLS (terminate TLS in front of the receiver or on the OpenTelemetry Collector). Each runtime includes deterministic fuzz smoke tests over random JSON input in addition to the conformance vectors.</p>
 </clause>
 
-<clause id="_fea48c2d-a135-ffd6-8261-1acf94c88fd6" obligation="normative">
+<clause id="_8da34862-d548-a011-e472-6f232c315bf1" obligation="normative">
 <title id="_80661233-b3c1-0e7d-ca11-cb9a2c07ad75">Conformance</title>
-<clause id="_e6d3aa17-23de-718b-6022-9652eebb0672" obligation="normative">
+<clause id="_12c54f65-a9d2-ba37-2020-fd1ba5f189e9" obligation="normative">
 <title id="_b7057722-dc86-38e0-1e12-9e210dea7799">Tests</title>
-<p id="_dc375528-238e-4fc5-1d0b-a0392496094f">The conformance testsuite (precono-testsuite) holds shared JSON vectors: <tt>valid.json</tt>, <tt>invalid.json</tt>, <tt>roundtrip.json</tt>, <tt>unmapped.json</tt>, <tt>enums.json</tt>, <tt>profiles.json</tt>, <tt>jsonld.json</tt>, <tt>canonical.json</tt>, <tt>projections.json</tt>, <tt>derived.json</tt>, <tt>policy.json</tt> and <tt>stream.json</tt>. Every runtime runs every vector:</p>
+<p id="_7fd8b41f-9682-d0df-240e-9c16e93f3e26">The conformance testsuite (precono-testsuite) holds shared JSON vectors: <tt>valid.json</tt>, <tt>invalid.json</tt>, <tt>roundtrip.json</tt>, <tt>unmapped.json</tt>, <tt>enums.json</tt>, <tt>profiles.json</tt>, <tt>jsonld.json</tt>, <tt>canonical.json</tt>, <tt>projections.json</tt>, <tt>derived.json</tt>, <tt>policy.json</tt> and <tt>stream.json</tt>. Every runtime runs every vector:</p>
 
-<ul id="_2d6550d2-ab3b-b547-d229-02fdca41a131"><li><p id="_5fd93b27-3407-33e6-dc27-d64f9724a1b1"><strong>valid</strong>: input validates and parses;</p>
+<ul id="_fa5bbad6-9454-1e2c-4f3b-fded95460977"><li><p id="_5fd93b27-3407-33e6-dc27-d64f9724a1b1"><strong>valid</strong>: input validates and parses;</p>
 </li>
 <li><p id="_9e212b0c-f7bf-78f8-2ac7-417f4455d4f2"><strong>invalid</strong>: input fails validation with the listed (pointer, keyword) pairs and parse fails;</p>
 </li>
@@ -2203,42 +2225,51 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </li>
 <li><p id="_50793bff-53e9-288f-2aa5-ad39ad2a74e0"><strong>migrate</strong>: golden schema migration outputs;</p>
 </li>
-<li><p id="_da435597-d2c9-8b44-b6bb-5eb308db7cdf"><strong>ci_outputs</strong>: golden GitHub Actions annotation, JUnit XML, Checkstyle XML and Code Climate JSON outputs.</p>
+<li><p id="_feba8ed0-e880-bafc-c4f7-c5cf3fd85172"><strong>ci_outputs</strong>: golden GitHub Actions annotation, JUnit XML, Checkstyle XML and Code Climate JSON outputs;</p>
+</li>
+<li><p id="_8dadff42-5eb4-f85c-477c-f6d029836cf9"><strong>sarif_import</strong>: golden <tt>from_sarif</tt> conversion of SARIF 2.1.0 logs (severity/kind mapping, identifier normalization, locations, fixes, related locations, suppressions, multiple runs and logs).</p>
 </li>
 </ul>
-
-<p id="_2d5c13ef-9b51-c977-6e9a-ec5859161081">Beyond the shared vectors, precono-testsuite CI runs independent-engine checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors are re-validated with Python  <tt>jsonschema</tt> and with <tt>ajv</tt> (draft 2020-12), projection goldens are structurally checked and SARIF outputs are validated against the official OASIS SARIF 2.1.0 JSON Schema (checksum-pinned), and the JSON-LD vocabulary is expanded with  <tt>pyld</tt>. A seeded cross-runtime differential fuzz harness (<tt>scripts/differential_fuzz.py</tt>) runs <tt>validate</tt> and  <tt>canonicalize</tt> through the Ruby, Rust, Python and TypeScript CLIs and requires identical exit codes, normalized error sets and canonical output; <tt>scripts/benchmark.py</tt> enforces generous per-invocation time budgets across the same CLIs; and  <tt>scripts/conformance_cli.py</tt> lets any Precono-compatible CLI self-certify against the shared vectors. Runtime CI additionally runs property-invariant fuzz smoke tests (validation totality, canonical JSON and migration idempotence, fix-applier totality) and uploads generated API reference artifacts.</p>
 </clause>
 
-<clause id="_0919777f-a89c-1bb5-2664-1cf7b5dbbf70" obligation="normative">
-<title id="_4327071b-ae26-9212-5feb-4329e1627747">Runtimes</title>
-<table id="_1c9049f7-cdc5-c2a2-d7f3-d5583327e03d"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_9625a153-96ae-9e09-3826-ea5696dc5c94"><th id="_76e94e5e-5c53-0c35-b45f-4aec8cb0d07e" valign="top" align="left">Repository</th>
-<th id="_9b1b1343-5ca2-5b7c-58e2-a9a825495086" valign="top" align="left">Role</th>
+<clause id="_27b026c6-3886-5a05-d0d8-3693fbdd1104" obligation="normative">
+<title id="_71a6f7ba-de86-3830-576a-1b1c5965915f">Adoption assets</title>
+<p id="_ce258961-4c7a-ae19-e1af-b70df7eeb8cb">The public site (<tt>precono.github.io</tt>) hosts an interactive playground (<tt>/playground/</tt>) powered by the TypeScript browser entry, <tt>/llms.txt</tt> and <tt>/llms-full.txt</tt> agent guides, and a standards radar (<tt>/radar/</tt> plus <tt>/radar.json</tt>) tracking MCP 2026-07-28, LSP 3.18, SARIF 2.2, OpenTelemetry GenAI/MCP semantic conventions, Agent Skills and Agent Client Protocol. The <tt>precono-skills</tt> repository ships an Agent Skill (<tt>skills/precono/SKILL.md</tt>) for agent platforms.</p>
+
+<p id="_5c851b7e-1646-aba1-8fb2-bb0c45a797e6">Beyond the shared vectors, precono-testsuite CI runs independent-engine checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors are re-validated with Python  <tt>jsonschema</tt> and with <tt>ajv</tt> (draft 2020-12), projection goldens are structurally checked and SARIF outputs are validated against the official OASIS SARIF 2.1.0 JSON Schema (checksum-pinned), and the JSON-LD vocabulary is expanded with  <tt>pyld</tt>. A seeded cross-runtime differential fuzz harness (<tt>scripts/differential_fuzz.py</tt>) runs <tt>validate</tt> and  <tt>canonicalize</tt> through the Ruby, Rust, Python and TypeScript CLIs and requires identical exit codes, normalized error sets and canonical output; <tt>scripts/benchmark.py</tt> enforces generous per-invocation time budgets across the same CLIs; and  <tt>scripts/conformance_cli.py</tt> lets any Precono-compatible CLI self-certify against the shared vectors. Runtime CI additionally runs property-invariant fuzz smoke tests (validation totality, canonical JSON and migration idempotence, fix-applier totality) and uploads generated API reference artifacts.</p>
+</clause>
+
+<clause id="_e6a94032-5b7b-275b-7c91-d45242c6b00b" obligation="normative">
+<title id="_bd6e5f65-f827-2de6-4af9-5e0d9aa2e5c9">Runtimes</title>
+<table id="_fa8ff080-fcc7-3141-2520-3c8aa00e2edd"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_902b5df1-af81-e2be-9314-b270db8303a3"><th id="_60a13ee6-b212-8e16-0df4-495dab4a7ca4" valign="top" align="left">Repository</th>
+<th id="_93803482-3342-cf38-4b40-bad0286f67de" valign="top" align="left">Role</th>
 </tr></thead>
-<tbody><tr id="_8a60c19a-aa0a-399f-2e70-2b1f45b21143"><td id="_d51f424b-ed65-98de-95ca-7ef9d56df501" valign="top" align="left"><tt>precono-schema</tt></td>
-<td id="_6c747cf3-d621-317a-d774-5d1f5f392b8d" valign="top" align="left">Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.</td>
-</tr><tr id="_ea49080f-30e1-2504-4514-1db7dfae90b2"><td id="_271a7e37-c60f-23d7-2e63-65951624b955" valign="top" align="left"><tt>precono-testsuite</tt></td>
-<td id="_51f79ee6-1315-ed83-ac7b-38638cc2d9ba" valign="top" align="left">Cross-runtime JSON conformance vectors.</td>
-</tr><tr id="_fa6ffb36-792d-8c4d-83a9-5c3f4bcf3455"><td id="_081660b7-ad8e-5d87-d7ec-fa752ab1d4b7" valign="top" align="left"><tt>precono-rs</tt></td>
-<td id="_b55c5391-0cf6-e998-89bc-ae6206bc63e1" valign="top" align="left">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry, the <tt>preconod</tt> local aggregator and the <tt>precono-lsp</tt> language server binaries.</td>
-</tr><tr id="_5eedbd58-bf17-13a5-c525-a85e37f10019"><td id="_ae1a97c0-281c-3bba-f7d1-01639ec693e9" valign="top" align="left"><tt>precono-ruby</tt></td>
-<td id="_4d4c06ee-4458-ce4e-13c6-0328ee55b475" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, generator specs.</td>
-</tr><tr id="_94c70c57-2286-33e5-7bd9-beb0b7f426a9"><td id="_69bb3a73-4646-d7e5-e10e-74bd25e96f21" valign="top" align="left"><tt>precono-python</tt></td>
-<td id="_fb265d8b-05e7-289a-f5f8-cf717462feff" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, stdlib validation, pytest suite.</td>
-</tr><tr id="_b459870d-03c6-fcf7-af58-44870724632c"><td id="_f1572bb8-dcf5-2ea2-4719-f82f4ef227f3" valign="top" align="left"><tt>precono-ts</tt></td>
-<td id="_8a5e44c0-e3f6-b291-f8ec-6ace99f048e4" valign="top" align="left">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, <tt>node --test</tt> suite, and the <tt>precono/browser</tt> entry.</td>
-</tr><tr id="_e0a0b4b6-ed92-25c5-fd2d-16f379ba9feb"><td id="_e7b38a03-e43b-93e6-a620-077e1fd88056" valign="top" align="left"><tt>precono-go</tt></td>
-<td id="_7a4d27b9-6a1c-016a-fb15-59a716394d7b" valign="top" align="left">Go package (<tt>precono</tt>, Go &gt;= 1.22): stdlib-only models, validation, CLI and full conformance suite.</td>
-</tr><tr id="_cdece52e-29bf-48b8-0af5-27171a998c44"><td id="_222d1abf-154b-20f7-88bf-4de74ea08811" valign="top" align="left"><tt>precono-vscode</tt></td>
-<td id="_99c8dcce-004a-1dd0-0ee9-6b6f7b14183d" valign="top" align="left">VS Code extension: LSP client for <tt>precono-lsp</tt> with diagnostics and fix code actions.</td>
-</tr><tr id="_847d6cd5-0f46-8e98-e973-8d0fd25a0d74"><td id="_87a7560f-cf60-8e2f-7826-f03dfbce7cb4" valign="top" align="left"><tt>precono.github.io</tt></td>
-<td id="_07edd6a1-e267-0004-7f97-c5dcd73e25f9" valign="top" align="left">Website.</td>
+<tbody><tr id="_9206260c-c842-800a-9531-7381f8c89561"><td id="_4ac9b687-e5ff-b4c8-18d8-45a89a47600c" valign="top" align="left"><tt>precono-schema</tt></td>
+<td id="_54c6d1ce-c56e-62f1-6fcf-cd5c270e6a24" valign="top" align="left">Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.</td>
+</tr><tr id="_459dfdb1-4892-0b66-37ba-b107520747cb"><td id="_63c8e2bd-bf08-86e5-01fc-4b501970f94d" valign="top" align="left"><tt>precono-testsuite</tt></td>
+<td id="_aa136fb0-e931-8139-4bab-8a121b00e3a2" valign="top" align="left">Cross-runtime JSON conformance vectors.</td>
+</tr><tr id="_54e3e089-08eb-e219-bef8-d489448dcbb5"><td id="_0dce5a71-f77c-d24b-e0ff-b07c8384fa58" valign="top" align="left"><tt>precono-rs</tt></td>
+<td id="_72137c42-7d44-354e-4b09-b36f855db93f" valign="top" align="left">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry, SARIF ingestion, the <tt>preconod</tt> local aggregator and the <tt>precono-lsp</tt> language server and <tt>precono-mcp</tt> MCP server binaries.</td>
+</tr><tr id="_1a78d81e-c24d-437c-1823-03cbd51c813c"><td id="_12d8dded-47c0-ac99-421a-6850add04447" valign="top" align="left"><tt>precono-ruby</tt></td>
+<td id="_9320f1b0-c7ab-e29d-4638-56d53a0bf36f" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, generator specs.</td>
+</tr><tr id="_d3561f15-29fd-ba56-bf21-8e37fe102ea9"><td id="_e278436f-02bd-9f7a-3a64-367b4e6f4e80" valign="top" align="left"><tt>precono-python</tt></td>
+<td id="_b239de10-067a-4095-4c1a-3c514692fa28" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, stdlib validation, pytest suite.</td>
+</tr><tr id="_533b7779-8cc3-604e-5644-c7c5e3e2353e"><td id="_e5072d4d-6fc3-7fa2-6dfe-5594f5a01e03" valign="top" align="left"><tt>precono-ts</tt></td>
+<td id="_6b72ab95-3941-a4e2-7140-fe03ce8154db" valign="top" align="left">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, <tt>node --test</tt> suite, and the <tt>precono/browser</tt> entry.</td>
+</tr><tr id="_4c703cdc-86d2-aeaa-bd2d-078d6b77d77e"><td id="_c97b388d-25a3-c09e-4163-b3d4a6447f91" valign="top" align="left"><tt>precono-go</tt></td>
+<td id="_8c5849a9-0abe-65f5-1217-4c181832f33d" valign="top" align="left">Go package (<tt>precono</tt>, Go &gt;= 1.22): stdlib-only models, validation, CLI and full conformance suite.</td>
+</tr><tr id="_7220a73f-e7b1-10da-9927-4878839cdaf0"><td id="_b4b756c6-f50a-c9ec-7535-1877bb48d116" valign="top" align="left"><tt>precono-vscode</tt></td>
+<td id="_a98ef3be-645c-b7a4-fa74-a6f73ea146d5" valign="top" align="left">VS Code extension: LSP client for <tt>precono-lsp</tt> with diagnostics and fix code actions; VSIX release artifacts.</td>
+</tr><tr id="_9a6805ac-41c6-69ce-8c6d-9f9b39f8a3a9"><td id="_ddd3c3a6-6c38-0337-5c5d-e33ab07f8b9e" valign="top" align="left"><tt>precono-skills</tt></td>
+<td id="_661fbd83-290f-5e1f-1211-618a6298ece1" valign="top" align="left">Agent Skill (<tt>skills/precono/SKILL.md</tt>) for agent platforms.</td>
+</tr><tr id="_f9ae682f-620d-d9b5-7bdf-5cf4097aff67"><td id="_3513a0be-b437-aa27-f612-2f37bccf54df" valign="top" align="left"><tt>precono.github.io</tt></td>
+<td id="_a0ad05aa-d787-3950-2f0b-934f90bcce62" valign="top" align="left">Website: playground, llms.txt, standards radar and documentation.</td>
 </tr></tbody>
 </table>
 
-<p id="_113bc021-bb0b-9b86-3b16-1f710f08f6db">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>). The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
+<p id="_1c4fe68f-ae44-2ee5-d769-6f1b8a73ce6c">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>). The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
 
-<p id="_304cf612-95e5-e31a-28fe-570d5c6c2079">All repositories are licensed under the MIT License.</p>
+<p id="_e8ad4b3c-8014-2797-7c0a-16b8607df382">All repositories are licensed under the MIT License.</p>
 </clause>
 </clause>
 </sections>
