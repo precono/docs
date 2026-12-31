@@ -1303,6 +1303,9 @@ Every runtime ships a `precono` command-line interface:
   command exists on `PATH` or relative to the working directory, and reports
   whether the configured baseline file exists. It exits `1` when any check
   has an error; `--json` prints a canonical JSON report.
+* `precono completions bash|zsh|fish|powershell` prints a shell completion
+  script for the CLI to stdout, covering top-level commands, subcommands and
+  common options.
 * `precono version` and `precono --version` print the runtime version.
 * `precono migrate FILE` prints the canonical JSON of a schema 0.3.0 migration
   of a 0.1/0.2 document.
