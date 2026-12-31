@@ -1704,17 +1704,25 @@ pre.sourcecode .gr {
 
 </div>
 </header></div><br /><div class="prefatory-section"><nav>
-  <div id="toc"><h1 class="IntroTitle"><a class="anchor" href="#toc"></a><a class="header" href="#toc">Contents</a></h1><ul><li class="h1"><a href="#_953ecfce-6636-aa74-210d-d700c1511c6c">      
+  <div id="toc"><h1 class="IntroTitle"><a class="anchor" href="#toc"></a><a class="header" href="#toc">Contents</a></h1><ul><li class="h1"><a href="#_9428cb0f-b9eb-b8e6-01ee-e5a013df9809">      
   
   Introduction
 </a></li>
-<li class="h2"><a href="#_1badac51-47e9-4d69-207c-b3a92e862a50">      
+<li class="h2"><a href="#_b239aa02-4a3e-8f3a-daf7-bf9b27bf4db7">      
   
-  0.1  Scope
+  0.1  Audience
 </a></li>
-<li class="h2"><a href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab">      
+<li class="h2"><a href="#_f2c48761-33b3-9e88-12c8-50ae4a3a28bf">      
   
-  0.2  Design lineage
+  0.2  Use cases
+</a></li>
+<li class="h2"><a href="#_f48a6fc1-b464-7567-b3a5-53f099fc763c">      
+  
+  0.3  Scope
+</a></li>
+<li class="h2"><a href="#_660fb209-9d4b-237e-7bcc-42f6a2677d6c">      
+  
+  0.4  Design lineage
 </a></li>
 <li class="h1"><a href="#_9e3dcc72-63d3-db95-d05d-50303e71e88f">      
   
@@ -2102,40 +2110,76 @@ pre.sourcecode .gr {
 
 
 
-</div><br /><br /><div class="Section3" id="_953ecfce-6636-aa74-210d-d700c1511c6c"><h1 class="IntroTitle" id="_464f50ce-8d82-2b31-cf62-95f4df3f3556"><a class="anchor" href="#_953ecfce-6636-aa74-210d-d700c1511c6c"></a><a class="header" href="#_953ecfce-6636-aa74-210d-d700c1511c6c">Introduction</a></h1><p id="_9b971765-4200-ebc0-56b4-4d2bf6da1c84"><b>Precono</b> is the shared core data model for harmonized diagnostics and logging channels in multi-library toolchains. The name comes from Latin <i>praeco</i> — herald, crier.</p><p id="_5103cd91-54c9-d5c5-b489-677eed2e418a">Two kinds of message share one neutral, engine-independent contract:</p><div class="ul_wrap"><ul id="_a9937ad5-2a0a-af68-91c2-f013582de97b"><li id="_50d1d5f6-06e4-10b6-6789-a303ab179b8b"><p id="_3f628478-8492-d988-5691-b8efd2ed532c">a <b>Diagnostic</b>, carrying errors, warnings, info and hints as API data;</p>
+</div><br /><br /><div class="Section3" id="_9428cb0f-b9eb-b8e6-01ee-e5a013df9809"><h1 class="IntroTitle" id="_464f50ce-8d82-2b31-cf62-95f4df3f3556"><a class="anchor" href="#_9428cb0f-b9eb-b8e6-01ee-e5a013df9809"></a><a class="header" href="#_9428cb0f-b9eb-b8e6-01ee-e5a013df9809">Introduction</a></h1><p id="_9b971765-4200-ebc0-56b4-4d2bf6da1c84"><b>Precono</b> is the shared core data model for harmonized diagnostics and logging channels in multi-library toolchains. The name comes from Latin <i>praeco</i> — herald, crier.</p><p id="_5103cd91-54c9-d5c5-b489-677eed2e418a">Two kinds of message share one neutral, engine-independent contract:</p><div class="ul_wrap"><ul id="_a9937ad5-2a0a-af68-91c2-f013582de97b"><li id="_50d1d5f6-06e4-10b6-6789-a303ab179b8b"><p id="_3f628478-8492-d988-5691-b8efd2ed532c">a <b>Diagnostic</b>, carrying errors, warnings, info and hints as API data;</p>
 </li>
 <li id="_f1d0da32-2091-5910-c878-8b6ecf0a01c0"><p id="_932d7621-4bc3-7d9d-0b3a-b014bc8ef7ac">a <b>Channel</b> with its *LogEvent*s, carrying structured telemetry on dot-namespaced channels.</p>
 </li>
-</ul></div><p id="_ebc62dd8-f8a4-28ea-bf68-41afd1e3d27b">The contract is schema-driven. One single source of truth defines the objects, enums, dictionary, profiles and extensions; every runtime is validated against it and against the same cross-runtime conformance vectors.</p><div id="_1badac51-47e9-4d69-207c-b3a92e862a50"><h2 id="_ea015b0e-d3af-e90b-68b1-8638313be4d1"><a class="anchor" href="#_1badac51-47e9-4d69-207c-b3a92e862a50"></a><a class="header" href="#_1badac51-47e9-4d69-207c-b3a92e862a50">0.1  Scope</a></h2>
+</ul></div><p id="_ebc62dd8-f8a4-28ea-bf68-41afd1e3d27b">The contract is schema-driven. One single source of truth defines the objects, enums, dictionary, profiles and extensions; every runtime is validated against it and against the same cross-runtime conformance vectors.</p><div id="_b239aa02-4a3e-8f3a-daf7-bf9b27bf4db7"><h2 id="_f29574db-cd50-701f-871e-fe4e8c23067f"><a class="anchor" href="#_b239aa02-4a3e-8f3a-daf7-bf9b27bf4db7"></a><a class="header" href="#_b239aa02-4a3e-8f3a-daf7-bf9b27bf4db7">0.1  Audience</a></h2>
 
-<p id="_7d278491-7cc2-57a5-af4a-0a672f628ab2">Precono standardizes:</p>
+<p id="_35003dd0-2b03-fd71-4036-396feba61682">PS 0001 is written for:</p>
 
-<div class="ul_wrap"><ul id="_ba139194-43ad-05a6-3717-2abb1c4e3093"><li id="_393caf08-6cc1-131e-223b-f67893829c87"><p id="_a8dbe264-65ce-a006-49ab-e98dc9975359">the shapes and semantics of diagnostic messages and logging-channel telemetry, including machine-applicable  <tt>fix</tt> objects, data classification labels, provenance and the JSONL stream envelope;</p>
+<div class="ul_wrap"><ul id="_86ef7a7f-95bf-a269-186f-47d665c908bd"><li id="_a80285d4-68f6-7e76-5736-a7e35b2615f5"><p id="_a245a1de-647d-2b68-fb24-5afb8f7fcc83">library, linter, compiler and tool authors who emit diagnostics or structured telemetry;</p>
 </li>
-<li id="_4b106727-3dee-0202-bd77-c7ec6d8e1640"><p id="_359ac599-3a48-0b26-9436-1e0612485d0a">the abstract, platform-neutral <tt>Location</tt> model, and the JSON-LD vocabulary and context for the message objects;</p>
+<li id="_acd2a27b-e123-6554-9a86-7beb2e79cafd"><p id="_b54a2981-265a-a156-71b5-963c2c668b0b">CI, build and platform engineers who normalize, baseline, gate and report findings;</p>
 </li>
-<li id="_578a9dac-cba9-adab-6832-15692d497e7f"><p id="_a1db094d-8f85-fd56-66e5-5f76e09061c7">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>, <tt>classification</tt>, <tt>applicability</tt>) and the namespaced diagnostic-code dictionary with code lifecycle metadata (<tt>deprecated</tt>, <tt>replacement</tt>, <tt>aliases</tt>);</p>
+<li id="_32ad3828-efd0-0fc1-7ced-306503ba97dc"><p id="_9727badd-f45c-931f-daee-33fe0e357849">AI-agent, editor and integration developers who consume structured diagnostics programmatically;</p>
 </li>
-<li id="_491a1b64-2de1-66a9-811b-ab176d4b4831"><p id="_91e1273c-3c6a-b7ad-ef8c-da2a4f8b4b10">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes, channels, context fragment and optional detached signature), and by which a host aggregates declared profiles into one registry with capability discovery and strict code validation;</p>
+<li id="_8f4d2df3-4b8c-cde1-77f1-a7d552768e43"><p id="_25bc0718-1e7f-d59e-bc1c-4bec25f4645d">observability, security and compliance teams that enforce classification, redaction, retention and audit requirements;</p>
 </li>
-<li id="_a9d025da-0f77-d615-675e-b0dc11663e63"><p id="_ed33b796-87c6-7b02-b04a-377cb55e0739">the portable policy grammar (filter, routing, escalation, suppression, sampling, budget) and its deterministic evaluation;</p>
+<li id="_8f743e17-6d08-e591-a372-2b15e714b71f"><p id="_2d028708-a27d-72ad-74be-e27c3d56dabf">runtime implementers and standards maintainers building conforming Precono implementations.</p>
 </li>
-<li id="_be3510ff-9089-9fbe-ad9d-247bc07f5731"><p id="_181acc60-abc0-59f0-5195-017f292e4107">content-addressed diagnostics (content keys, baselines, delta) and in-toto/SLSA-style attestations;</p>
+</ul></div>
+</div><div id="_f2c48761-33b3-9e88-12c8-50ae4a3a28bf"><h2 id="_82ec7c85-117a-2de0-c0cd-fac6727c2757"><a class="anchor" href="#_f2c48761-33b3-9e88-12c8-50ae4a3a28bf"></a><a class="header" href="#_f2c48761-33b3-9e88-12c8-50ae4a3a28bf">0.2  Use cases</a></h2>
+
+<p id="_ce497fb3-e227-06ac-715c-3c7389d7105e">The following representative use cases are non-normative.</p>
+
+<div class="ul_wrap"><ul id="_14686a8f-7544-a927-b8c9-cfb4a51f79be"><li id="_39c67e5e-023a-fba9-61be-ba5e8d318145"><p id="_0bca9650-8eb9-b79b-250a-5b05b6f55f6f"><b>Standardized library diagnostics.</b> Libraries and tools emit Diagnostic objects with namespaced codes, severity, locations and optional safe fixes instead of free-form strings; profile fragments declare each library’s owned codes, extensions and channels.</p>
 </li>
-<li id="_e780065c-6027-b9e7-fb46-26e84fe30821"><p id="_56653f7c-7ecf-a4a9-f72d-24f0fdfb0350">the stream contract (JSONL envelope, envelope validation, environment discovery, collection and the optional local aggregator) and the projections to SARIF, LSP and OTLP;</p>
+<li id="_06ffcfa3-f5da-111b-fb36-0d91b3eace2b"><p id="_7f8406c3-0e1c-2f63-40b7-7d588e115479"><b>CI normalization and gating.</b> Existing analyzers run through <tt>precono run</tt>, or their SARIF and GitHub annotation output is ingested with <tt>collect --from</tt>; baselines and changed-file scoping isolate new findings, which project to GitHub annotations, SARIF, JUnit, Checkstyle, Code Climate or compact agent context.</p>
 </li>
-<li id="_eaa6c172-4a83-1fb7-b818-ce4a79c3daa5"><p id="_5707b8e0-887a-dae1-c4df-e0c23d868217">the versioning and forward-compatibility policy;</p>
+<li id="_43ae763e-2ab1-20cc-22e4-6ca7d7009db3"><p id="_665b10ef-c5ee-c730-9584-25bfbae13a17"><b>Agent-assisted diagnosis and repair.</b> <tt>precono-mcp</tt> exposes validation, migration, budgeting, workspace checks and consent-gated safe repair with machine-readable tool schemas; PS 0003 defines how MCP servers return Precono diagnostics in tool results.</p>
 </li>
-<li id="_dcd4e482-bb8d-d268-3ff7-7abc72a46dad"><p id="_1ed9c806-cb75-a223-5058-9d0aead2dc58">the cross-platform and runtime-independence guarantees (Unicode scalar offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical JSON);</p>
+<li id="_a88d3e02-3d01-c22c-cc75-4a741942ec13"><p id="_2e8621ea-c13c-cc82-4d9b-fb420f628ff2"><b>Editor diagnostics and quickfixes.</b> <tt>precono-lsp</tt> and the VS Code extension deliver pull diagnostics and turn  <tt>Diagnostic.fix.edits</tt> into quickfix code actions.</p>
 </li>
-<li id="_05ed3a24-25bd-95e8-55ca-b15ae8984ff3"><p id="_0a00abaa-9fe6-bd55-da87-85f730faaf7b">the cross-runtime conformance vectors every implementation must pass.</p>
+<li id="_bb238eef-55e4-785f-d783-dda624e475d2"><p id="_16ce8925-4dbc-7693-bda9-4ef6b90baead"><b>Logging channels and telemetry routing.</b> Channel and LogEvent primitives declare structured telemetry; policy evaluation and  <tt>preconod</tt> filter, route, escalate, sample and export messages to JSONL, OTLP or local sinks.</p>
+</li>
+<li id="_7e07bdd7-ab81-c21f-cb0f-e187c807847f"><p id="_f853bbd9-82a0-2230-3e75-523149247b68"><b>Classification, redaction and provenance.</b> Classification labels and redaction boundaries protect sensitive diagnostics and telemetry; content keys, baselines, provenance and in-toto/SLSA-style attestations support delta analysis, replay and audit.</p>
+</li>
+<li id="_fbf94cbd-6e7d-9736-e540-0834c2d6e4d0"><p id="_8c98c1ad-c1b4-a1ea-f45c-e19edb7e97a0"><b>Interoperability.</b> Precono imports SARIF 2.1.0 and projects to SARIF, LSP and OTLP rather than replacing those formats or their ecosystems.</p>
+</li>
+<li id="_c1c8840a-802f-20fb-9bdd-d6804fa0b29b"><p id="_39d30ac6-eb9e-383a-965f-a913e636f7fd"><b>Multi-language conformance.</b> One schema and one conformance testsuite keep Rust, Ruby, Python, TypeScript and Go implementations in agreement on message semantics.</p>
+</li>
+</ul></div>
+</div><div id="_f48a6fc1-b464-7567-b3a5-53f099fc763c"><h2 id="_6c89eea6-36cc-a02e-bb68-8fc3f335706a"><a class="anchor" href="#_f48a6fc1-b464-7567-b3a5-53f099fc763c"></a><a class="header" href="#_f48a6fc1-b464-7567-b3a5-53f099fc763c">0.3  Scope</a></h2>
+
+<p id="_7f3e5bc5-6aba-aedc-9bce-9f9a96caea15">Precono standardizes:</p>
+
+<div class="ul_wrap"><ul id="_dd308e8b-3b10-822f-2784-2c5eb5d88400"><li id="_7d95d782-a11a-f34c-14d0-d40bc8f397f2"><p id="_bf90c8c9-e99d-0612-212d-f7571972598d">the shapes and semantics of diagnostic messages and logging-channel telemetry, including machine-applicable  <tt>fix</tt> objects, data classification labels, provenance and the JSONL stream envelope;</p>
+</li>
+<li id="_2106415f-a38b-c899-8b97-f3e45e455c35"><p id="_cc5359b7-e594-aa47-f4e0-1c4953e61f04">the abstract, platform-neutral <tt>Location</tt> model, and the JSON-LD vocabulary and context for the message objects;</p>
+</li>
+<li id="_31b4845f-2c86-4c04-557f-bc58ad16ad5f"><p id="_a68c989d-4cb8-62f9-4e0e-e6e6b0af6d66">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>, <tt>classification</tt>, <tt>applicability</tt>) and the namespaced diagnostic-code dictionary with code lifecycle metadata (<tt>deprecated</tt>, <tt>replacement</tt>, <tt>aliases</tt>);</p>
+</li>
+<li id="_d4bed795-043e-143a-ee97-e536d6de2a08"><p id="_92de37d0-3883-ce9e-b489-fa581d2918bd">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes, channels, context fragment and optional detached signature), and by which a host aggregates declared profiles into one registry with capability discovery and strict code validation;</p>
+</li>
+<li id="_e493b7d6-762a-3124-fda3-fa60d4402b85"><p id="_6f11f093-788c-32b3-a23c-f2501f6ce0e0">the portable policy grammar (filter, routing, escalation, suppression, sampling, budget) and its deterministic evaluation;</p>
+</li>
+<li id="_49aa0222-3359-f51d-804c-a73f979b4597"><p id="_1c178aa5-1922-fbd4-dc14-b18fff8d276d">content-addressed diagnostics (content keys, baselines, delta) and in-toto/SLSA-style attestations;</p>
+</li>
+<li id="_fa7b6a5c-2d01-6631-ba58-d549e45b9ff8"><p id="_6e9b6880-6c02-a4c2-f238-cacfb303c6bb">the stream contract (JSONL envelope, envelope validation, environment discovery, collection and the optional local aggregator) and the projections to SARIF, LSP and OTLP;</p>
+</li>
+<li id="_b2036c0f-8619-97fd-a9fc-437eaea160df"><p id="_9c207eae-e76f-e4a8-599e-9c89e5b3f3c3">the versioning and forward-compatibility policy;</p>
+</li>
+<li id="_764b6d6e-c9e4-d97f-9f30-72ff95efd1cf"><p id="_408114d0-2dcf-7879-ee75-993ad5605171">the cross-platform and runtime-independence guarantees (Unicode scalar offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical JSON);</p>
+</li>
+<li id="_b56b6467-60d5-a702-0398-b19e990bc089"><p id="_3af0d7ff-dbd7-d77e-22e5-5db38944d68a">the cross-runtime conformance vectors every implementation must pass.</p>
 </li>
 </ul></div>
 
-<p id="_be389132-2622-e60c-d6bd-049a8dac4f47">Out of scope: transport infrastructure, storage, daemon orchestration and user interfaces. Export adapters (JSON, text, SARIF, LSP, OTLP, OCSF-style mapping) are projections of the neutral models, not part of the core. The JSONL stream envelope and environment discovery variables are a data contract; the OpenTelemetry Collector, Vector and Splunk remain the transport tier, and the optional  <tt>preconod</tt> local aggregator is a convenience binary outside the core model.</p>
-</div><div id="_3ef4fb30-423d-2512-e70e-13eb82ace2ab"><h2 id="_fca3c6fa-8be4-cc37-5d43-1866de2c5c77"><a class="anchor" href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab"></a><a class="header" href="#_3ef4fb30-423d-2512-e70e-13eb82ace2ab">0.2  Design lineage</a></h2>
+<p id="_b86ecdf4-7a8d-8081-e1c1-53fffbe112e5">Out of scope: transport infrastructure, storage, daemon orchestration and user interfaces. Export adapters (JSON, text, SARIF, LSP, OTLP, OCSF-style mapping) are projections of the neutral models, not part of the core. The JSONL stream envelope and environment discovery variables are a data contract; the OpenTelemetry Collector, Vector and Splunk remain the transport tier, and the optional  <tt>preconod</tt> local aggregator is a convenience binary outside the core model.</p>
+</div><div id="_660fb209-9d4b-237e-7bcc-42f6a2677d6c"><h2 id="_2d9e2b9f-f33f-88e6-b91b-a2b830773d93"><a class="anchor" href="#_660fb209-9d4b-237e-7bcc-42f6a2677d6c"></a><a class="header" href="#_660fb209-9d4b-237e-7bcc-42f6a2677d6c">0.4  Design lineage</a></h2>
 
-<p id="_51df4ab5-358c-a07e-6048-865e75d6e7f8">Precono adopts the OCSF <b>meta-model structure</b>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
+<p id="_0d54918c-e636-1a65-d086-8523d587efb5">Precono adopts the OCSF <b>meta-model structure</b>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
 </div></div><div id="_9e3dcc72-63d3-db95-d05d-50303e71e88f"><h1 id="_a8df4d4e-1d50-c1b0-e7c5-9d6fb0d17fcf"><a class="anchor" href="#_9e3dcc72-63d3-db95-d05d-50303e71e88f"></a><a class="header" href="#_9e3dcc72-63d3-db95-d05d-50303e71e88f">1  Meta-model</a></h1><div id="_cdac7ce7-76af-21e9-1d03-7784227e5621"><h2 id="_78e9a003-33a8-ddfa-9b63-3b6d6f8acdd2"><a class="anchor" href="#_cdac7ce7-76af-21e9-1d03-7784227e5621"></a><a class="header" href="#_cdac7ce7-76af-21e9-1d03-7784227e5621">1.1  Core objects</a></h2>
 
 <table id="_4f21cc53-f277-7261-9393-c14b506b3021" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table 1</caption><colgroup><col style="width: 25%;" /><col style="width: 75%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Object</th><th style="font-weight:bold;text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Purpose</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;"><tt>Diagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">A single error, warning, info or hint emitted as API data.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Location</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">An abstract, platform-neutral locator: artifact URI reference, range of positions, pointer/pointer_scheme, symbol, context.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Channel</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A declared telemetry channel: dot-namespaced name, minimum level, owning source.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>LogEvent</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A telemetry event emitted on a channel.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Diagnostics</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A collection payload of <tt>Diagnostic</tt> objects.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>RelatedDiagnostic</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Inline object in <tt>Diagnostic.related</tt>: related code, message and location.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Fix</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">A machine-applicable remediation on a <tt>Diagnostic</tt>: applicability, confidence, rationale, edits and links.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>FixEdit</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">One edit in a <tt>Fix</tt>: a <tt>Location</tt> and an optional replacement string (absent means deletion).</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>Provenance</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">Provenance of a diagnostic set: producing tool, schema version and input digest.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;"><tt>StreamEnvelope</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.0pt;">One record of a JSONL stream: sequence, timestamp, correlation and process metadata around a wrapped message.</td></tr><tr><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;"><tt>Policy</tt></td><td style="text-align:left;vertical-align:top;border-top:none;border-bottom:solid windowtext 1.5pt;">A portable, model-aware policy document: filter, routing, escalation, suppression, sampling and budget.</td></tr></tbody></table>

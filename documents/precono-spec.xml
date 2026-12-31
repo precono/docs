@@ -37,7 +37,7 @@
 <p id="_ace8af1b-8faf-1380-6497-ea3b3ea492a9" anchor="boilerplate-address" align="left">167-169 Great Portland Street<br/>5th Floor<br/>London<br/>W1W 5PF<br/>United Kingdom<br/> <br/> <link target="mailto:copyright@ribose.com"/><br/> <link target="https://www.ribose.com">www.ribose.com</link></p>
 </clause>
 </feedback-statement>
-</boilerplate><preface><introduction id="_953ecfce-6636-aa74-210d-d700c1511c6c" obligation="informative">
+</boilerplate><preface><introduction id="_9428cb0f-b9eb-b8e6-01ee-e5a013df9809" obligation="informative">
 <title id="_2b2e98d1-114a-3da4-8556-01ae0a724280">Introduction</title>
 <p id="_9b971765-4200-ebc0-56b4-4d2bf6da1c84"><strong>Precono</strong> is the shared core data model for harmonized diagnostics and logging channels in multi-library toolchains. The name comes from Latin <em>praeco</em> — herald, crier.</p>
 
@@ -51,38 +51,78 @@
 
 <p id="_ebc62dd8-f8a4-28ea-bf68-41afd1e3d27b">The contract is schema-driven. One single source of truth defines the objects, enums, dictionary, profiles and extensions; every runtime is validated against it and against the same cross-runtime conformance vectors.</p>
 
-<clause id="_1badac51-47e9-4d69-207c-b3a92e862a50" obligation="informative">
-<title id="_2543ebe2-c602-0347-2b1d-18b4dcdfe989">Scope</title>
-<p id="_7d278491-7cc2-57a5-af4a-0a672f628ab2">Precono standardizes:</p>
+<clause id="_b239aa02-4a3e-8f3a-daf7-bf9b27bf4db7" obligation="informative">
+<title id="_114266c9-7c00-f2f1-8fe9-168f23eb123b">Audience</title>
+<p id="_35003dd0-2b03-fd71-4036-396feba61682">PS 0001 is written for:</p>
 
-<ul id="_ba139194-43ad-05a6-3717-2abb1c4e3093"><li><p id="_a8dbe264-65ce-a006-49ab-e98dc9975359">the shapes and semantics of diagnostic messages and logging-channel telemetry, including machine-applicable  <tt>fix</tt> objects, data classification labels, provenance and the JSONL stream envelope;</p>
+<ul id="_86ef7a7f-95bf-a269-186f-47d665c908bd"><li><p id="_a245a1de-647d-2b68-fb24-5afb8f7fcc83">library, linter, compiler and tool authors who emit diagnostics or structured telemetry;</p>
 </li>
-<li><p id="_359ac599-3a48-0b26-9436-1e0612485d0a">the abstract, platform-neutral <tt>Location</tt> model, and the JSON-LD vocabulary and context for the message objects;</p>
+<li><p id="_b54a2981-265a-a156-71b5-963c2c668b0b">CI, build and platform engineers who normalize, baseline, gate and report findings;</p>
 </li>
-<li><p id="_a1db094d-8f85-fd56-66e5-5f76e09061c7">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>, <tt>classification</tt>, <tt>applicability</tt>) and the namespaced diagnostic-code dictionary with code lifecycle metadata (<tt>deprecated</tt>, <tt>replacement</tt>, <tt>aliases</tt>);</p>
+<li><p id="_9727badd-f45c-931f-daee-33fe0e357849">AI-agent, editor and integration developers who consume structured diagnostics programmatically;</p>
 </li>
-<li><p id="_91e1273c-3c6a-b7ad-ef8c-da2a4f8b4b10">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes, channels, context fragment and optional detached signature), and by which a host aggregates declared profiles into one registry with capability discovery and strict code validation;</p>
+<li><p id="_25bc0718-1e7f-d59e-bc1c-4bec25f4645d">observability, security and compliance teams that enforce classification, redaction, retention and audit requirements;</p>
 </li>
-<li><p id="_ed33b796-87c6-7b02-b04a-377cb55e0739">the portable policy grammar (filter, routing, escalation, suppression, sampling, budget) and its deterministic evaluation;</p>
+<li><p id="_2d028708-a27d-72ad-74be-e27c3d56dabf">runtime implementers and standards maintainers building conforming Precono implementations.</p>
 </li>
-<li><p id="_181acc60-abc0-59f0-5195-017f292e4107">content-addressed diagnostics (content keys, baselines, delta) and in-toto/SLSA-style attestations;</p>
+</ul>
+</clause>
+
+<clause id="_f2c48761-33b3-9e88-12c8-50ae4a3a28bf" obligation="informative">
+<title id="_00d22851-b49d-6dd0-cb95-a9a23884ec15">Use cases</title>
+<p id="_ce497fb3-e227-06ac-715c-3c7389d7105e">The following representative use cases are non-normative.</p>
+
+<ul id="_14686a8f-7544-a927-b8c9-cfb4a51f79be"><li><p id="_0bca9650-8eb9-b79b-250a-5b05b6f55f6f"><strong>Standardized library diagnostics.</strong> Libraries and tools emit Diagnostic objects with namespaced codes, severity, locations and optional safe fixes instead of free-form strings; profile fragments declare each library’s owned codes, extensions and channels.</p>
 </li>
-<li><p id="_56653f7c-7ecf-a4a9-f72d-24f0fdfb0350">the stream contract (JSONL envelope, envelope validation, environment discovery, collection and the optional local aggregator) and the projections to SARIF, LSP and OTLP;</p>
+<li><p id="_7f8406c3-0e1c-2f63-40b7-7d588e115479"><strong>CI normalization and gating.</strong> Existing analyzers run through <tt>precono run</tt>, or their SARIF and GitHub annotation output is ingested with <tt>collect --from</tt>; baselines and changed-file scoping isolate new findings, which project to GitHub annotations, SARIF, JUnit, Checkstyle, Code Climate or compact agent context.</p>
 </li>
-<li><p id="_5707b8e0-887a-dae1-c4df-e0c23d868217">the versioning and forward-compatibility policy;</p>
+<li><p id="_665b10ef-c5ee-c730-9584-25bfbae13a17"><strong>Agent-assisted diagnosis and repair.</strong> <tt>precono-mcp</tt> exposes validation, migration, budgeting, workspace checks and consent-gated safe repair with machine-readable tool schemas; PS 0003 defines how MCP servers return Precono diagnostics in tool results.</p>
 </li>
-<li><p id="_1ed9c806-cb75-a223-5058-9d0aead2dc58">the cross-platform and runtime-independence guarantees (Unicode scalar offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical JSON);</p>
+<li><p id="_2e8621ea-c13c-cc82-4d9b-fb420f628ff2"><strong>Editor diagnostics and quickfixes.</strong> <tt>precono-lsp</tt> and the VS Code extension deliver pull diagnostics and turn  <tt>Diagnostic.fix.edits</tt> into quickfix code actions.</p>
 </li>
-<li><p id="_0a00abaa-9fe6-bd55-da87-85f730faaf7b">the cross-runtime conformance vectors every implementation must pass.</p>
+<li><p id="_16ce8925-4dbc-7693-bda9-4ef6b90baead"><strong>Logging channels and telemetry routing.</strong> Channel and LogEvent primitives declare structured telemetry; policy evaluation and  <tt>preconod</tt> filter, route, escalate, sample and export messages to JSONL, OTLP or local sinks.</p>
+</li>
+<li><p id="_f853bbd9-82a0-2230-3e75-523149247b68"><strong>Classification, redaction and provenance.</strong> Classification labels and redaction boundaries protect sensitive diagnostics and telemetry; content keys, baselines, provenance and in-toto/SLSA-style attestations support delta analysis, replay and audit.</p>
+</li>
+<li><p id="_8c98c1ad-c1b4-a1ea-f45c-e19edb7e97a0"><strong>Interoperability.</strong> Precono imports SARIF 2.1.0 and projects to SARIF, LSP and OTLP rather than replacing those formats or their ecosystems.</p>
+</li>
+<li><p id="_39d30ac6-eb9e-383a-965f-a913e636f7fd"><strong>Multi-language conformance.</strong> One schema and one conformance testsuite keep Rust, Ruby, Python, TypeScript and Go implementations in agreement on message semantics.</p>
+</li>
+</ul>
+</clause>
+
+<clause id="_f48a6fc1-b464-7567-b3a5-53f099fc763c" obligation="informative">
+<title id="_91072156-4a3e-069c-fa29-d049b9fa6beb">Scope</title>
+<p id="_7f3e5bc5-6aba-aedc-9bce-9f9a96caea15">Precono standardizes:</p>
+
+<ul id="_dd308e8b-3b10-822f-2784-2c5eb5d88400"><li><p id="_bf90c8c9-e99d-0612-212d-f7571972598d">the shapes and semantics of diagnostic messages and logging-channel telemetry, including machine-applicable  <tt>fix</tt> objects, data classification labels, provenance and the JSONL stream envelope;</p>
+</li>
+<li><p id="_cc5359b7-e594-aa47-f4e0-1c4953e61f04">the abstract, platform-neutral <tt>Location</tt> model, and the JSON-LD vocabulary and context for the message objects;</p>
+</li>
+<li><p id="_a68c989d-4cb8-62f9-4e0e-e6e6b0af6d66">the shared closed vocabularies (<tt>severity</tt>, <tt>level</tt>, <tt>status</tt>, <tt>classification</tt>, <tt>applicability</tt>) and the namespaced diagnostic-code dictionary with code lifecycle metadata (<tt>deprecated</tt>, <tt>replacement</tt>, <tt>aliases</tt>);</p>
+</li>
+<li><p id="_92de37d0-3883-ce9e-b489-fa581d2918bd">the mechanism by which a library declares a profile (its source value, code prefixes, dictionary entries, extension attributes, channels, context fragment and optional detached signature), and by which a host aggregates declared profiles into one registry with capability discovery and strict code validation;</p>
+</li>
+<li><p id="_6f11f093-788c-32b3-a23c-f2501f6ce0e0">the portable policy grammar (filter, routing, escalation, suppression, sampling, budget) and its deterministic evaluation;</p>
+</li>
+<li><p id="_1c178aa5-1922-fbd4-dc14-b18fff8d276d">content-addressed diagnostics (content keys, baselines, delta) and in-toto/SLSA-style attestations;</p>
+</li>
+<li><p id="_6e9b6880-6c02-a4c2-f238-cacfb303c6bb">the stream contract (JSONL envelope, envelope validation, environment discovery, collection and the optional local aggregator) and the projections to SARIF, LSP and OTLP;</p>
+</li>
+<li><p id="_9c207eae-e76f-e4a8-599e-9c89e5b3f3c3">the versioning and forward-compatibility policy;</p>
+</li>
+<li><p id="_408114d0-2dcf-7879-ee75-993ad5605171">the cross-platform and runtime-independence guarantees (Unicode scalar offsets, RFC 3339 timestamps, RFC 3986 URI references, RFC 8785 canonical JSON);</p>
+</li>
+<li><p id="_3af0d7ff-dbd7-d77e-22e5-5db38944d68a">the cross-runtime conformance vectors every implementation must pass.</p>
 </li>
 </ul>
 
-<p id="_be389132-2622-e60c-d6bd-049a8dac4f47">Out of scope: transport infrastructure, storage, daemon orchestration and user interfaces. Export adapters (JSON, text, SARIF, LSP, OTLP, OCSF-style mapping) are projections of the neutral models, not part of the core. The JSONL stream envelope and environment discovery variables are a data contract; the OpenTelemetry Collector, Vector and Splunk remain the transport tier, and the optional  <tt>preconod</tt> local aggregator is a convenience binary outside the core model.</p>
+<p id="_b86ecdf4-7a8d-8081-e1c1-53fffbe112e5">Out of scope: transport infrastructure, storage, daemon orchestration and user interfaces. Export adapters (JSON, text, SARIF, LSP, OTLP, OCSF-style mapping) are projections of the neutral models, not part of the core. The JSONL stream envelope and environment discovery variables are a data contract; the OpenTelemetry Collector, Vector and Splunk remain the transport tier, and the optional  <tt>preconod</tt> local aggregator is a convenience binary outside the core model.</p>
 </clause>
 
-<clause id="_3ef4fb30-423d-2512-e70e-13eb82ace2ab" obligation="informative">
-<title id="_1485d1b7-3ea5-8ac0-f5df-181028be116f">Design lineage</title>
-<p id="_51df4ab5-358c-a07e-6048-865e75d6e7f8">Precono adopts the OCSF <strong>meta-model structure</strong>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
+<clause id="_660fb209-9d4b-237e-7bcc-42f6a2677d6c" obligation="informative">
+<title id="_ab9d2312-4553-5cde-560d-af6f8bebde40">Design lineage</title>
+<p id="_0d54918c-e636-1a65-d086-8523d587efb5">Precono adopts the OCSF <strong>meta-model structure</strong>: JSON-authored definitions of objects composed of typed attributes, a shared dictionary and enums, requirement levels, profiles as mixin overlays, namespaced extensions, and semver versioning validated against a metaschema. It deliberately does not adopt OCSF’s security-telemetry vocabulary: OCSF’s mandatory event-class shape has no analogue for compiler diagnostics or channel configuration, and an OCSF event adapter is an optional export rather than the core model.</p>
 </clause>
 </introduction></preface><sections>
 <clause id="_9e3dcc72-63d3-db95-d05d-50303e71e88f" obligation="normative">
