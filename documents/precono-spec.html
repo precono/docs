@@ -1912,7 +1912,7 @@ pre.sourcecode .gr {
   
   8.5  Environment discovery
 </a></li>
-<li class="h2"><a href="#_cb22da40-cf09-77cc-7d69-d3c472cdaa0d">      
+<li class="h2"><a href="#_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff">      
   
   8.6  Command-line collection
 </a></li>
@@ -2616,11 +2616,11 @@ pre.sourcecode .gr {
 <li id="_783d410b-100f-fd74-24ac-d9bffc74a8cc"><p id="_216dbd49-d2a1-c547-1b8b-c4fc7bae061f"><tt>correlation_id_from_env(env)</tt> returns <tt>PRECONO_CORRELATION_ID</tt> when set and non-empty; else the trace-id (the second dash-separated field, 32 hex characters) of  <tt>TRACEPARENT</tt> when it has the 4-field <tt>00-&#x3c;32 hex trace-id&#x3e;-&#x3c;16 hex span-id&#x3e;-&#x3c;flags&#x3e;</tt> form; else <tt>nil</tt>.</p>
 </li>
 </ul></div>
-</div><div id="_cb22da40-cf09-77cc-7d69-d3c472cdaa0d"><h2 id="_56fcb701-a5c8-3860-91e3-fb6f93c4cfc5"><a class="anchor" href="#_cb22da40-cf09-77cc-7d69-d3c472cdaa0d"></a><a class="header" href="#_cb22da40-cf09-77cc-7d69-d3c472cdaa0d">8.6  Command-line collection</a></h2>
+</div><div id="_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff"><h2 id="_56fcb701-a5c8-3860-91e3-fb6f93c4cfc5"><a class="anchor" href="#_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff"></a><a class="header" href="#_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff">8.6  Command-line collection</a></h2>
 
 <p id="_48a43e81-07e2-9a93-f494-e903034efa85">Every runtime ships a <tt>precono</tt> command-line interface:</p>
 
-<div class="ul_wrap"><ul id="_98f63208-429b-c595-a579-408e6a1d957f"><li id="_89f78369-4e0c-eab3-612c-9e7e02f842c4"><p id="_cab68c58-e42f-616f-115c-cb9f57183241"><tt>precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...</tt></p>
+<div class="ul_wrap"><ul id="_9adfab90-c5aa-cf7b-24a2-544752ef26fc"><li id="_89f78369-4e0c-eab3-612c-9e7e02f842c4"><p id="_cab68c58-e42f-616f-115c-cb9f57183241"><tt>precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...</tt></p>
 </li>
 <li id="_4bc36803-eba0-c572-6afc-e1b0503a26a0"><p id="_f749aad7-97a8-0612-cc98-e0f9ef7012b1"><tt>precono canonicalize FILE</tt></p>
 </li>
@@ -2638,13 +2638,15 @@ pre.sourcecode .gr {
 </li>
 <li id="_4b4a8cd4-ed67-1974-fe8b-2227824ac445"><p id="_3189f203-0a74-582f-a47d-b91e5305516b"><tt>precono doctor [--config FILE] [--dir DIR] [--json]</tt> validates the project configuration, resolves each check working directory, verifies each check command exists on  <tt>PATH</tt> or relative to the working directory, and reports whether the configured baseline file exists. It exits  <tt>1</tt> when any check has an error;  <tt>--json</tt> prints a canonical JSON report.</p>
 </li>
-<li id="_ac97ef55-40cf-8123-b782-35e61d4cf4a6"><p id="_c1cc9e7a-f80b-76af-f73f-9891c1956d12"><tt>precono version</tt> and <tt>precono --version</tt> print the runtime version.</p>
+<li id="_a6cdc465-3ef8-451b-0f73-70c95f921391"><p id="_cdf086fc-7637-d4d8-2281-4f3dc665e9c4"><tt>precono completions bash|zsh|fish|powershell</tt> prints a shell completion script for the CLI to stdout, covering top-level commands, subcommands and common options.</p>
 </li>
-<li id="_2c77bd4f-9de0-31e0-f67b-70985a779c5d"><p id="_2281c7f4-3d57-4b48-23c5-8964da2a3ad2"><tt>precono migrate FILE</tt> prints the canonical JSON of a schema 0.3.0 migration of a 0.1/0.2 document.</p>
+<li id="_ffd970f8-daec-e6f6-2e8b-46fb93948176"><p id="_e9d80e3a-c6e0-13f0-e483-ec3c61ed2e11"><tt>precono version</tt> and <tt>precono --version</tt> print the runtime version.</p>
 </li>
-<li id="_15d56b1f-07ff-a7ba-b5d3-5f5337554f37"><p id="_187c93a0-fc0b-1478-4bd2-c34abeaa6563"><tt>precono fix [--unsafe] [--in-place] [--diff] [--verify CHECK] [--config FILE] DIAGNOSTICS_FILE ARTIFACT_FILE…​</tt> applies machine-applicable fix edits to the given artifact files, printing the canonical JSON result and rewriting changed files with  <tt>--in-place</tt>. <tt>--diff</tt> prints a unified diff preview without writing files; <tt>--in-place</tt> uses a transactional multi-file write that rolls back earlier files if a later write fails; <tt>--in-place --verify CHECK</tt> reruns the configured check and adds a <tt>verification</tt> object (<tt>check</tt>, <tt>resolved</tt>, <tt>remaining</tt>, <tt>new</tt> and the corresponding key lists), exiting  <tt>1</tt> when remaining diagnostics match pre-fix keys or new regression keys appear.</p>
+<li id="_b7f2618b-70f9-3233-b6ca-952f0e6ebd21"><p id="_d1a609bf-4759-6557-2811-63ca73f54c9c"><tt>precono migrate FILE</tt> prints the canonical JSON of a schema 0.3.0 migration of a 0.1/0.2 document.</p>
 </li>
-<li id="_762e6c05-a0ca-9f6e-bd40-8cfe5d10aaa4"><p id="_ae129223-b7b5-3cd0-2321-3069e987f5d2"><tt>precono repair --check NAME [--max-rounds N] [--config FILE] [--output FILE]</tt> runs a configured check, applies safe fixes transactionally in place, reruns the check and verifies for up to  <tt>N</tt> rounds (default 3). It prints a JSON report (<tt>check</tt>, <tt>rounds</tt>, <tt>applied</tt>, <tt>skipped</tt>, <tt>resolved</tt>, <tt>remaining</tt>, <tt>new</tt>, key lists, <tt>changed_files</tt> and <tt>round_details</tt>) and exits  <tt>1</tt> when remaining or new diagnostics exist.</p>
+<li id="_fdff4e4f-5761-5779-25f0-1c1f85c5889d"><p id="_99211ac3-dead-8f98-5270-d0efc2e30943"><tt>precono fix [--unsafe] [--in-place] [--diff] [--verify CHECK] [--config FILE] DIAGNOSTICS_FILE ARTIFACT_FILE…​</tt> applies machine-applicable fix edits to the given artifact files, printing the canonical JSON result and rewriting changed files with  <tt>--in-place</tt>. <tt>--diff</tt> prints a unified diff preview without writing files; <tt>--in-place</tt> uses a transactional multi-file write that rolls back earlier files if a later write fails; <tt>--in-place --verify CHECK</tt> reruns the configured check and adds a <tt>verification</tt> object (<tt>check</tt>, <tt>resolved</tt>, <tt>remaining</tt>, <tt>new</tt> and the corresponding key lists), exiting  <tt>1</tt> when remaining diagnostics match pre-fix keys or new regression keys appear.</p>
+</li>
+<li id="_9691dab1-10c1-3724-8015-821577bd8faf"><p id="_eb28f626-0c68-2526-ada1-f365eb42e699"><tt>precono repair --check NAME [--max-rounds N] [--config FILE] [--output FILE]</tt> runs a configured check, applies safe fixes transactionally in place, reruns the check and verifies for up to  <tt>N</tt> rounds (default 3). It prints a JSON report (<tt>check</tt>, <tt>rounds</tt>, <tt>applied</tt>, <tt>skipped</tt>, <tt>resolved</tt>, <tt>remaining</tt>, <tt>new</tt>, key lists, <tt>changed_files</tt> and <tt>round_details</tt>) and exits  <tt>1</tt> when remaining or new diagnostics exist.</p>
 </li>
 </ul></div>
 

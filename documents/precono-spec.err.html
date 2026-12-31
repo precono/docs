@@ -212,7 +212,7 @@ thead th { font-weight: bold; background-color: aqua; }
 &lt;td id=&quot;_0a1a1646-100a-ce48-b5a2-39bfe8276a67&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;minor&lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
 <td>001642</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#stream-contract'>stream-contract</a></code></th><td>STANDOC_48</td>
-<td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_f5115f43-c879-81b3-599e-1b352c6a68de&quot; anchor=&quot;stream-contract&quot; obligation=&quot;normative&quot;&gt;
+<td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_e35ce02b-fc90-f3f7-150f-97f75a81a8ee&quot; anchor=&quot;stream-contract&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_eb16f985-161c-4ba5-8b4d-6fc994c441b5&quot;&gt;Stream contract and envelope&lt;/title&gt;
 &lt;p id=&quot;_e1a73e06-f037-5ae0-81e0-fd8813b5daf7&quot;&gt;Multi-process and multi-runtime stacks coordinate messages through a JSON-lines (JSONL) stream: one  &lt;tt&gt;StreamEnvelope&lt;/tt&gt; per record, carrying stream position, correlation and process metadata around a wrapped message (&lt;tt&gt;Diagnostic&lt;/tt&gt;, &lt;tt&gt;Channel&lt;/tt&gt;, &lt;tt&gt;LogEvent&lt;/tt&gt; or &lt;tt&gt;Diagnostics&lt;/tt&gt;). The envelope is the &lt;tt&gt;stream_envelope&lt;/tt&gt; validation target and is transported over stdout, a file descriptor, a file or a Unix socket.&lt;/p&gt;
 
@@ -225,98 +225,98 @@ thead th { font-weight: bold; background-color: aqua; }
 &lt;th id=&quot;_37161e0c-2d0f-8704-4986-e7f205f9815d&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Description&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>001770</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_cb22da40-cf09-77cc-7d69-d3c472cdaa0d'>_cb22da40-cf09-77cc-7d69-d3c472cdaa0d</a></code></th><td>STANDOC_48</td>
-<td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_cb22da40-cf09-77cc-7d69-d3c472cdaa0d&quot; obligation=&quot;normative&quot;&gt;
+<td>001770</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff'>_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff</a></code></th><td>STANDOC_48</td>
+<td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_52a3a6e8-e50f-a160-1e30-f1c66d45c0ff&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_9c85cbf5-cc5e-6277-beba-98fbf7aa58b9&quot;&gt;Command-line collection&lt;/title&gt;
 &lt;p id=&quot;_48a43e81-07e2-9a93-f494-e903034efa85&quot;&gt;Every runtime ships a &lt;tt&gt;precono&lt;/tt&gt; command-line interface:&lt;/p&gt;
 
-&lt;ul id=&quot;_98f63208-429b-c595-a579-408e6a1d957f&quot;&gt; &lt;li&gt; &lt;p id=&quot;_cab68c58-e42f-616f-115c-cb9f57183241&quot;&gt; &lt;tt&gt;precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...&lt;/tt&gt; &lt;/p&gt;</pre></td><td>2</td></tr>
+&lt;ul id=&quot;_9adfab90-c5aa-cf7b-24a2-544752ef26fc&quot;&gt; &lt;li&gt; &lt;p id=&quot;_cab68c58-e42f-616f-115c-cb9f57183241&quot;&gt; &lt;tt&gt;precono validate [--profile FILE]... [--registry FILE]... [--strict] FILE...&lt;/tt&gt; &lt;/p&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002007</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_4796ace2-a82c-e36e-3ab8-f8524ad6aa94'>_4796ace2-a82c-e36e-3ab8-f8524ad6aa94</a></code></th><td>STANDOC_48</td>
+<td>002011</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_4796ace2-a82c-e36e-3ab8-f8524ad6aa94'>_4796ace2-a82c-e36e-3ab8-f8524ad6aa94</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_4796ace2-a82c-e36e-3ab8-f8524ad6aa94&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_ccb28ce9-cf72-08ca-bea2-3581b518ff37&quot;&gt;Content-addressed diagnostics&lt;/title&gt;
 &lt;p id=&quot;_c4bc2d9b-073a-e845-8b77-9a6a4e688fd6&quot;&gt;Every diagnostic has a stable content identity derived from its code, input digest and location, so repeated runs of the same input yield the same key. These computations are pinned by  &lt;tt&gt;vectors/derived.json&lt;/tt&gt;.&lt;/p&gt;
 
 &lt;clause id=&quot;_84be8490-8d61-af6e-eee3-a730bd251c3c&quot; obligation=&quot;normative&quot;&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002074</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#provenance-attestation'>provenance-attestation</a></code></th><td>STANDOC_48</td>
+<td>002078</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#provenance-attestation'>provenance-attestation</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_5575c65a-0494-ec6f-ac51-b08af9ab8229&quot; anchor=&quot;provenance-attestation&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_81321087-7fd6-ea41-218b-38a1a519f5fc&quot;&gt;Provenance and attestation&lt;/title&gt;
 &lt;p id=&quot;_b39c82f8-c986-6e07-b100-31e19ec6b683&quot;&gt;The &lt;tt&gt;provenance&lt;/tt&gt; object attached to a &lt;tt&gt;Diagnostics&lt;/tt&gt; payload (see &lt;xref target=&quot;provenance&quot;/&gt;) records the producing tool, the schema version the produced messages target and the digest of the input. On top of it, an attestation binds the emitted diagnostic set to an in-toto/SLSA-style statement.&lt;/p&gt;
 
 &lt;clause id=&quot;_0cb51ab6-52be-3532-5eb2-6d5f5edd2ce7&quot; obligation=&quot;normative&quot;&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002164</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#policy'>policy</a></code></th><td>STANDOC_48</td>
+<td>002168</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#policy'>policy</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_98c15888-6a2f-3f63-620b-3c03e0bb9d57&quot; anchor=&quot;policy&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_61361c71-82dd-d31b-f52c-8c25ad656e49&quot;&gt;Policy&lt;/title&gt;
 &lt;p id=&quot;_d4901132-b53e-8f08-0f94-2473e52a3fbb&quot;&gt;A &lt;tt&gt;Policy&lt;/tt&gt; document is a portable, model-aware policy over Precono namespaces: filter levels, routing to sinks, CI severity escalation, expiring suppressions, deterministic sampling and a per-run budget. It is the  &lt;tt&gt;policy&lt;/tt&gt; validation target and is pinned by  &lt;tt&gt;vectors/policy.json&lt;/tt&gt;.&lt;/p&gt;
 
 &lt;clause id=&quot;_973cacf7-ff43-5df6-f3cc-754da969e4d4&quot; obligation=&quot;normative&quot;&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002175</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_25017c23-b360-f2f0-42b0-d62b3bb044e0'>_25017c23-b360-f2f0-42b0-d62b3bb044e0</a></code></th><td>STANDOC_48</td>
+<td>002179</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_25017c23-b360-f2f0-42b0-d62b3bb044e0'>_25017c23-b360-f2f0-42b0-d62b3bb044e0</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_25017c23-b360-f2f0-42b0-d62b3bb044e0&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;28.5714%&quot;/&gt; &lt;col width=&quot;14.2857%&quot;/&gt; &lt;col width=&quot;57.1429%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_61195988-9971-f7d9-735c-8152647a40cf&quot;&gt; &lt;th id=&quot;_bda1a451-9637-1fc5-32c4-d7186e8d5d70&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Field&lt;/th&gt;
 &lt;th id=&quot;_b48f7e5a-48ee-5263-ee22-b3d3ee3fc0eb&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Requirement&lt;/th&gt;
 &lt;th id=&quot;_a5ecda9a-e19c-368d-e9f9-54a4241228db&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Description&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_9c88d8a9-fee5-579d-36b3-138c0895821e&quot;&gt; &lt;td id=&quot;_90d1d0e8-513f-87e4-018a-12e741d0a826&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;schema_version&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002232</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_81eff3ce-78ab-2891-8519-73199d3b6277'>_81eff3ce-78ab-2891-8519-73199d3b6277</a></code></th><td>STANDOC_48</td>
+<td>002236</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_81eff3ce-78ab-2891-8519-73199d3b6277'>_81eff3ce-78ab-2891-8519-73199d3b6277</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_81eff3ce-78ab-2891-8519-73199d3b6277&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;33.3333%&quot;/&gt; &lt;col width=&quot;66.6667%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_3d94a03c-9695-16aa-b3f0-50a4496ff2b4&quot;&gt; &lt;th id=&quot;_d837224e-2ca4-7253-dcc1-9490eeb0d999&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Message&lt;/th&gt;
 &lt;th id=&quot;_e0212e23-5fe6-4043-488a-2a470e423ecc&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Candidate names&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_82a1bbec-5e23-86b9-2e40-6e9dbeee6141&quot;&gt; &lt;td id=&quot;_e406f8ab-901e-47c9-9c73-a9306aaaf389&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;Diagnostic&lt;/tt&gt; &lt;/td&gt;
 &lt;td id=&quot;_f60529ca-ab9b-98dd-006f-1f6f8fd4fd4b&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;[code, source]&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002333</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#ractor-safety'>ractor-safety</a></code></th><td>STANDOC_48</td>
+<td>002337</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#ractor-safety'>ractor-safety</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_f972cacc-9f59-37d2-8619-d87799e79ede&quot; anchor=&quot;ractor-safety&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_2244bfa5-f907-a033-06b9-343d6504486c&quot;&gt;Ractor safety&lt;/title&gt;
 &lt;p id=&quot;_b36ab5ef-4e45-77ad-9f65-29a9e8c76291&quot;&gt;Precono’s Ruby runtime is designed for the Ractor stack: models are immutable, shareable value objects, and no mutable global state sits between Ractors.&lt;/p&gt;
 
 &lt;clause id=&quot;_d5fbf79f-10bb-f068-d2d0-24db8aa20ad6&quot; obligation=&quot;normative&quot;&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002405</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#export-adapters'>export-adapters</a></code></th><td>STANDOC_48</td>
+<td>002409</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#export-adapters'>export-adapters</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Hanging paragraph in clause</td><td><pre>&lt;clause id=&quot;_bb0d06c3-a491-c1a3-b9fc-33e800584e27&quot; anchor=&quot;export-adapters&quot; obligation=&quot;normative&quot;&gt;
 &lt;title id=&quot;_04b58bca-69fa-b6f9-d35e-2fdbdda831d2&quot;&gt;Export adapters&lt;/title&gt;
 &lt;p id=&quot;_1ffdba37-568f-45f1-3384-b60098492c25&quot;&gt;Export adapters live outside the core. The core emits neutral &lt;tt&gt;Diagnostic&lt;/tt&gt;, &lt;tt&gt;Channel&lt;/tt&gt;, &lt;tt&gt;LogEvent&lt;/tt&gt; and &lt;tt&gt;Diagnostics&lt;/tt&gt; models; presenters and projections consume those models. The SARIF, LSP and OTLP projections are normative per-runtime functions pinned by  &lt;tt&gt;vectors/projections.json&lt;/tt&gt;: &lt;tt&gt;to_sarif(diagnostics)&lt;/tt&gt;, &lt;tt&gt;to_lsp(diagnostics, documents = {})&lt;/tt&gt;, &lt;tt&gt;to_lsp_code_actions(diagnostics, documents = {})&lt;/tt&gt; and &lt;tt&gt;to_otlp(diagnostics)&lt;/tt&gt;. Each takes a &lt;tt&gt;Diagnostics&lt;/tt&gt; payload (or a &lt;tt&gt;Diagnostics&lt;/tt&gt; model) and returns a JSON object or array.&lt;/p&gt;
 
 &lt;clause id=&quot;_96ff5afb-b17a-e4af-99e2-79fc8a64ce12&quot; obligation=&quot;normative&quot;&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002458</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_0bdeb22e-e29c-efd3-e491-5ed738382ac6'>_0bdeb22e-e29c-efd3-e491-5ed738382ac6</a></code></th><td>STANDOC_48</td>
+<td>002462</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_0bdeb22e-e29c-efd3-e491-5ed738382ac6'>_0bdeb22e-e29c-efd3-e491-5ed738382ac6</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_0bdeb22e-e29c-efd3-e491-5ed738382ac6&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_24e5c465-fd6d-e563-4b8c-38e247486ed6&quot;&gt; &lt;th id=&quot;_566a52b9-f8fb-d9c6-5c02-ded0f5b85cdc&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Precono&lt;/th&gt;
 &lt;th id=&quot;_2e89591b-bfa8-0764-06ce-35d02931b6f3&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;SARIF 2.1.0&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_866744f5-4336-0871-883b-c94452e9d4c1&quot;&gt; &lt;td id=&quot;_dd6ceb51-77ad-20a4-3de0-961c0aa13f89&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;—&lt;/td&gt;
 &lt;td id=&quot;_2042ce92-67b6-50a2-cc8d-22994d8bf2c6&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;top-level &lt;tt&gt;&quot;$schema&quot;: &quot;&lt;link target=&quot;https://json.schemastore.org/sarif-2.1.0.json&quot;/&gt;`&quot;/&amp;gt; and `&quot;version&quot;: &quot;2.1.0&quot;&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002561</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_f2b220bc-2d40-6749-b851-294398678c57'>_f2b220bc-2d40-6749-b851-294398678c57</a></code></th><td>STANDOC_48</td>
+<td>002565</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_f2b220bc-2d40-6749-b851-294398678c57'>_f2b220bc-2d40-6749-b851-294398678c57</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_f2b220bc-2d40-6749-b851-294398678c57&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_a3d813f7-9b9c-4c15-5ea4-efa5eb9e40ba&quot;&gt; &lt;th id=&quot;_80fe596d-d132-de64-6ece-e36a9c0a80c5&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Precono&lt;/th&gt;
 &lt;th id=&quot;_13762428-198a-9b37-97d9-37b97017d083&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;LSP 3.17 Diagnostic&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_dbabe3c5-666b-7367-419e-95005a19a38c&quot;&gt; &lt;td id=&quot;_3c1dab1d-ba7d-6271-2025-b1c03637fae1&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;message&lt;/tt&gt; &lt;/td&gt;
 &lt;td id=&quot;_992e7cce-b76d-0504-4361-eff75bf7151d&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;message&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002683</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_6dec24cb-e00d-c8ff-38f3-1576e4adef4e'>_6dec24cb-e00d-c8ff-38f3-1576e4adef4e</a></code></th><td>STANDOC_48</td>
+<td>002687</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_6dec24cb-e00d-c8ff-38f3-1576e4adef4e'>_6dec24cb-e00d-c8ff-38f3-1576e4adef4e</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_6dec24cb-e00d-c8ff-38f3-1576e4adef4e&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_35e9c87d-773c-adf6-3148-c8729c0cdf3f&quot;&gt; &lt;th id=&quot;_50303e0e-7838-7502-7ba8-b3d09d9018eb&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Precono&lt;/th&gt;
 &lt;th id=&quot;_1d87f652-8ba0-aeac-71f0-9cbb7c5d951f&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;OTLP LogRecord&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_a632516e-f156-f37f-9065-0c75054c8350&quot;&gt; &lt;td id=&quot;_49d27571-66d7-93b2-e6fd-db846329f8f0&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;severity&lt;/tt&gt; &lt;tt&gt;error&lt;/tt&gt; &lt;/td&gt;
 &lt;td id=&quot;_3d62e9df-d2a7-cbff-373c-3f74ae66b895&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;severityNumber: 17&lt;/tt&gt;, &lt;tt&gt;severityText: &quot;ERROR&quot;&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002703</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_b602e0d0-bf0a-ab2d-21d9-c2566bf9d7eb'>_b602e0d0-bf0a-ab2d-21d9-c2566bf9d7eb</a></code></th><td>STANDOC_48</td>
+<td>002707</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_b602e0d0-bf0a-ab2d-21d9-c2566bf9d7eb'>_b602e0d0-bf0a-ab2d-21d9-c2566bf9d7eb</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_b602e0d0-bf0a-ab2d-21d9-c2566bf9d7eb&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_7efb2f37-e62c-b088-dfec-1c75357c8ab3&quot;&gt; &lt;th id=&quot;_4ef3087c-f955-992a-7134-5abbf170e294&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Attribute key&lt;/th&gt;
 &lt;th id=&quot;_9c3e9037-58f1-7287-2106-99c9d9ba1b2b&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Value&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_9fea5edd-e459-6bb2-2f7e-b515d6c743df&quot;&gt; &lt;td id=&quot;_e7e29bc0-cfc6-352c-113a-48f900ff999b&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;precono.code&lt;/tt&gt; &lt;/td&gt;
 &lt;td id=&quot;_21ffce90-42e4-cb99-14a0-d031da748683&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;stringValue&lt;/tt&gt; of &lt;tt&gt;code&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>002739</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_78ec6cd8-f463-6454-afca-b21587d52386'>_78ec6cd8-f463-6454-afca-b21587d52386</a></code></th><td>STANDOC_48</td>
+<td>002743</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_78ec6cd8-f463-6454-afca-b21587d52386'>_78ec6cd8-f463-6454-afca-b21587d52386</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_78ec6cd8-f463-6454-afca-b21587d52386&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_e0c3535e-7354-5bb9-7055-a53a1bf4a266&quot;&gt; &lt;th id=&quot;_e719e060-f83a-8001-6ab1-13ba55801f9b&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Precono&lt;/th&gt;
 &lt;th id=&quot;_b64952a2-388b-25f4-3727-e12d9f17bf15&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;OCSF-style field&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
 &lt;tbody&gt; &lt;tr id=&quot;_bdb9ea86-5625-987a-f919-b3a182b7f92b&quot;&gt; &lt;td id=&quot;_850741bc-821c-2872-e64b-92dd4d4666c7&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;message&lt;/tt&gt; &lt;/td&gt;
 &lt;td id=&quot;_5697fd7f-b7ea-725a-b5c1-0b66c4889545&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt; &lt;tt&gt;message&lt;/tt&gt; &lt;/td&gt;</pre></td><td>2</td></tr>
 <tr class="severity2">
-<td>003186</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_a4abec81-e3ce-56b0-fab6-f601d9500f24'>_a4abec81-e3ce-56b0-fab6-f601d9500f24</a></code></th><td>STANDOC_48</td>
+<td>003190</td><th><code><a href='/__w/docs/docs/_site/documents/precono-spec.html#_a4abec81-e3ce-56b0-fab6-f601d9500f24'>_a4abec81-e3ce-56b0-fab6-f601d9500f24</a></code></th><td>STANDOC_48</td>
 <td>(generic warning) Table should have title</td><td><pre>&lt;table id=&quot;_a4abec81-e3ce-56b0-fab6-f601d9500f24&quot;&gt; &lt;colgroup&gt; &lt;col width=&quot;40%&quot;/&gt; &lt;col width=&quot;60%&quot;/&gt; &lt;/colgroup&gt; &lt;thead&gt; &lt;tr id=&quot;_3062edd5-eafe-8302-b27c-245bc756f96b&quot;&gt; &lt;th id=&quot;_f0fd317f-df89-d35e-669e-7c981c02e394&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Repository&lt;/th&gt;
 &lt;th id=&quot;_d2e76e8c-82ff-47ae-a69e-2401f92b3f18&quot; valign=&quot;top&quot; align=&quot;left&quot;&gt;Role&lt;/th&gt;
 &lt;/tr&gt; &lt;/thead&gt;
