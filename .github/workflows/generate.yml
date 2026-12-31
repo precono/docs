@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: "pages-${{ github.ref }}"
@@ -16,28 +16,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     container:
-      image: metanorma/metanorma:latest
+      image: metanorma/metanorma:latest@sha256:9c02549935ef11aae99e892c42687277db47d4206af6aba8ad96eca48a86b850
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Cache Metanorma assets
-        uses: actions-mn/cache@v1
+        uses: actions-mn/cache@9b691ab556630b3e309e3f1a5cc298956c142e4e # v1
 
-      - uses: actions-mn/setup-flavors@main
+      - uses: actions-mn/setup-flavors@ed9514894e1ba462564843c7073f8b2601830c9a # v1
         with:
           extra-flavors: ribose
 
       - name: Metanorma generate site
-        uses: actions-mn/build-and-publish@v2
+        uses: actions-mn/build-and-publish@87e53df9c4a44d628173f3d9c0fc7a9c9ba53d07 # v2
         with:
           agree-to-terms: true
           destination: gh-pages
 
       - name: Deploy generated site to gh-pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('_site/index.html') != ''
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_site
