@@ -24,6 +24,20 @@ The contract covers two kinds of message that share one core:
 These specifications are written in Metanorma to generate standardized
 documentation in multiple formats.
 
+== Audiences and use cases
+
+Precono is for library, linter and compiler authors; CI, build and platform
+engineers; AI-agent, editor and integration developers; observability,
+security and compliance teams; and runtime implementers and standards
+maintainers.
+
+It is used to standardize library diagnostics, normalize and gate CI findings,
+serve schema-grounded diagnostics to agents and editors, declare logging
+channels and route telemetry with policy, enforce classification and
+redaction boundaries, preserve provenance and audit attestations, and
+interoperate with SARIF, LSP and OpenTelemetry. PS 0001 records the normative
+contract and its audience and use cases in detail.
+
 == Document Structure
 
 `sources/`:: source files for Precono specifications in Metanorma format.

@@ -40,6 +40,54 @@ objects, enums, dictionary, profiles and extensions; every runtime is
 validated against it and against the same cross-runtime conformance
 vectors.
 
+=== Audience
+
+PS 0001 is written for:
+
+* library, linter, compiler and tool authors who emit diagnostics or
+  structured telemetry;
+* CI, build and platform engineers who normalize, baseline, gate and report
+  findings;
+* AI-agent, editor and integration developers who consume structured
+  diagnostics programmatically;
+* observability, security and compliance teams that enforce classification,
+  redaction, retention and audit requirements;
+* runtime implementers and standards maintainers building conforming Precono
+  implementations.
+
+=== Use cases
+
+The following representative use cases are non-normative.
+
+* *Standardized library diagnostics.* Libraries and tools emit Diagnostic
+  objects with namespaced codes, severity, locations and optional safe fixes
+  instead of free-form strings; profile fragments declare each library's
+  owned codes, extensions and channels.
+* *CI normalization and gating.* Existing analyzers run through `precono run`,
+  or their SARIF and GitHub annotation output is ingested with
+  `collect --from`; baselines and changed-file scoping isolate new findings,
+  which project to GitHub annotations, SARIF, JUnit, Checkstyle, Code Climate
+  or compact agent context.
+* *Agent-assisted diagnosis and repair.* `precono-mcp` exposes validation,
+  migration, budgeting, workspace checks and consent-gated safe repair with
+  machine-readable tool schemas; PS 0003 defines how MCP servers return
+  Precono diagnostics in tool results.
+* *Editor diagnostics and quickfixes.* `precono-lsp` and the VS Code
+  extension deliver pull diagnostics and turn `Diagnostic.fix.edits` into
+  quickfix code actions.
+* *Logging channels and telemetry routing.* Channel and LogEvent primitives
+  declare structured telemetry; policy evaluation and `preconod` filter,
+  route, escalate, sample and export messages to JSONL, OTLP or local sinks.
+* *Classification, redaction and provenance.* Classification labels and
+  redaction boundaries protect sensitive diagnostics and telemetry; content
+  keys, baselines, provenance and in-toto/SLSA-style attestations support
+  delta analysis, replay and audit.
+* *Interoperability.* Precono imports SARIF 2.1.0 and projects to SARIF, LSP
+  and OTLP rather than replacing those formats or their ecosystems.
+* *Multi-language conformance.* One schema and one conformance testsuite keep
+  Rust, Ruby, Python, TypeScript and Go implementations in agreement on message
+  semantics.
+
 === Scope
 
 Precono standardizes:
