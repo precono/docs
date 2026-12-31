@@ -60,8 +60,32 @@ contract and its audience and use cases in detail.
 * https://github.com/precono/precono-ruby[precono-ruby] -- Ruby gem
 * https://github.com/precono/precono-python[precono-python] -- Python package
 * https://github.com/precono/precono-ts[precono-ts] -- TypeScript package
+* https://github.com/precono/precono-go[precono-go] -- Go module and CLI
+* https://github.com/precono/precono-vscode[precono-vscode] -- VS Code
+  extension for `precono-lsp`
+* https://github.com/precono/precono-skills[precono-skills] -- Agent Skill for
+  coding agents
+* https://github.com/precono/[precono organization] -- all repositories,
+  including the Homebrew tap and Scoop bucket
 * https://github.com/precono/precono.github.io[precono.github.io] -- website,
   https://www.precono.org/[www.precono.org]
+
+== Installation and release verification
+
+Install the Rust reference toolchain from the release installer
+(`install.sh` on macOS/Linux), Homebrew (`brew install precono/tap/precono`),
+Scoop (`scoop bucket add precono https://github.com/precono/scoop-bucket` then
+`scoop install precono`), `cargo install precono`, or the prebuilt release
+archives. Language packages are available as `gem install precono`,
+`pip install precono`, `npm install precono` and
+`go install github.com/precono/precono-go/cmd/precono@latest`.
+
+Every Rust release attaches `SHA256SUMS` covering all assets, a deterministic
+CycloneDX 1.5 `sbom.json` and GitHub build-provenance attestations; Python,
+TypeScript, Go, Ruby and VS Code releases attach their distributions, CLIs or
+VSIX with checksums and SBOMs. Verify with `gh attestation verify <asset>
+--repo precono/<repository>` and `scripts/verify-checksum.sh` in
+`precono-rs`.
 
 == Building the Documentation
 
