@@ -81,11 +81,12 @@ archives. Language packages are available as `gem install precono`,
 `go install github.com/precono/precono-go/cmd/precono@latest`.
 
 Every Rust release attaches `SHA256SUMS` covering all assets, a deterministic
-CycloneDX 1.5 `sbom.json` and GitHub build-provenance attestations; Python,
-TypeScript, Go, Ruby and VS Code releases attach their distributions, CLIs or
-VSIX with checksums and SBOMs. Verify with `gh attestation verify <asset>
---repo precono/<repository>` and `scripts/verify-checksum.sh` in
-`precono-rs`.
+CycloneDX 1.5 `sbom.json`, GitHub build-provenance attestations and an offline
+`provenance.sigstore.json` attestation bundle; Python, TypeScript, Go, Ruby and
+VS Code releases attach their distributions, CLIs or VSIX with checksums, SBOMs
+and `provenance.sigstore.json` bundles. Verify with `gh attestation verify
+<asset> --repo precono/<repository>` (or offline with `--bundle
+provenance.sigstore.json`) and `scripts/verify-checksum.sh` in `precono-rs`.
 
 == Building the Documentation
 
