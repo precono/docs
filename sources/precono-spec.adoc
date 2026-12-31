@@ -1291,6 +1291,18 @@ Every runtime ships a `precono` command-line interface:
 * `precono schema [NAME]` lists the schema target names, or with `NAME`
   prints one embedded schema, enums, dictionary or manifest document
   (exit `2` on an unknown name).
+* `precono init [--dir DIR] [--force] [--preset NAME]...` creates
+  `.precono/config.json` from checks detected in `Cargo.toml`, Python project
+  files, `package.json` and `go.mod`, or from explicit preset names
+  (`cargo-json`, `clippy`, `eslint`, `ruff`, `mypy`, `pyright`, `go-vet`).
+  The generated file includes the default `.precono/baseline.json` path and
+  is validated before writing; an existing config is not overwritten without
+  `--force`.
+* `precono doctor [--config FILE] [--dir DIR] [--json]` validates the project
+  configuration, resolves each check working directory, verifies each check
+  command exists on `PATH` or relative to the working directory, and reports
+  whether the configured baseline file exists. It exits `1` when any check
+  has an error; `--json` prints a canonical JSON report.
 * `precono version` and `precono --version` print the runtime version.
 * `precono migrate FILE` prints the canonical JSON of a schema 0.3.0 migration
   of a 0.1/0.2 document.
