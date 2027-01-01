@@ -1743,7 +1743,7 @@ Ractors.
   Ruby value objects remain stdlib-only (`json`). Precompiled platform gems
   ship the Magnus extension for Linux (x86_64 and aarch64, GNU libc and musl),
   macOS (x86_64 and arm64) and Windows (x64 and arm64 UCRT), with binaries for
-  Ruby 3.1 through 4.0 under `lib/precono/<major.minor>/`; the `ruby` platform
+  Ruby 3.1 through 4.1 under `lib/precono/<major.minor>/`; the `ruby` platform
   gem is stdlib-only pure Ruby with no install-time build, and the loader
   keeps the pure-Ruby engine as a fallback when the extension is not built.
   Ruby < 3.2 has no `Data.define`: the runtime carries a small `Data` shim in
@@ -2473,7 +2473,7 @@ The runtimes are published for the following platforms and architectures:
   as `*-linux-musl`), macOS x86_64 (`x86_64-darwin`) and arm64
   (`arm64-darwin`), and Windows x64 (`x64-mingw-ucrt`) and arm64
   (`aarch64-mingw-ucrt`). Each platform gem carries the Magnus extension for
-  Ruby 3.1 through 4.0. The `ruby` platform gem is the stdlib-only pure-Ruby
+  Ruby 3.1 through 4.1. The `ruby` platform gem is the stdlib-only pure-Ruby
   implementation with no install-time build, so platforms without a matching
   native gem (or without Rust, cargo, make or Ruby headers) install and run
   with the pure-Ruby engine.
