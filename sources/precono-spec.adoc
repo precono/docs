@@ -1740,9 +1740,13 @@ Ractors.
   RFC 8785 canonical JSON run in the Rust `precono-rs` core through a Magnus
   native extension (`ext/precono_native`, built with `rb_sys`); the extension
   is marked Ractor-safe, so validation and parsing run inside a Ractor. The
-  Ruby value objects remain stdlib-only (`json`), and the pure-Ruby engine is
-  kept as a fallback when the extension is not built. Ruby < 3.2 has no
-  `Data.define`: the runtime carries a small `Data` shim in
+  Ruby value objects remain stdlib-only (`json`). Precompiled platform gems
+  ship the Magnus extension for Linux (x86_64 and aarch64, GNU libc and musl),
+  macOS (x86_64 and arm64) and Windows (x64 and arm64 UCRT), with binaries for
+  Ruby 3.1 through 4.0 under `lib/precono/<major.minor>/`; the `ruby` platform
+  gem is stdlib-only pure Ruby with no install-time build, and the loader
+  keeps the pure-Ruby engine as a fallback when the extension is not built.
+  Ruby < 3.2 has no `Data.define`: the runtime carries a small `Data` shim in
   `lib/precono.rb`, built with class-eval strings so its methods stay
   Ractor-shareable.
 
@@ -2451,14 +2455,43 @@ in Go, or an unbuilt extension in Ruby/Python).
 | `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
 | `precono-testsuite` | Cross-runtime JSON conformance vectors.
 | `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, SARIF ingestion, the C ABI crate (`precono-ffi`), the `preconod` local aggregator and the `precono-lsp` language server and `precono-mcp` MCP server binaries.
-| `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, Magnus native extension over `precono-rs`, generator specs.
-| `precono-python` | Python package (`precono`): frozen dataclasses, PyO3 abi3 native extension over `precono-rs`, pytest suite.
+| `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, pure-Ruby source gem plus precompiled platform gems carrying the Magnus native extension over `precono-rs`, generator specs.
+| `precono-python` | Python package (`precono`): frozen dataclasses, PyO3 abi3 native extension over `precono-rs`, precompiled multi-platform wheels and sdist, pytest suite.
 | `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, WebAssembly `precono-rs` core, `node --test` suite, and the `precono/browser` entry.
 | `precono-go` | Go package (`precono`, Go >= 1.22): cgo binding to bundled `precono-rs` static libraries (C ABI), pure-Go fallback, CLI and full conformance suite.
 | `precono-vscode` | VS Code extension: LSP client for `precono-lsp` with diagnostics and fix code actions; VSIX release artifacts.
 | `precono-skills` | Agent Skill (`skills/precono/SKILL.md`) for agent platforms.
 | `precono.github.io` | Website: playground, llms.txt, standards radar and documentation.
 |===
+
+=== Distribution platforms
+
+The runtimes are published for the following platforms and architectures:
+
+* *Ruby (`precono`)* -- `gem install precono` selects a precompiled native
+  platform gem on Linux x86_64 and aarch64 (GNU libc as `*-linux-gnu` and musl
+  as `*-linux-musl`), macOS x86_64 (`x86_64-darwin`) and arm64
+  (`arm64-darwin`), and Windows x64 (`x64-mingw-ucrt`) and arm64
+  (`aarch64-mingw-ucrt`). Each platform gem carries the Magnus extension for
+  Ruby 3.1 through 4.0. The `ruby` platform gem is the stdlib-only pure-Ruby
+  implementation with no install-time build, so platforms without a matching
+  native gem (or without Rust, cargo, make or Ruby headers) install and run
+  with the pure-Ruby engine.
+* *Python (`precono`)* -- `pip install precono` publishes `cp39-abi3` wheels
+  for manylinux2014 x86_64 and aarch64, manylinux_2_28 ppc64le and s390x,
+  musllinux_1_2 x86_64, aarch64, armv7l and riscv64, macOS
+  `macosx_11_0_universal2`, and Windows `win_amd64`, `win_arm64` and `win32`,
+  plus a source distribution. Wheels bundle the PyO3 native extension and the
+  schema documents; the sdist builds the extension with maturin.
+* *Rust (`precono`)* -- the crate on crates.io, release archives for Linux
+  x86_64 and aarch64, macOS x86_64 and arm64, and Windows x86_64, the
+  checksum-verified `install.sh`, Homebrew and Scoop, and `linux/amd64` and
+  `linux/arm64` container images.
+* *TypeScript (`precono`)* -- the npm package with the Rust core embedded as
+  WebAssembly for Node and the `precono/browser` entry.
+* *Go (`precono`)* -- the module with bundled `precono-rs` C ABI static
+  libraries for the supported cgo platforms, and a pure-Go fallback when cgo is
+  unavailable.
 
 Each runtime also ships the `precono` command-line interface (`validate`,
 `canonicalize`, `collect --merge`, `schema [NAME]`, `version` / `--version`,
