@@ -2484,9 +2484,9 @@ The runtimes are published for the following platforms and architectures:
   plus a source distribution. Wheels bundle the PyO3 native extension and the
   schema documents; the sdist builds the extension with maturin.
 * *Rust (`precono`)* -- the crate on crates.io, release archives for Linux
-  x86_64 and aarch64, macOS x86_64 and arm64, and Windows x86_64, the
-  checksum-verified `install.sh`, Homebrew and Scoop, and `linux/amd64` and
-  `linux/arm64` container images.
+  x86_64 and aarch64 (GNU libc and musl), macOS x86_64 and arm64, and Windows
+  x86_64 and arm64, the checksum-verified `install.sh` (with musl detection),
+  Homebrew and Scoop, and `linux/amd64` and `linux/arm64` container images.
 * *TypeScript (`precono`)* -- the npm package with the Rust core embedded as
   WebAssembly for Node and the `precono/browser` entry.
 * *Go (`precono`)* -- the module with bundled `precono-rs` C ABI static
