@@ -1736,8 +1736,13 @@ Ractors.
   (`Precono::SEVERITIES`, `Precono::LEVELS`, `Precono::STATUSES`) and for
   `Precono::Registry` instances (frozen after construction, profiles
   deep-frozen). `Violation` value objects returned by validation are frozen.
-* The gem is stdlib-only (`json`) and supports Ruby >= 3.1. Ruby < 3.2 has
-  no `Data.define`: the runtime carries a small `Data` shim in
+* The gem supports Ruby >= 3.1. Validation, profile lint/registry checks and
+  RFC 8785 canonical JSON run in the Rust `precono-rs` core through a Magnus
+  native extension (`ext/precono_native`, built with `rb_sys`); the extension
+  is marked Ractor-safe, so validation and parsing run inside a Ractor. The
+  Ruby value objects remain stdlib-only (`json`), and the pure-Ruby engine is
+  kept as a fallback when the extension is not built. Ruby < 3.2 has no
+  `Data.define`: the runtime carries a small `Data` shim in
   `lib/precono.rb`, built with class-eval strings so its methods stay
   Ractor-shareable.
 
@@ -2431,16 +2436,25 @@ reference artifacts.
 
 === Runtimes
 
+Validation, profile lint/registry checks and RFC 8785 canonical JSON are
+implemented once in the Rust `precono-rs` core. Every language runtime binds
+that core through its native FFI: a Magnus extension in Ruby, a PyO3 abi3
+extension in Python, a WebAssembly module in TypeScript (embedded for both the
+Node and browser entries), and the C ABI via cgo in Go. The shared conformance
+vectors pin parity across the bindings; each runtime also retains its pure
+language engine as a fallback when the binding is unavailable (`CGO_ENABLED=0`
+in Go, or an unbuilt extension in Ruby/Python).
+
 [cols="2,3",options="header"]
 |===
 | Repository | Role
 | `precono-schema` | Single source of truth: JSON Schema, enums, dictionary, profile fragments, validation script.
 | `precono-testsuite` | Cross-runtime JSON conformance vectors.
-| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, SARIF ingestion, the `preconod` local aggregator and the `precono-lsp` language server and `precono-mcp` MCP server binaries.
-| `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, generator specs.
-| `precono-python` | Python package (`precono`): frozen dataclasses, stdlib validation, pytest suite.
-| `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, `node --test` suite, and the `precono/browser` entry.
-| `precono-go` | Go package (`precono`, Go >= 1.22): stdlib-only models, validation, CLI and full conformance suite.
+| `precono-rs` | Rust engine crate (`precono`): serde models, embedded schema validation, registry, SARIF ingestion, the C ABI crate (`precono-ffi`), the `preconod` local aggregator and the `precono-lsp` language server and `precono-mcp` MCP server binaries.
+| `precono-ruby` | Ruby gem (`precono`): frozen, Ractor-safe `Data` value objects, Magnus native extension over `precono-rs`, generator specs.
+| `precono-python` | Python package (`precono`): frozen dataclasses, PyO3 abi3 native extension over `precono-rs`, pytest suite.
+| `precono-ts` | TypeScript package (`precono`): typed models, `parse*` and `*ToJson` functions, WebAssembly `precono-rs` core, `node --test` suite, and the `precono/browser` entry.
+| `precono-go` | Go package (`precono`, Go >= 1.22): cgo binding to bundled `precono-rs` static libraries (C ABI), pure-Go fallback, CLI and full conformance suite.
 | `precono-vscode` | VS Code extension: LSP client for `precono-lsp` with diagnostics and fix code actions; VSIX release artifacts.
 | `precono-skills` | Agent Skill (`skills/precono/SKILL.md`) for agent platforms.
 | `precono.github.io` | Website: playground, llms.txt, standards radar and documentation.
