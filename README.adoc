@@ -58,7 +58,7 @@ contract and its audience and use cases in detail.
   cross-runtime conformance vectors
 * https://github.com/precono/precono-rs[precono-rs] -- Rust engine
 * https://github.com/precono/precono-ruby[precono-ruby] -- Ruby gem
-* https://github.com/precono/precono-python[precono-python] -- Python package
+* https://github.com/precono/precono-py[precono-python] -- Python package
 * https://github.com/precono/precono-ts[precono-ts] -- TypeScript package
 * https://github.com/precono/precono-go[precono-go] -- Go module and CLI
 * https://github.com/precono/precono-vscode[precono-vscode] -- VS Code
