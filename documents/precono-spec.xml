@@ -1808,19 +1808,19 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </clause>
 </clause>
 
-<clause id="_caedf6da-a189-f845-1e85-bdf5153a9910" anchor="ractor-safety" obligation="normative">
+<clause id="_40bffc5f-0c89-33c1-8af6-619ca27366b1" anchor="ractor-safety" obligation="normative">
 <title id="_2244bfa5-f907-a033-06b9-343d6504486c">Ractor safety</title>
 <p id="_b36ab5ef-4e45-77ad-9f65-29a9e8c76291">Precono’s Ruby runtime is designed for the Ractor stack: models are immutable, shareable value objects, and no mutable global state sits between Ractors.</p>
 
-<clause id="_1fd9ea7f-55c2-746e-b9d6-6b712999837e" obligation="normative">
+<clause id="_10845009-6810-6a60-d3ea-2a781f7d4ed2" obligation="normative">
 <title id="_3855bcba-405b-e392-85df-bc88b236e563">Frozen, shareable value objects</title>
-<ul id="_30e83c03-08f7-ba76-3cba-5c4129c8a8db"><li><p id="_5b8be3f7-af3a-a9bd-09d3-284118a7b9b3">Models are <tt>Data</tt>-based value objects: <tt>Precono::Diagnostic</tt>, <tt>Precono::Location</tt>, <tt>Precono::Position</tt>, <tt>Precono::Range</tt>, <tt>Precono::RelatedDiagnostic</tt>, <tt>Precono::Channel</tt>, <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostics</tt>. <tt>Data</tt> instances are frozen at construction.</p>
+<ul id="_f110e670-2e94-7593-cb82-96d3a012aa60"><li><p id="_5b8be3f7-af3a-a9bd-09d3-284118a7b9b3">Models are <tt>Data</tt>-based value objects: <tt>Precono::Diagnostic</tt>, <tt>Precono::Location</tt>, <tt>Precono::Position</tt>, <tt>Precono::Range</tt>, <tt>Precono::RelatedDiagnostic</tt>, <tt>Precono::Channel</tt>, <tt>Precono::LogEvent</tt> and <tt>Precono::Diagnostics</tt>. <tt>Data</tt> instances are frozen at construction.</p>
 </li>
 <li><p id="_0e5ed80b-0cee-9fd6-28b9-0254a4dfccd6">Constructors deep-freeze every nested value — strings are frozen; arrays and hashes are rebuilt and frozen recursively (<tt>Precono::DeepFreeze</tt>). A parsed  <tt>Diagnostic</tt> is therefore <tt>Ractor.shareable?</tt> even when it carries <tt>location</tt>, <tt>related</tt>, <tt>notes</tt>, <tt>metadata</tt> and <tt>unmapped</tt>.</p>
 </li>
 <li><p id="_7c9474a9-de6b-96b8-f5c0-e069ea3ef32c"><tt>Ractor.shareable?</tt> holds for the enum vocabularies (<tt>Precono::SEVERITIES</tt>, <tt>Precono::LEVELS</tt>, <tt>Precono::STATUSES</tt>) and for <tt>Precono::Registry</tt> instances (frozen after construction, profiles deep-frozen).  <tt>Violation</tt> value objects returned by validation are frozen.</p>
 </li>
-<li><p id="_56cb509d-dbc5-6cfe-df4e-2ceb93205195">The gem supports Ruby &gt;= 3.1. Validation, profile lint/registry checks and RFC 8785 canonical JSON run in the Rust  <tt>precono-rs</tt> core through a Magnus native extension (<tt>ext/precono_native</tt>, built with <tt>rb_sys</tt>); the extension is marked Ractor-safe, so validation and parsing run inside a Ractor. The Ruby value objects remain stdlib-only (<tt>json</tt>), and the pure-Ruby engine is kept as a fallback when the extension is not built. Ruby &lt; 3.2 has no <tt>Data.define</tt>: the runtime carries a small <tt>Data</tt> shim in <tt>lib/precono.rb</tt>, built with class-eval strings so its methods stay Ractor-shareable.</p>
+<li><p id="_37443418-45d3-e60e-16d3-34b5466fdcdc">The gem supports Ruby &gt;= 3.1. Validation, profile lint/registry checks and RFC 8785 canonical JSON run in the Rust  <tt>precono-rs</tt> core through a Magnus native extension (<tt>ext/precono_native</tt>, built with <tt>rb_sys</tt>); the extension is marked Ractor-safe, so validation and parsing run inside a Ractor. The Ruby value objects remain stdlib-only (<tt>json</tt>). Precompiled platform gems ship the Magnus extension for Linux (x86_64 and aarch64, GNU libc and musl), macOS (x86_64 and arm64) and Windows (x64 and arm64 UCRT), with binaries for Ruby 3.1 through 4.0 under  <tt>lib/precono/&lt;major.minor&gt;/</tt>; the <tt>ruby</tt> platform gem is stdlib-only pure Ruby with no install-time build, and the loader keeps the pure-Ruby engine as a fallback when the extension is not built. Ruby &lt; 3.2 has no  <tt>Data.define</tt>: the runtime carries a small <tt>Data</tt> shim in <tt>lib/precono.rb</tt>, built with class-eval strings so its methods stay Ractor-shareable.</p>
 </li>
 </ul>
 </clause>
@@ -2272,7 +2272,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <p id="_5a4cf01f-b72b-682b-15a9-6882668d06e0">Precono processes untrusted input: messages, profiles, registries, policies, workspace configuration and streams are untrusted JSON data. Validation, parsing and evaluation never execute code and perform no I/O beyond reading the given files and writing to the configured output sinks. Configured check commands execute argv arrays without a shell with a scrubbed environment that omits tokens and secrets; workspace-aware MCP tools additionally require <tt>--allow-exec</tt>, are confined to the workspace root, reject traversal and symlink escapes, and enforce timeouts and output caps.  <tt>--trusted-config-sha256</tt> pins configuration content.  <tt>precono_apply_fix</tt> writes only safe fixes, only with  <tt>--allow-write</tt>, and uses transactional multi-file writes with rollback. The in-memory  <tt>precono-mcp</tt> tools operate on JSON values and never read or write files. The optional MCP HTTP transport requires bearer authentication by default and provides OAuth protected-resource metadata; its HTTP responses use no TLS directly, so deploy behind a TLS reverse proxy. The  <tt>precono-lsp</tt> server reads artifact files referenced by  <tt>Diagnostic.fix.edits</tt> to convert offsets to LSP ranges. Each runtime ships a  <tt>SECURITY.md</tt> describing its threat model and scope; vulnerabilities are reported privately through GitHub private vulnerability reporting and never as public issues. The command-line tools perform no network transport except explicit  <tt>otlp-http://</tt>/<tt>otlp-proto://</tt> sinks (which support retries and custom auth headers but use plain HTTP without TLS; terminate TLS in front of the receiver or on the OpenTelemetry Collector). Each runtime includes deterministic fuzz smoke tests over random JSON input in addition to the conformance vectors.</p>
 </clause>
 
-<clause id="_6e4ef9f7-e1ac-40f5-aaa5-b3e891956c87" obligation="normative">
+<clause id="_62cfbbed-dae5-bc34-6082-34d8c89dafdc" obligation="normative">
 <title id="_80661233-b3c1-0e7d-ca11-cb9a2c07ad75">Conformance</title>
 <clause id="_50540131-e577-9c24-cef7-fb75089c4a37" anchor="conformance-classes" obligation="normative">
 <title id="_ef2a6107-0138-ea4c-234e-ebc2b84d40e6">Conformance classes</title>
@@ -2348,11 +2348,11 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <p id="_5ff01340-c6ae-2307-905e-e79823e43236">Beyond the shared vectors, precono-testsuite CI runs independent-engine checks: the valid, invalid, roundtrip, unmapped, JSON-LD and profile vectors are re-validated with Python  <tt>jsonschema</tt> and with <tt>ajv</tt> (draft 2020-12), projection goldens are structurally checked and SARIF outputs are validated against the official OASIS SARIF 2.1.0 JSON Schema (checksum-pinned), and the JSON-LD vocabulary is expanded with  <tt>pyld</tt>. A seeded cross-runtime differential fuzz harness (<tt>scripts/differential_fuzz.py</tt>) runs <tt>validate</tt> and  <tt>canonicalize</tt> through the Ruby, Rust, Python and TypeScript CLIs and requires identical exit codes, normalized error sets and canonical output; <tt>scripts/benchmark.py</tt> enforces generous per-invocation time budgets across the same CLIs; and  <tt>scripts/conformance_cli.py</tt> lets any Precono-compatible CLI self-certify against the shared vectors. Runtime CI additionally runs property-invariant fuzz smoke tests (validation totality, canonical JSON and migration idempotence, fix-applier totality) and uploads generated API reference artifacts.</p>
 </clause>
 
-<clause id="_5fa698b2-f2e5-83ca-53e2-d302c2c46534" obligation="normative">
+<clause id="_47ce0435-bbf7-db2f-c469-55c90fb5650e" obligation="normative">
 <title id="_89bcdbca-e231-05b9-eec3-709ef81a6ffc">Runtimes</title>
-<p id="_4955f3d8-460e-2f22-3d91-054cbec8b9b4">Validation, profile lint/registry checks and RFC 8785 canonical JSON are implemented once in the Rust  <tt>precono-rs</tt> core. Every language runtime binds that core through its native FFI: a Magnus extension in Ruby, a PyO3 abi3 extension in Python, a WebAssembly module in TypeScript (embedded for both the Node and browser entries), and the C ABI via cgo in Go. The shared conformance vectors pin parity across the bindings; each runtime also retains its pure language engine as a fallback when the binding is unavailable (<tt>CGO_ENABLED=0</tt> in Go, or an unbuilt extension in Ruby/Python).</p>
+<p id="_54b32278-cb48-eb7c-7126-1fb1f51693c1">Validation, profile lint/registry checks and RFC 8785 canonical JSON are implemented once in the Rust  <tt>precono-rs</tt> core. Every language runtime binds that core through its native FFI: a Magnus extension in Ruby, a PyO3 abi3 extension in Python, a WebAssembly module in TypeScript (embedded for both the Node and browser entries), and the C ABI via cgo in Go. The shared conformance vectors pin parity across the bindings; each runtime also retains its pure language engine as a fallback when the binding is unavailable (<tt>CGO_ENABLED=0</tt> in Go, or an unbuilt extension in Ruby/Python).</p>
 
-<table id="_f789543d-a0a6-87a1-e3ae-e712cabee7ea"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_3062edd5-eafe-8302-b27c-245bc756f96b"><th id="_f0fd317f-df89-d35e-669e-7c981c02e394" valign="top" align="left">Repository</th>
+<table id="_e39ecadf-6d6f-c412-eb35-3be6e20278d3"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_3062edd5-eafe-8302-b27c-245bc756f96b"><th id="_f0fd317f-df89-d35e-669e-7c981c02e394" valign="top" align="left">Repository</th>
 <th id="_d2e76e8c-82ff-47ae-a69e-2401f92b3f18" valign="top" align="left">Role</th>
 </tr></thead>
 <tbody><tr id="_6d28aa78-15fc-19ee-a3a6-50bb77c9471d"><td id="_d821e7b5-213e-9d3e-ee7d-ce49e331c3ef" valign="top" align="left"><tt>precono-schema</tt></td>
@@ -2361,10 +2361,10 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <td id="_b12ca12d-898c-3824-898e-3810bc09acc5" valign="top" align="left">Cross-runtime JSON conformance vectors.</td>
 </tr><tr id="_a49dd744-fe20-bd7c-1605-8c7b51978c28"><td id="_b8b86d7e-4506-ed08-0794-759e661a2252" valign="top" align="left"><tt>precono-rs</tt></td>
 <td id="_c1216bf7-fc18-5a1d-d302-2e5c17b4ae36" valign="top" align="left">Rust engine crate (<tt>precono</tt>): serde models, embedded schema validation, registry, SARIF ingestion, the C ABI crate (<tt>precono-ffi</tt>), the <tt>preconod</tt> local aggregator and the <tt>precono-lsp</tt> language server and <tt>precono-mcp</tt> MCP server binaries.</td>
-</tr><tr id="_47b60c58-e5c7-1f9e-fd94-4030511a7937"><td id="_2d363289-3368-319f-ab29-258acc0150f7" valign="top" align="left"><tt>precono-ruby</tt></td>
-<td id="_2998e0aa-807c-3bb8-5048-56cfdf5c2643" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, Magnus native extension over <tt>precono-rs</tt>, generator specs.</td>
-</tr><tr id="_4bed9a73-a9a4-6e02-1350-11cbd6f55b6a"><td id="_40fbe949-05c9-bc95-b1c8-4e22ec7bbd6c" valign="top" align="left"><tt>precono-python</tt></td>
-<td id="_3ec72f8d-8c97-e0bc-9811-d843e42144b9" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, PyO3 abi3 native extension over <tt>precono-rs</tt>, pytest suite.</td>
+</tr><tr id="_21e3e242-37d3-7e17-bfd6-e07bffac8228"><td id="_2d363289-3368-319f-ab29-258acc0150f7" valign="top" align="left"><tt>precono-ruby</tt></td>
+<td id="_a8b41dbf-2b6f-146c-7860-d1fb1b1ec855" valign="top" align="left">Ruby gem (<tt>precono</tt>): frozen, Ractor-safe <tt>Data</tt> value objects, pure-Ruby source gem plus precompiled platform gems carrying the Magnus native extension over <tt>precono-rs</tt>, generator specs.</td>
+</tr><tr id="_ac675296-520a-6ed8-7f9d-c422f1d9e4ec"><td id="_40fbe949-05c9-bc95-b1c8-4e22ec7bbd6c" valign="top" align="left"><tt>precono-python</tt></td>
+<td id="_e38dfadd-a068-328e-8aee-3fcf229e2f44" valign="top" align="left">Python package (<tt>precono</tt>): frozen dataclasses, PyO3 abi3 native extension over <tt>precono-rs</tt>, precompiled multi-platform wheels and sdist, pytest suite.</td>
 </tr><tr id="_dc228945-62cd-476a-e895-bf30a9a84993"><td id="_f3c049e5-909b-9479-3419-df1d7132b4e1" valign="top" align="left"><tt>precono-ts</tt></td>
 <td id="_9b01eb61-a2e6-0482-eb40-04db02b3d6f6" valign="top" align="left">TypeScript package (<tt>precono</tt>): typed models, <tt>parse*</tt> and <tt>*ToJson</tt> functions, WebAssembly <tt>precono-rs</tt> core, <tt>node --test</tt> suite, and the <tt>precono/browser</tt> entry.</td>
 </tr><tr id="_9aad4532-140c-7953-6764-9be4d39c3c01"><td id="_29c6ef21-6a64-8b12-0856-56bce1b25503" valign="top" align="left"><tt>precono-go</tt></td>
@@ -2377,10 +2377,27 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <td id="_bf0d4103-c5e6-12a5-9921-04a383e730de" valign="top" align="left">Website: playground, llms.txt, standards radar and documentation.</td>
 </tr></tbody>
 </table>
+</clause>
 
-<p id="_a3c82eb1-c475-23c9-7708-d09e23da62de">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>); the Rust reference runtime additionally implements the workflow commands  <tt>run</tt> (including <tt>custom</tt> adapters), <tt>report</tt>, <tt>profile</tt>, <tt>repair</tt>, <tt>collect --from</tt> and the baseline/redaction/verified-fix extensions. The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
+<clause id="_d6e5380f-5536-7785-c62c-d2ed5a634f05" obligation="normative">
+<title id="_a8e6be1f-4d47-b8ff-6c50-4de2e147b838">Distribution platforms</title>
+<p id="_c5064bfb-3211-05bc-880a-53b206726466">The runtimes are published for the following platforms and architectures:</p>
 
-<p id="_ae51ffed-8584-1223-1377-854edafe43ea">All repositories are licensed under the MIT License.</p>
+<ul id="_35901568-ca64-0873-63d0-8cef8d71bead"><li><p id="_85ca2ada-8c4b-0e0d-8f9e-6d3940f10f88"><strong>Ruby (<tt>precono</tt>)</strong> — <tt>gem install precono</tt> selects a precompiled native platform gem on Linux x86_64 and aarch64 (GNU libc as  <tt>*-linux-gnu</tt> and musl as  <tt>*-linux-musl</tt>), macOS x86_64 (<tt>x86_64-darwin</tt>) and arm64 (<tt>arm64-darwin</tt>), and Windows x64 (<tt>x64-mingw-ucrt</tt>) and arm64 (<tt>aarch64-mingw-ucrt</tt>). Each platform gem carries the Magnus extension for Ruby 3.1 through 4.0. The  <tt>ruby</tt> platform gem is the stdlib-only pure-Ruby implementation with no install-time build, so platforms without a matching native gem (or without Rust, cargo, make or Ruby headers) install and run with the pure-Ruby engine.</p>
+</li>
+<li><p id="_b7e76591-be6a-4f47-dfb8-f0d2d0b8ccc4"><strong>Python (<tt>precono</tt>)</strong> — <tt>pip install precono</tt> publishes <tt>cp39-abi3</tt> wheels for manylinux2014 x86_64 and aarch64, manylinux_2_28 ppc64le and s390x, musllinux_1_2 x86_64, aarch64, armv7l and riscv64, macOS <tt>macosx_11_0_universal2</tt>, and Windows <tt>win_amd64</tt>, <tt>win_arm64</tt> and <tt>win32</tt>, plus a source distribution. Wheels bundle the PyO3 native extension and the schema documents; the sdist builds the extension with maturin.</p>
+</li>
+<li><p id="_0e3f0a51-885d-60dd-054d-c8dc3827f3ad"><strong>Rust (<tt>precono</tt>)</strong> — the crate on crates.io, release archives for Linux x86_64 and aarch64, macOS x86_64 and arm64, and Windows x86_64, the checksum-verified  <tt>install.sh</tt>, Homebrew and Scoop, and <tt>linux/amd64</tt> and <tt>linux/arm64</tt> container images.</p>
+</li>
+<li><p id="_333f3a1a-2bea-c496-e26f-7a4198c72c5f"><strong>TypeScript (<tt>precono</tt>)</strong> — the npm package with the Rust core embedded as WebAssembly for Node and the  <tt>precono/browser</tt> entry.</p>
+</li>
+<li><p id="_ec9fc318-9fc6-f0d7-1f34-bb989fb19a09"><strong>Go (<tt>precono</tt>)</strong> — the module with bundled <tt>precono-rs</tt> C ABI static libraries for the supported cgo platforms, and a pure-Go fallback when cgo is unavailable.</p>
+</li>
+</ul>
+
+<p id="_4858e49a-fc6c-30e3-fedd-9e4f61eabfd0">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>); the Rust reference runtime additionally implements the workflow commands  <tt>run</tt> (including <tt>custom</tt> adapters), <tt>report</tt>, <tt>profile</tt>, <tt>repair</tt>, <tt>collect --from</tt> and the baseline/redaction/verified-fix extensions. The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
+
+<p id="_eaa6b593-a908-08cb-a618-3f4ca23c5bef">All repositories are licensed under the MIT License.</p>
 </clause>
 </clause>
 </sections>
