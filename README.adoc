@@ -82,11 +82,14 @@ archives. Language packages are available as `gem install precono`,
 
 Every Rust release attaches `SHA256SUMS` covering all assets, a deterministic
 CycloneDX 1.5 `sbom.json`, GitHub build-provenance attestations and an offline
-`provenance.sigstore.json` attestation bundle; Python, TypeScript, Go, Ruby and
-VS Code releases attach their distributions, CLIs or VSIX with checksums, SBOMs
-and `provenance.sigstore.json` bundles. Verify with `gh attestation verify
-<asset> --repo precono/<repository>` (or offline with `--bundle
-provenance.sigstore.json`) and `scripts/verify-checksum.sh` in `precono-rs`.
+`provenance.sigstore.json` attestation bundle (also published as
+`provenance.intoto.jsonl`, the same Sigstore bundle under the SLSA JSONL
+filename convention); Python, TypeScript, Go, Ruby and VS Code releases attach
+their distributions, CLIs or VSIX with checksums, SBOMs and
+`provenance.sigstore.json` / `provenance.intoto.jsonl` bundles. Verify with
+`gh attestation verify <asset> --repo precono/<repository>` (or offline with
+`--bundle provenance.sigstore.json`, or `--bundle provenance.intoto.jsonl`) and
+`scripts/verify-checksum.sh` in `precono-rs`.
 
 == Building the Documentation
 
