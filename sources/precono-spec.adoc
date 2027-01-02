@@ -2479,6 +2479,25 @@ in Go, or an unbuilt extension in Ruby/Python).
 | `precono.github.io` | Website: playground, llms.txt, standards radar and documentation.
 |===
 
+=== Runtime conformance claims
+
+The current runtime repositories claim the following conformance classes
+(<<conformance-classes>>):
+
+[cols="2,3",options="header"]
+|===
+| Runtime repository | Claimed classes
+| `precono-rs` (Rust reference) | core, workflow, mcp, lsp, collector
+| `precono-ruby` | core
+| `precono-python` | core
+| `precono-ts` | core
+| `precono-go` | core
+|===
+
+The `precono-vscode` extension is an LSP client for `precono-lsp`, not a
+schema runtime, and the `precono-skills` Agent Skill documents usage of the
+CLIs and servers; neither claims a schema conformance class.
+
 === Distribution platforms
 
 The runtimes are published for the following platforms and architectures:
