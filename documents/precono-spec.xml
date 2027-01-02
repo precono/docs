@@ -2277,7 +2277,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 <p id="_5a4cf01f-b72b-682b-15a9-6882668d06e0">Precono processes untrusted input: messages, profiles, registries, policies, workspace configuration and streams are untrusted JSON data. Validation, parsing and evaluation never execute code and perform no I/O beyond reading the given files and writing to the configured output sinks. Configured check commands execute argv arrays without a shell with a scrubbed environment that omits tokens and secrets; workspace-aware MCP tools additionally require <tt>--allow-exec</tt>, are confined to the workspace root, reject traversal and symlink escapes, and enforce timeouts and output caps.  <tt>--trusted-config-sha256</tt> pins configuration content.  <tt>precono_apply_fix</tt> writes only safe fixes, only with  <tt>--allow-write</tt>, and uses transactional multi-file writes with rollback. The in-memory  <tt>precono-mcp</tt> tools operate on JSON values and never read or write files. The optional MCP HTTP transport requires bearer authentication by default and provides OAuth protected-resource metadata; its HTTP responses use no TLS directly, so deploy behind a TLS reverse proxy. The  <tt>precono-lsp</tt> server reads artifact files referenced by  <tt>Diagnostic.fix.edits</tt> to convert offsets to LSP ranges. Each runtime ships a  <tt>SECURITY.md</tt> describing its threat model and scope; vulnerabilities are reported privately through GitHub private vulnerability reporting and never as public issues. The command-line tools perform no network transport except explicit  <tt>otlp-http://</tt>/<tt>otlp-proto://</tt> sinks (which support retries and custom auth headers but use plain HTTP without TLS; terminate TLS in front of the receiver or on the OpenTelemetry Collector). Each runtime includes deterministic fuzz smoke tests over random JSON input in addition to the conformance vectors.</p>
 </clause>
 
-<clause id="_4d7813bd-d781-7fd2-65c1-ad47b7061e75" obligation="normative">
+<clause id="_c340546f-eac3-cf21-730d-e458f5067c6b" obligation="normative">
 <title id="_80661233-b3c1-0e7d-ca11-cb9a2c07ad75">Conformance</title>
 <clause id="_50540131-e577-9c24-cef7-fb75089c4a37" anchor="conformance-classes" obligation="normative">
 <title id="_ef2a6107-0138-ea4c-234e-ebc2b84d40e6">Conformance classes</title>
@@ -2384,25 +2384,48 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </table>
 </clause>
 
-<clause id="_1b459528-a5c5-bf15-98a4-c54201eb1aab" obligation="normative">
-<title id="_a8e6be1f-4d47-b8ff-6c50-4de2e147b838">Distribution platforms</title>
-<p id="_c5064bfb-3211-05bc-880a-53b206726466">The runtimes are published for the following platforms and architectures:</p>
+<clause id="_d17cea51-5d85-25f1-4156-ac7e12b3c66c" obligation="normative">
+<title id="_9b3e6645-854d-ab7a-f4e6-6e4c5c04ffd3">Runtime conformance claims</title>
+<p id="_9009bc1b-f672-d543-c0c2-47fc5039930f">The current runtime repositories claim the following conformance classes (<xref target="conformance-classes"/>):</p>
 
-<ul id="_e2147896-1fca-39be-df7b-015aacaf9619"><li><p id="_c3da8207-6258-df39-9701-09b08e2fe035"><strong>Ruby (<tt>precono</tt>)</strong> — <tt>gem install precono</tt> selects a precompiled native platform gem on Linux x86_64 and aarch64 (GNU libc as  <tt>*-linux-gnu</tt> and musl as  <tt>*-linux-musl</tt>), macOS x86_64 (<tt>x86_64-darwin</tt>) and arm64 (<tt>arm64-darwin</tt>), and Windows x64 (<tt>x64-mingw-ucrt</tt>) and arm64 (<tt>aarch64-mingw-ucrt</tt>). Each platform gem carries the Magnus extension for Ruby 3.1 through 4.1. The  <tt>ruby</tt> platform gem is the stdlib-only pure-Ruby implementation with no install-time build, so platforms without a matching native gem (or without Rust, cargo, make or Ruby headers) install and run with the pure-Ruby engine.</p>
+<table id="_535d9440-d681-90e6-6057-1df5c0ef2674"><colgroup><col width="40%"/><col width="60%"/></colgroup><thead><tr id="_7281e6af-7ba3-f3c9-0246-686cc60446d3"><th id="_857b71a0-23fc-6fb8-0c2b-8bd5b560a795" valign="top" align="left">Runtime repository</th>
+<th id="_cd885692-d587-c441-459e-cb05dca60a9a" valign="top" align="left">Claimed classes</th>
+</tr></thead>
+<tbody><tr id="_e0f66f5f-b906-1b08-52f3-2e799565d950"><td id="_45ab37cb-7ecc-c8d8-bd11-8b998b5a2351" valign="top" align="left"><tt>precono-rs</tt> (Rust reference)</td>
+<td id="_2602364f-2657-05c9-7e34-fbbda36831a8" valign="top" align="left">core, workflow, mcp, lsp, collector</td>
+</tr><tr id="_138f9f84-ae38-1406-2cea-0f1151ecc1a9"><td id="_84c46f8c-9dac-ce74-5e71-45533795b6c2" valign="top" align="left"><tt>precono-ruby</tt></td>
+<td id="_68f67fbc-fca0-db84-d1c1-8ddff3da2a5e" valign="top" align="left">core</td>
+</tr><tr id="_28ab8eb3-cc57-630d-7350-8d1c78f55346"><td id="_2a4b247c-9c5e-bc9b-c880-2ede5fa76ed6" valign="top" align="left"><tt>precono-python</tt></td>
+<td id="_4c05ed85-0453-c02e-05a9-6864ac3c3af9" valign="top" align="left">core</td>
+</tr><tr id="_07f24cea-137d-0438-f5a8-be37910dc117"><td id="_76c9b514-d399-99b7-e48c-74a06de8b2ad" valign="top" align="left"><tt>precono-ts</tt></td>
+<td id="_5dcda2a5-2460-feca-8e64-ee4b68f41bb2" valign="top" align="left">core</td>
+</tr><tr id="_3781b776-301b-8aef-c169-4e5837d98fbd"><td id="_2857560b-864b-6470-2c51-6748d8b57f2c" valign="top" align="left"><tt>precono-go</tt></td>
+<td id="_7ada4d7c-db2b-7197-d76b-bd20f633e395" valign="top" align="left">core</td>
+</tr></tbody>
+</table>
+
+<p id="_62efbd32-24fb-646f-2d5a-b7277ed01553">The <tt>precono-vscode</tt> extension is an LSP client for <tt>precono-lsp</tt>, not a schema runtime, and the  <tt>precono-skills</tt> Agent Skill documents usage of the CLIs and servers; neither claims a schema conformance class.</p>
+</clause>
+
+<clause id="_3480e1ea-1041-a0ee-a4e7-2018eb81b3d2" obligation="normative">
+<title id="_6aa5e41a-e658-4d1c-41ed-331a31a7e95b">Distribution platforms</title>
+<p id="_efd4a568-8a81-72ce-a258-f0544bcadd43">The runtimes are published for the following platforms and architectures:</p>
+
+<ul id="_69ce660a-0ed8-94ce-0590-368e82ada84c"><li><p id="_e66d8836-921d-c118-f224-dda0ffe4b259"><strong>Ruby (<tt>precono</tt>)</strong> — <tt>gem install precono</tt> selects a precompiled native platform gem on Linux x86_64 and aarch64 (GNU libc as  <tt>*-linux-gnu</tt> and musl as  <tt>*-linux-musl</tt>), macOS x86_64 (<tt>x86_64-darwin</tt>) and arm64 (<tt>arm64-darwin</tt>), and Windows x64 (<tt>x64-mingw-ucrt</tt>) and arm64 (<tt>aarch64-mingw-ucrt</tt>). Each platform gem carries the Magnus extension for Ruby 3.1 through 4.1. The  <tt>ruby</tt> platform gem is the stdlib-only pure-Ruby implementation with no install-time build, so platforms without a matching native gem (or without Rust, cargo, make or Ruby headers) install and run with the pure-Ruby engine.</p>
 </li>
-<li><p id="_b7e76591-be6a-4f47-dfb8-f0d2d0b8ccc4"><strong>Python (<tt>precono</tt>)</strong> — <tt>pip install precono</tt> publishes <tt>cp39-abi3</tt> wheels for manylinux2014 x86_64 and aarch64, manylinux_2_28 ppc64le and s390x, musllinux_1_2 x86_64, aarch64, armv7l and riscv64, macOS <tt>macosx_11_0_universal2</tt>, and Windows <tt>win_amd64</tt>, <tt>win_arm64</tt> and <tt>win32</tt>, plus a source distribution. Wheels bundle the PyO3 native extension and the schema documents; the sdist builds the extension with maturin.</p>
+<li><p id="_cf9739cd-10f5-c198-7ffc-bd6329ebdbb7"><strong>Python (<tt>precono</tt>)</strong> — <tt>pip install precono</tt> publishes <tt>cp39-abi3</tt> wheels for manylinux2014 x86_64 and aarch64, manylinux_2_28 ppc64le and s390x, musllinux_1_2 x86_64, aarch64, armv7l and riscv64, macOS <tt>macosx_11_0_universal2</tt>, and Windows <tt>win_amd64</tt>, <tt>win_arm64</tt> and <tt>win32</tt>, plus a source distribution. Wheels bundle the PyO3 native extension and the schema documents; the sdist builds the extension with maturin.</p>
 </li>
-<li><p id="_cfadcccb-c8d9-20c0-c602-3e0fdf9a6d79"><strong>Rust (<tt>precono</tt>)</strong> — the crate on crates.io, release archives for Linux x86_64 and aarch64 (GNU libc and musl), macOS x86_64 and arm64, and Windows x86_64 and arm64, the checksum-verified  <tt>install.sh</tt> (with musl detection), Homebrew and Scoop, and  <tt>linux/amd64</tt> and <tt>linux/arm64</tt> container images.</p>
+<li><p id="_dbd6ab71-3711-c838-1dc6-421bce098251"><strong>Rust (<tt>precono</tt>)</strong> — the crate on crates.io, release archives for Linux x86_64 and aarch64 (GNU libc and musl), macOS x86_64 and arm64, and Windows x86_64 and arm64, the checksum-verified  <tt>install.sh</tt> (with musl detection), Homebrew and Scoop, and  <tt>linux/amd64</tt> and <tt>linux/arm64</tt> container images.</p>
 </li>
-<li><p id="_333f3a1a-2bea-c496-e26f-7a4198c72c5f"><strong>TypeScript (<tt>precono</tt>)</strong> — the npm package with the Rust core embedded as WebAssembly for Node and the  <tt>precono/browser</tt> entry.</p>
+<li><p id="_7e43e21d-f33b-1150-44a3-0b8a4caefa8a"><strong>TypeScript (<tt>precono</tt>)</strong> — the npm package with the Rust core embedded as WebAssembly for Node and the  <tt>precono/browser</tt> entry.</p>
 </li>
-<li><p id="_ec9fc318-9fc6-f0d7-1f34-bb989fb19a09"><strong>Go (<tt>precono</tt>)</strong> — the module with bundled <tt>precono-rs</tt> C ABI static libraries for the supported cgo platforms, and a pure-Go fallback when cgo is unavailable.</p>
+<li><p id="_8b57f4e6-559d-4e0a-0dfb-08f97b8e9305"><strong>Go (<tt>precono</tt>)</strong> — the module with bundled <tt>precono-rs</tt> C ABI static libraries for the supported cgo platforms, and a pure-Go fallback when cgo is unavailable.</p>
 </li>
 </ul>
 
-<p id="_4858e49a-fc6c-30e3-fedd-9e4f61eabfd0">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>); the Rust reference runtime additionally implements the workflow commands  <tt>run</tt> (including <tt>custom</tt> adapters), <tt>report</tt>, <tt>profile</tt>, <tt>repair</tt>, <tt>collect --from</tt> and the baseline/redaction/verified-fix extensions. The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
+<p id="_c16b36c2-68de-3e95-d191-424db74463dd">Each runtime also ships the <tt>precono</tt> command-line interface (<tt>validate</tt>, <tt>canonicalize</tt>, <tt>collect --merge</tt>, <tt>schema [NAME]</tt>, <tt>version</tt> / <tt>--version</tt>, <tt>migrate</tt> and <tt>fix</tt>); the Rust reference runtime additionally implements the workflow commands  <tt>run</tt> (including <tt>custom</tt> adapters), <tt>report</tt>, <tt>profile</tt>, <tt>repair</tt>, <tt>collect --from</tt> and the baseline/redaction/verified-fix extensions. The TypeScript package additionally exposes a browser/edge entry,  <tt>precono/browser</tt>: the same core API with the 0.3.0 schema documents embedded at build time and no Node built-ins in the module graph — hashing uses Web Crypto when available with a pure TypeScript SHA-256 fallback.</p>
 
-<p id="_eaa6b593-a908-08cb-a618-3f4ca23c5bef">All repositories are licensed under the MIT License.</p>
+<p id="_ab23e358-31c9-d06b-1937-9090adb9c3f1">All repositories are licensed under the MIT License.</p>
 </clause>
 </clause>
 </sections>
