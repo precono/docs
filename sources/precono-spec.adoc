@@ -1142,6 +1142,21 @@ majors rather than guessing.
   schema enum, every profile's `schema_version` and the dictionary
   `schema_version` match the manifest's version.
 
+=== Runtime version alignment
+
+Runtime package versions follow the schema/engine version:
+`MAJOR.MINOR.PATCH` is read as
+`engine_major.engine_minor.runtime_patch`, where
+`engine_major.engine_minor` matches the schema version (`SCHEMA_VERSION`) the
+runtime implements and `runtime_patch` increments independently for runtime
+releases that do not change the schema contract. The current engine is
+`0.3`, so the aligned runtime releases are `0.3.0` across Rust, Ruby,
+Python, TypeScript and Go (the Rust reference crate and binaries share the
+same version). A runtime patch release does not change `schema_version`; an
+engine minor release starts a new runtime patch line (for example `0.4.0`).
+The runtime package version is not itself a `schema_version` and is never
+written into messages.
+
 === Deprecation
 
 Before a code or attribute is ever removed (a major change):
