@@ -1272,7 +1272,7 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </clause>
 </clause>
 
-<clause id="_03f92740-8b6a-9ef4-368a-a2104e1e2482" obligation="normative">
+<clause id="_bee0c4ce-beda-f3b9-5604-52f50e7b8953" obligation="normative">
 <title id="_2d55b33f-21a9-e36a-87e3-ff4b576481c9">Versioning</title>
 <clause id="_44cba6f7-39d3-aa0b-23d1-f27c605716fe" obligation="normative">
 <title id="_ab691664-9a29-073c-711b-adfb4366dbe1">SemVer schema_version</title>
@@ -1349,22 +1349,27 @@ registry.validate("diagnostic", diagnostic.to_h)</body></sourcecode>
 </ul>
 </clause>
 
-<clause id="_b3852633-0b0d-bae1-083a-0deed2feb19d" obligation="normative">
-<title id="_50030a56-2d40-d891-5e51-7810e4f5b308">Deprecation</title>
-<p id="_b7d3bf62-cfff-ac4c-a0e6-572b72874289">Before a code or attribute is ever removed (a major change):</p>
+<clause id="_7151b7b8-cd12-f4c0-3ecc-3f30a4eb6589" obligation="normative">
+<title id="_2af37866-413f-8aa9-9259-70a5f023d726">Runtime version alignment</title>
+<p id="_63e5682c-5b1f-b191-cf8d-5e9377d30299">Runtime package versions follow the schema/engine version: <tt>MAJOR.MINOR.PATCH</tt> is read as <tt>engine_major.engine_minor.runtime_patch</tt>, where <tt>engine_major.engine_minor</tt> matches the schema version (<tt>SCHEMA_VERSION</tt>) the runtime implements and  <tt>runtime_patch</tt> increments independently for runtime releases that do not change the schema contract. The current engine is <tt>0.3</tt>, so the aligned runtime releases are <tt>0.3.0</tt> across Rust, Ruby, Python, TypeScript and Go (the Rust reference crate and binaries share the same version). A runtime patch release does not change  <tt>schema_version</tt>; an engine minor release starts a new runtime patch line (for example  <tt>0.4.0</tt>). The runtime package version is not itself a  <tt>schema_version</tt> and is never written into messages.</p>
+</clause>
 
-<ol id="_5f1963e1-3bb9-706d-aed8-9fe628b7a021" type="arabic"><li><p id="_2492f622-fa05-bd57-8341-d33a06a1ed7b">Mark the dictionary entry (and its profile entry) <tt>"deprecated": true</tt>, name the  <tt>replacement</tt> code and, when a former spelling must keep resolving, list it in  <tt>aliases</tt>. This is an additive minor change.</p>
+<clause id="_877739f3-1c9e-af93-19d0-81b8f4f7f5f1" obligation="normative">
+<title id="_ff21d9da-bc0e-af8d-7b25-5efd91e95a96">Deprecation</title>
+<p id="_2f393cc9-1400-96be-ed73-7df70e11d823">Before a code or attribute is ever removed (a major change):</p>
+
+<ol id="_413a2fe7-5ded-b650-e9ed-ca58d316e8c5" type="arabic"><li><p id="_10162b14-d40e-41fc-dbcf-a16b057c9c38">Mark the dictionary entry (and its profile entry) <tt>"deprecated": true</tt>, name the  <tt>replacement</tt> code and, when a former spelling must keep resolving, list it in  <tt>aliases</tt>. This is an additive minor change.</p>
 </li>
-<li><p id="_a38373c4-a3af-84f8-dd21-db3b2c6cfec8">Keep emitting and accepting the deprecated code — and its aliases — for at least one minor cycle. Strict registry validation flags it with <tt>deprecated_code</tt>, but does not reject it.</p>
+<li><p id="_544e86ee-3e9f-ec23-8095-2295f5abaa1c">Keep emitting and accepting the deprecated code — and its aliases — for at least one minor cycle. Strict registry validation flags it with <tt>deprecated_code</tt>, but does not reject it.</p>
 </li>
-<li><p id="_e9a355ee-55de-0009-6d5f-cf505b665622">Remove it only in a major version.</p>
+<li><p id="_980e4bbe-1b95-fa4f-ca1f-139b3e3a0807">Remove it only in a major version.</p>
 </li>
 </ol>
 </clause>
 
-<clause id="_63a5969e-1820-f88e-d6ac-84cc6d32b310" obligation="normative">
-<title id="_442675bb-6617-d0e9-05ad-6e9fc76b7abd">Testsuite versioning</title>
-<p id="_3e7b5201-8038-2b7c-e4be-35a82f773cbd">The shared vectors evolve with the schema: <tt>suite_version</tt> tracks the testsuite itself and  <tt>schema_version</tt> pins the schema the vectors target. New vectors are additive. Every runtime must pass every vector for the pinned schema version.</p>
+<clause id="_ca32f779-dd36-b85b-a84d-cc884bbdec0a" obligation="normative">
+<title id="_edaa7d9d-d088-7848-c77d-8f9b956bec2f">Testsuite versioning</title>
+<p id="_6dfcc1a7-d13a-1901-bbbd-84f1fa837239">The shared vectors evolve with the schema: <tt>suite_version</tt> tracks the testsuite itself and  <tt>schema_version</tt> pins the schema the vectors target. New vectors are additive. Every runtime must pass every vector for the pinned schema version.</p>
 </clause>
 </clause>
 
