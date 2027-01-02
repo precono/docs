@@ -2444,10 +2444,10 @@ projection goldens are structurally checked and SARIF outputs are validated
 against the official OASIS SARIF 2.1.0 JSON Schema (checksum-pinned), and the
 JSON-LD vocabulary is expanded with `pyld`. A seeded cross-runtime
 differential fuzz harness (`scripts/differential_fuzz.py`) runs `validate`
-and `canonicalize` through the Ruby, Rust, Python and TypeScript CLIs and
+and `canonicalize` through the Ruby, Rust, Python, TypeScript and Go CLIs and
 requires identical exit codes, normalized error sets and canonical output;
 `scripts/benchmark.py` enforces generous per-invocation time budgets across
-the same CLIs; and `scripts/conformance_cli.py` lets any Precono-compatible
+all five CLIs; and `scripts/conformance_cli.py` lets any Precono-compatible
 CLI self-certify against the shared vectors. Runtime CI additionally runs
 property-invariant fuzz smoke tests (validation totality, canonical JSON and
 migration idempotence, fix-applier totality) and uploads generated API
